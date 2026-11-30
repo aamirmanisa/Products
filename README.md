@@ -1,30 +1,31 @@
 # Products
 
-**Resources**   
-- [Personal BIFL Bible](https://docs.google.com/document/d/18mNjTbQo2lAsooXA022Qwe60rrBn41IuwAsaUGqc2HM/edit?pli=1&tab=t.0#heading=h.67m41mp1yhzi) - Personal Purchasing Bible       
-- [Lorria](https://www.looria.com/) - The Internet's Favorite Products In One Place
-- [buyitforlife](https://buyitforlife.com/)   
+## Resources
+- [Personal BIFL Bible](https://docs.google.com/document/d/18mNjTbQo2lAsooXA022Qwe60rrBn41IuwAsaUGqc2HM/edit?pli=1&tab=t.0#heading=h.67m41mp1yhzi) — Personal purchasing guide
+- [Looria](https://www.looria.com/) — Aggregates reviews to surface top-rated products
+- [BuyItForLife](https://buyitforlife.com/) — Durable, long-lasting products curated for longevity
 
-### [👕 Apparel](#Apparel)  
-### [🧴 Attars and Perfumes](#Attars-and-Perfumes)   
-### [🎧 Audio](#Audio)    
-### [🚗 Auto](#Auto)    
-### [🛁 Bath](#Bath)  
-### [💅 Beauty](#Beauty)
-### [🛏️ Bed](#Bed)  
-### [🚗 Garage](#Garage)  
-### [🛒 Grocery](#Grocery)    
-### [🏠 Home](#Home)  
-### [🍽️ Kitchen](#Kitchen)  
-### [🌸 Korean](#Korean)
-### [💊 Medicine and Vitamins](#Medicine-and-Vitamins)  
-### [🧑‍⚕️ Personal](#Personal)  
-### [🐜 Pest Control](#Pest-Control)  
-### [💦 Sprinkler System](#Sprinkler-System)   
-### [✈️ Travel](#Travel)
-### [📱 Tech](#Tech)  
-### [🔧 Tools](#Tools)   
-### [🌿 Yard and Outdoors](#Yard-and-Outdoors)  
+## Contents
+- [👕 Apparel](#apparel)
+- [🧴 Attars and Perfumes](#attars-and-perfumes)
+- [🎧 Audio](#audio)
+- [🚗 Auto](#auto)
+- [🛁 Bath](#bath)
+- [💅 Beauty](#beauty)
+- [🛏️ Bed](#bed)
+- [🚗 Garage](#garage)
+- [🛒 Grocery](#grocery)
+- [🏠 Home](#home)
+- [🍽️ Kitchen](#kitchen)
+- [🌸 Korean](#korean)
+- [💊 Medicine and Vitamins](#medicine-and-vitamins)
+- [🧑‍⚕️ Personal](#personal)
+- [🐜 Pest Control](#pest-control)
+- [💦 Sprinkler System](#sprinkler-system)
+- [✈️ Travel](#travel)
+- [📱 Tech](#tech)
+- [🔧 Tools](#tools)
+- [🌿 Yard and Outdoors](#yard-and-outdoors)
 
 
 
