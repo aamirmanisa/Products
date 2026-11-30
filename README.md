@@ -1,4 +1,5 @@
 # Products
+Curated directory of reliable, long-lasting products, tools, and brands across 18 categories—from apparel, kitchen, and home to tech, tools, and outdoors. 
 
 ## Resources
 - [Personal BIFL Bible](https://docs.google.com/document/d/18mNjTbQo2lAsooXA022Qwe60rrBn41IuwAsaUGqc2HM/edit?pli=1&tab=t.0#heading=h.67m41mp1yhzi) — Personal purchasing guide
