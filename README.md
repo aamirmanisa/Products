@@ -273,10 +273,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Ella Bella Professional Ionic Hair Dryer](https://www.amazon.com/dp/B0D6LN1B1D) — Ionic hair dryer for faster drying and reduced frizz
 - [JODSONE 60-Piece Gel Nail Polish Kit](https://www.amazon.com/dp/B0BK9872HC) — All-in-one at-home soak-off gel manicure kit with UV/LED nail lamp, 55 colors, base/top coats, and nail tools.
 - [Tweezerman Brow Shaping Scissors and Brush](https://www.amazon.com/dp/B000WHYB1A) — Eyebrow grooming scissors and spoolie brush
-- [Stainless Steel Nail Clipper](https://www.amazon.com/EDGE-SS-112-Stainless-Steel-Clipper/dp/B07NDLKQC5) — Stainless steel nail clippers
-## Beauty
-
-### Products
+- [Stainless Steel Nail Clipper](https://www.amazon.com/EDGE-SS-112-Stainless-Steel-Clipper/dp/B07NDLKQC5) — Stainless steel nail clippers       
 - [Mason Pearson Hair Brush](https://www.masonpearson.com/) — Handcrafted British boar-bristle hairbrush known to last 20+ years with regular cleaning
 - [Kent Handmade Combs](https://kentbrushes.com/) — Saw-cut cellulose acetate combs handcrafted in England that glide without snagging or static
 - [Suwada Classic Nail Nipper](https://suwada.co.jp/en/products_en/nailnippers) — Hand-forged Japanese high-carbon stainless steel nail nippers crafted in Sanjo for lifetime precision
