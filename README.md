@@ -271,6 +271,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Weleda Skin Food Lip Butter](https://www.amazon.com/dp/B07JKF4G32) — Plant-rich moisturizing lip care
 - [Parlux 385 Powerlight Hair Dryer](https://www.amazon.com/Powerlight-Ceramic-Hair-Designs-Attachment/dp/B08FF7W2VH) — Lightweight salon hair dryer
 - [Ella Bella Professional Ionic Hair Dryer](https://www.amazon.com/dp/B0D6LN1B1D) — Ionic hair dryer for faster drying and reduced frizz
+- [JODSONE 60-Piece Gel Nail Polish Kit](https://www.amazon.com/dp/B0BK9872HC) — All-in-one at-home soak-off gel manicure kit with UV/LED nail lamp, 55 colors, base/top coats, and nail tools.
 - [Tweezerman Brow Shaping Scissors and Brush](https://www.amazon.com/dp/B000WHYB1A) — Eyebrow grooming scissors and spoolie brush
 - [Stainless Steel Nail Clipper](https://www.amazon.com/EDGE-SS-112-Stainless-Steel-Clipper/dp/B07NDLKQC5) — Stainless steel nail clippers
 ## Beauty
