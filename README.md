@@ -1,5 +1,5 @@
 # Products
-Curated directory of reliable, long-lasting products, tools, and brands across 18 categories—from apparel, kitchen, and home to tech, tools, and outdoors. 
+Curated directory of reliable, long-lasting products, tools, and brands across 20 categories—from apparel, kitchen, and home to tech, tools, and outdoors.
 
 ## Resources
 - [Personal BIFL Bible](https://docs.google.com/document/d/18mNjTbQo2lAsooXA022Qwe60rrBn41IuwAsaUGqc2HM/edit?pli=1&tab=t.0#heading=h.67m41mp1yhzi) — Personal purchasing guide
@@ -14,7 +14,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [🛁 Bath](#bath)
 - [💅 Beauty](#beauty)
 - [🛏️ Bed](#bed)
-- [🚗 Garage](#garage)
+- [🧰 Garage](#garage)
 - [🛒 Grocery](#grocery)
 - [🏠 Home](#home)
 - [🍽️ Kitchen](#kitchen)
@@ -23,8 +23,8 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [🧑‍⚕️ Personal](#personal)
 - [🐜 Pest Control](#pest-control)
 - [💦 Sprinkler System](#sprinkler-system)
-- [✈️ Travel](#travel)
 - [📱 Tech](#tech)
+- [✈️ Travel](#travel)
 - [🔧 Tools](#tools)
 - [🌿 Yard and Outdoors](#yard-and-outdoors)
 
@@ -90,9 +90,10 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Minus 33 Merino Wool Long Sleeve](https://www.amazon.com/Minus33-Merino-Wool-Chocorua-Midweight/dp/B0006FKJIC) — Midweight merino wool base layer top
 
 [↑ Back to Top](#products)
-  
+
 ## Attars and Perfumes
 
+### Products
 - **Ajmal**
   - Dahn Al Oudh Royal Cambodi
   - Mukhallat Fazza
@@ -183,7 +184,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Apple USB-C to 3.5mm Headphone Adapter](https://www.apple.com/) — Clean-measuring dongle DAC that drives almost any wired IEM transparently
 - [WiiM Amp / WiiM Pro Plus](https://www.wiimhome.com/) — Compact network streamer and Class-D amplifier dominating budget hi-fi living room setups
 - [ELAC Debut 3.0 B6.3](https://www.elac.com/) — Passive bookshelf speakers built to outlast smart speakers and soundbars by decades
-- [JBL Charge 5 / Charge 6](https://www.jbl.com/) — Waterproof, drop-resistant portable Bluetooth speaker built for garage, beach, and travel use     
+- [JBL Charge 5 / Charge 6](https://www.jbl.com/) — Waterproof, drop-resistant portable Bluetooth speaker built for garage, beach, and travel use
 
 [↑ Back to Top](#products)
 
@@ -210,7 +211,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Stoner Invisible Glass](https://www.invisibleglass.com/) — Ammonia-free, streak-free automotive glass cleaner safe for tinted windows
 - [Rain-X Original Glass Water Repellent](https://www.rainx.com/) — Hydrophobic windshield coating that beads heavy rain at highway speeds
 - [Covercraft UVS100 Custom Sunscreen](https://www.covercraft.com/) — Thick, custom-fitted folding windshield sunshade built to survive intense summer heat
-- [ProClip USA](https://www.proclipusa.com/) — Vehicle-specific snap-fit dashboard mounts that eliminate flimsy vent clips and melting suction cups 
+- [ProClip USA](https://www.proclipusa.com/) — Vehicle-specific snap-fit dashboard mounts that eliminate flimsy vent clips and melting suction cups
 - [Bosch Icon Wiper Blades](https://www.boschautoparts.com/p/icon-wiper-blades-26a-) — Beam-style windshield wiper blades for all-weather visibility
 - [WOLFBOX G840S 12" 4K Mirror Dash Cam](https://www.amazon.com/dp/B0811Q28N6) — Rearview mirror dash camera with front/rear recording and parking mode
 
@@ -242,7 +243,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Simplehuman Tension Shower Caddy](https://www.simplehuman.com/) — Rust-proof stainless steel and anodized aluminum floor-to-ceiling shower pole caddy
 - [Dorai Bath Stone](https://doraihome.com/) — Rigid diatomaceous earth bath mat that absorbs water instantly and stays mold-free
 - [Fluidmaster 400A Toilet Fill Valve](https://www.fluidmaster.com/) — Classic plumber-standard replacement toilet fill valve for quiet, leak-free fills
-- [Dr. Bronner's Pure-Castile Liquid Soap](https://www.drbronner.com/) — Concentrated organic soap staple for body wash, foaming hand dispensers, and bathroom cleaning  
+- [Dr. Bronner's Pure-Castile Liquid Soap](https://www.drbronner.com/) — Concentrated organic soap staple for body wash, foaming hand dispensers, and bathroom cleaning
 - [Everbilt Universal Toilet Tank Lever](https://www.homedepot.com/p/Everbilt-Universal-Toilet-Tank-Lever-with-Plastic-Handle-and-Arm-in-Chrome-Plated-224382-CP/312468289) — Chrome-plated replacement toilet flush lever
 - [SparkPod 23-Stage Shower Filter](https://www.amazon.com/dp/B07SSVZHBZ) — Multi-stage shower head water filter
 - [HammerHead Handheld Bidet](https://www.amazon.com/dp/B086WKH43D) — Handheld bidet sprayer attachment for toilets
@@ -273,7 +274,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Ella Bella Professional Ionic Hair Dryer](https://www.amazon.com/dp/B0D6LN1B1D) — Ionic hair dryer for faster drying and reduced frizz
 - [JODSONE 60-Piece Gel Nail Polish Kit](https://www.amazon.com/dp/B0BK9872HC) — All-in-one at-home soak-off gel manicure kit with UV/LED nail lamp, 55 colors, base/top coats, and nail tools.
 - [Tweezerman Brow Shaping Scissors and Brush](https://www.amazon.com/dp/B000WHYB1A) — Eyebrow grooming scissors and spoolie brush
-- [Stainless Steel Nail Clipper](https://www.amazon.com/EDGE-SS-112-Stainless-Steel-Clipper/dp/B07NDLKQC5) — Stainless steel nail clippers       
+- [Stainless Steel Nail Clipper](https://www.amazon.com/EDGE-SS-112-Stainless-Steel-Clipper/dp/B07NDLKQC5) — Stainless steel nail clippers
 - [Mason Pearson Hair Brush](https://www.masonpearson.com/) — Handcrafted British boar-bristle hairbrush known to last 20+ years with regular cleaning
 - [Kent Handmade Combs](https://kentbrushes.com/) — Saw-cut cellulose acetate combs handcrafted in England that glide without snagging or static
 - [Suwada Classic Nail Nipper](https://suwada.co.jp/en/products_en/nailnippers) — Hand-forged Japanese high-carbon stainless steel nail nippers crafted in Sanjo for lifetime precision
@@ -307,7 +308,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Feather Double Edge Safety Razor Blades](https://www.amazon.com/Feather-Double-Edge-Razor-Blades/dp/B001G5HZCY) — Double-edge safety razor replacement blades
 
 [↑ Back to Top](#products)
-  
+
 ## Bed
 
 ### Products
@@ -412,10 +413,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Jura](https://us.jura.com/en) (Switzerland) — Automatic espresso and coffee machines
 - [Dreametech](https://www.dreametech.com/) (China) — Robot vacuums and floor care appliances
 - [Onkyo](https://onkyo.com/) (Japan) — Home audio receivers and amplifiers
-- [Sony](https://electronics.sony.com/audio/headphones/headband/p/wh1000xm4-b) (Japan) — Electronics and audio hardware
-- [Knipex](https://www.knipex-tools.com/) (Germany) — Pliers and hand tools
-- [Makita](https://www.makitatools.com/) (Japan) — Cordless power tools and outdoor equipment
-- [Rockwell](https://getrockwell.com/) (USA) — Power tools and home DIY equipment
+- [Sony](https://electronics.sony.com/) (Japan) — Electronics and audio hardware
 - [Amazon Fabric Storefront](https://www.amazon.com/fabric/b/?ie=UTF8&node=12899121) — Fabric and sewing materials on Amazon
 
 ### Products
@@ -484,7 +482,6 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Everbilt 14-Gauge Zinc-Plated Slotted Steel Angle](https://www.homedepot.com/p/Everbilt-1-1-2-in-x-8-ft-14-Gauge-Thick-Zinc-Plated-Slotted-Steel-Angle-61802/332734318) — Slotted steel angle iron for bracing, framing, and shelving
 - [Kasa Smart Dimmer Switch](https://www.amazon.com/Kasa-Smart-HS220P3-Certified-Required/dp/B07HGSCXB6) — Wi-Fi smart dimmer wall switch
 - [Seynar Dining Chair](https://www.amazon.com/Dining-Chairs-Upholstered-Vertical-Bedroom/dp/B0D738PFNY) — Upholstered dining/accent chair
-- [Modern Chrome LED Chandelier](https://www.amazon.com/dp/B0CKVCDYN2) — Chrome LED chandelier fixture
 - [Chrome Modern LED Pendant Light](https://www.amazon.com/dp/B0BZS2SGKQ) — Modern chrome LED pendant light
 - [Maz-tek Plug-In Nightlight](https://www.amazon.com/dp/B08YR7CL9G) — Plug-in LED nightlight
 - [Costa Farms Live Plant](https://www.amazon.com/Costa-Farms-Clean-Air-White-Natural/dp/B07P9FBY7K) — Live indoor houseplant
@@ -556,7 +553,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Pyrex Glass Measuring Cup Set](https://www.pyrexhome.com/) — Classic heavy-duty glass liquid measuring cups for baking and microwave prep
 - [Kuhn Rikon Original Swiss Peeler](https://www.kuhnrikon.com/) — Razor-sharp carbon steel Y-peeler favored by restaurant line cooks over bulky handle peelers
 - [Tojiro DP Gyuto 210mm Chef's Knife](https://www.tojiro-japan.com/) — VG-10 core Japanese chef's knife consistently ranked the best-value upgrade over Western knives
-- [GIR Ultimate Silicone Spatula](https://gir.co/) — Seamless, fiberglass-core platinum silicone spatula rated to 550°F that never splits or traps food 
+- [GIR Ultimate Silicone Spatula](https://gir.co/) — Seamless, fiberglass-core platinum silicone spatula rated to 550°F that never splits or traps food
 - [Wilton Professional Reusable Decorating Piping Bag](https://www.amazon.com/dp/B000ANOW10) — Reusable piping bag for frosting and baking
 - [Shapton Kuromaku Ceramic Whetstone (Medium Grit)](https://www.amazon.com/Kuromaku-Ceramic-Whetstone-Medium-Grit/dp/B001TPFT0G) — Ceramic sharpening whetstone for kitchen knives
 - [Microplane Gourmet Series Julienne Grater](https://www.amazon.com/Microplane-Gourmet-Series-Julienne-Grater/dp/B07Z435SCP) — Stainless steel julienne grater for vegetables and produce
@@ -656,11 +653,11 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Sulwhasoo First Care Activating Serum](https://us.sulwhasoo.com/) — Iconic prestige Korean hanbang ginseng pre-serum used as step one after cleansing
 - [rom&nd Juicy Lasting Tint](https://romand.us/) — Long-wearing glossy Korean lip tint dominating everyday K-beauty makeup bags
 - [Cuckoo Induction Heating Pressure Rice Cooker](https://cuckooamerica.com/) — High-pressure Korean induction rice cooker prized for sticky short-grain rice and multi-year durability
-- [LocknLock Airtight Food Storage Containers](https://www.locknlock.com/) — Classic Korean four-hinge silicone-gasket food containers famous for leakproof longevity      
+- [LocknLock Airtight Food Storage Containers](https://www.locknlock.com/) — Classic Korean four-hinge silicone-gasket food containers famous for leakproof longevity
 
 [↑ Back to Top](#products)
 
-   
+
 ## Medicine and Vitamins
 
 ### Products
@@ -685,9 +682,9 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Omron Platinum Upper Arm Blood Pressure Monitor](https://omronhealthcare.com/) — Clinically validated automatic home blood pressure cuff trusted by cardiologists
 - [3M Nexcare Tegaderm Transparent Film Dressing](https://www.nexcare.com/) — Hospital-grade waterproof breathable wound dressings for cuts, burns, and blisters
 - [Hibiclens Antiseptic Skin Cleanser](https://www.hibiclens.com/) — 4% chlorhexidine gluconate surgical-grade antimicrobial wash for wound care and stubborn skin hygiene
-- [Adventure Medical Kits Ultralight / Home First Aid Kit](https://www.adventuremedicalkits.com/) — Well-organized, real-world first aid kits built for home, car, and trail emergencies     
+- [Adventure Medical Kits Ultralight / Home First Aid Kit](https://www.adventuremedicalkits.com/) — Well-organized, real-world first aid kits built for home, car, and trail emergencies
 
-[↑ Back to Top](#products)     
+[↑ Back to Top](#products)
 
 
 ## Personal
@@ -721,7 +718,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Hydro Flask Wide Mouth Insulated Bottle](https://www.hydroflask.com/) — Double-wall vacuum-insulated stainless steel water bottle with durable powder-coat finish
 - [Philips Norelco OneBlade 360](https://www.usa.philips.com/) — Versatile hybrid face and body trimmer praised for quick, irritation-free everyday grooming
 - [Braun Series 9 Pro Electric Shaver](https://us.braun.com/) — German-engineered foil shaver top-rated for close shaves and multi-year motor longevity
-- [Saphir Médaille d'Or Leather Care Kit](https://saphir.com/) — French beeswax shoe creams and horsehair brushes that keep leather boots and dress shoes lasting decades 
+- [Saphir Médaille d'Or Leather Care Kit](https://saphir.com/) — French beeswax shoe creams and horsehair brushes that keep leather boots and dress shoes lasting decades
 - [Sharper Image Air Compression Boots](https://www.costco.com/sharper-image-air-compression-boots.product.4000214483.html) — Dynamic leg air compression recovery boots
 - [Solano Moda Compact Fast-Drying Ionic Hair Dryer](https://www.amazon.com/Solano-Internal-Smoothing-Sacrificing-Italian-Made/dp/B082YSDGYH) — Compact ionic hair dryer for fast drying and smoothing
 - [Rubis Classic Tweezers](https://www.amazon.com/Rubis-Classic-Switzerland-Renowned-Precision/dp/B0000ZG71Q) — Swiss-made precision tweezers
@@ -759,9 +756,9 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Sawyer Picaridin Insect Repellent](https://www.sawyer.com/) — Odorless, gear-safe tick and mosquito repellent preferred over DEET for daily skin use
 - [Sawyer Permethrin Fabric Treatment](https://www.sawyer.com/) — Bond-on clothing and camping-gear tick repellent lasting up to 6 weeks or 6 washes
 - [Zevo Flying Insect Trap](https://zevoinsect.com/) — Plug-in UV blue-light glue trap for silently catching fruit flies, gnats, and houseflies indoors
-- [B&G Primeline 1-Gallon Stainless Steel Sprayer](https://www.bgequip.com/) — Commercial exterminator-grade stainless steel pump sprayer engineered to last decades     
+- [B&G Primeline 1-Gallon Stainless Steel Sprayer](https://www.bgequip.com/) — Commercial exterminator-grade stainless steel pump sprayer engineered to last decades
 
-[↑ Back to Top](#products)   
+[↑ Back to Top](#products)
 
 ## Sprinkler System
 
@@ -790,7 +787,50 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Orbit B-hyve XD Smart Hose Faucet Timer](https://www.orbitonline.com/) — Weather-sensing programmable hose-bib timer for above-ground zones and garden beds
 - [Dramm ColorStorm Brass Impact Sprinkler](https://www.dramm.com/) — Heavy-duty solid brass pulsating tripod/sled sprinkler built to outlast plastic oscillating units
 - [Melnor XT Metal Turbo Oscillating Sprinkler](https://melnor.com/) — Aluminum-base oscillating lawn sprinkler with brass nozzles for reliable hose-end coverage
-- [K-Rain ProPlus Gear-Drive Rotor](https://www.krain.com/) — Durable residential turf rotor with arc memory clutch that resets itself if twisted   
+- [K-Rain ProPlus Gear-Drive Rotor](https://www.krain.com/) — Durable residential turf rotor with arc memory clutch that resets itself if twisted
+
+[↑ Back to Top](#products)
+
+
+
+## Tech
+
+### Products
+- [ESR Phone Kickstand](https://www.amazon.com/ESR-Kickstand-Vertical-Horizontal-Adjustable/dp/B08FB5GWZZ) — Adjustable vertical and horizontal phone kickstand/stand
+- [UBeesize 62" Phone Tripod & Selfie Stick](https://www.amazon.com/dp/B07NWC3L95) — 62-inch extendable phone tripod and selfie stick
+- [Akia Screens Fixed Frame Projector Screen (120")](https://www.amazon.com/dp/B07HF34ZP9) — 120-inch fixed-frame projection screen for home theater setups
+- [USX Mount Full Motion TV Wall Mount (42–85")](https://www.amazon.com/dp/B08M92P11W) — Articulating full-motion wall mount for 42- to 85-inch TVs
+- [Sony WH-1000XM4 Wireless Noise-Canceling Headphones](https://www.amazon.com/dp/B0863FR3S9) — Over-ear wireless noise-canceling headphones
+- [THINKSCALE Shipping Scale](https://www.amazon.com/dp/B0BVBC5BP6) — Digital postal and shipping scale for weighing packages
+- [tomtoc 16" Laptop Case](https://www.amazon.com/tomtoc-Protective-16-inch-2022-2019-Water-Resistant/dp/B0B5CXV1WH) — Water-resistant protective sleeve/case for 16-inch laptops
+- [onn 4K Plus Streaming Device](https://www.walmart.com/ip/ONN-4K-PLUS/15557424949) — 4K media streaming box/device
+- [ESR Phone MagSafe Ring Sticker](https://www.amazon.com/dp/B09BZ17JM7) — Adhesive magnetic ring adapter for MagSafe-style phone mounts/accessories
+- [TRMNL](https://shop.usetrmnl.com/) — E-ink companion display for dashboards, widgets, and focused info
+- [ESR Car Mount](https://www.amazon.com/dp/B0B38P9TF8) — Dashboard/vent car mount for phones
+- [amFilm OneTouch Screen Protector](https://www.amazon.com/amFilm-OneTouch-Protector-Auto-Alignment-Protection/dp/B0CQJYD4NP) — Tempered glass screen protector with auto-alignment tray
+- [Samsung 27" 1080p Computer Monitor (LF27T350FHNXZA)](https://www.amazon.com/SAMSUNG-27-inch-Border-Less-FreeSync-LF27T350FHNXZA/dp/B08FF3JQ28) — 27-inch borderless 1080p FreeSync desktop monitor
+- [Govee TV Backlight](https://www.amazon.com/Govee-Backlight-Fish-Eye-Correction-Function/dp/B0CKR74DM4) — Smart color-syncing LED backlight strip system for TVs
+- [Lenovo ThinkPad T-Series / X1 Carbon](https://www.lenovo.com/) — MIL-STD tested business laptops famed for spill-resistant keyboards and decade-long durability
+- [Framework Laptop 13 / 16](https://frame.work/) — Fully modular, user-repairable laptop with swappable ports, mainboards, and batteries
+- [Apple MacBook Air (M-Series)](https://www.apple.com/macbook-air/) — Fanless, all-day-battery aluminum laptop consistently recommended as the top everyday computer
+- [Dell UltraSharp 27" 4K USB-C Hub Monitor (U2725QE)](https://www.dell.com/) — Color-accurate IPS Black productivity monitor with single-cable 140W USB-C charging and Ethernet
+- [Logitech MX Master 3S / 4 Mouse](https://www.logitech.com/) — Ergonomic wireless productivity mouse with MagSpeed electromagnetic scroll wheel and multi-device switching
+- [Keychron Q-Series Mechanical Keyboard](https://www.keychron.com/) — CNC-machined solid aluminum hot-swappable QMK/VIA keyboard built to last decades
+- [Apple TV 4K](https://www.apple.com/apple-tv-4k/) — Snappy, ad-free living-room streaming box universally praised over sluggish smart-TV interfaces
+- [NVIDIA Shield TV Pro](https://www.nvidia.com/en-us/shield/shield-tv-pro/) — Power-user Android TV box with full lossless audio passthrough for Plex and local media servers
+- [Ubiquiti UniFi Cloud Gateway Ultra & U7 Pro](https://ui.com/) — Prosumer local-control router and Wi-Fi 7 access points with zero subscription fees
+- [Synology DiskStation DS923+ / DS423+ NAS](https://www.synology.com/) — Reliable 4-bay home network storage server for local photo backups, media, and Docker apps
+- [UGREEN NASync DXP4800 Plus](https://nas.ugreen.com/) — Aluminum 4-bay NAS hardware trending heavily on r/homelab for 10GbE networking and open OS support
+- [Samsung T7 Shield Portable SSD](https://www.samsung.com/us/computing/memory-storage/portable-solid-state-drives/) — IP65 ruggedized rubberized external NVMe SSD built for drops, dust, and fast transfers
+- [WD_BLACK SN850X NVMe SSD](https://www.westerndigital.com/) — High-endurance PCIe Gen4 internal SSD widely trusted for desktops, laptops, and PS5 upgrades
+- [CyberPower CP1500PFCLCD Pure Sine Wave UPS](https://www.cyberpowersystems.com/) — Battery backup and surge protector that shields desktops, NAS units, and routers from power blips
+- [CalDigit TS4 Thunderbolt 4 Dock](https://www.caldigit.com/) — 18-port aluminum desktop dock widely considered the gold standard for single-cable laptop setups
+- [iFixit Pro Tech Toolkit](https://www.ifixit.com/) — 64-bit precision driver kit, spudgers, and opening tools backed by a lifetime warranty
+- [Bambu Lab A1 / P1S 3D Printer](https://bambulab.com/) — Reliable out-of-the-box 3D printers dominating home prototyping, replacement parts, and workshop prints
+- [Kobo Clara BW / Kindle Paperwhite](https://us.kobobooks.com/) — Waterproof glare-free E-Ink e-readers built for weeks of battery life and distraction-free reading
+- [YubiKey 5C NFC Security Key](https://www.yubico.com/) — Crushproof, waterproof hardware 2FA/passkey token for phishing-resistant account security
+- [UGREEN Nexode Pro 100W / 160W GaN Charger](https://www.ugreen.com/) — High-efficiency multi-port desktop and wall GaN charger for powering multiple laptops simultaneously
+- [WHOOSH! Laptop Screen Cleaner Spray & Wipe](https://www.amazon.com/WHOOSH-Screen-Cleaner-Kit-Smartphones/dp/B07BVZ4TN7) — Screen cleaning spray and microfiber wipe kit for monitors, laptops, and phones
 
 [↑ Back to Top](#products)
 
@@ -836,57 +876,19 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Apple AirTag (4-Pack)](https://www.apple.com/airtag/) — Ultra-wideband luggage trackers essential for pinpointing delayed or misplaced checked bags
 - [Twelve South AirFly Pro 2](https://www.twelvesouth.com/) — Compact Bluetooth transmitter that pairs wireless headphones to airplane seatback audio jacks
 - [Trtl Travel Pillow](https://trtltravel.com/) — Packable internal-support fleece wrap that prevents head-bobbing on red-eye flights
-- [GL.iNet Beryl AX (GL-MT3000) Travel Router](https://www.gl-inet.com/) — Pocket Wi-Fi 6 travel router with built-in WireGuard VPN for sharing hotel Wi-Fi securely   
+- [GL.iNet Beryl AX (GL-MT3000) Travel Router](https://www.gl-inet.com/) — Pocket Wi-Fi 6 travel router with built-in WireGuard VPN for sharing hotel Wi-Fi securely
 - [Coleman Gas Camping Stove](https://www.amazon.com/Coleman-2000020943NP-Classic-Propane-Stove/dp/B00005OU9D) — Classic two-burner propane camping stove
 
 [↑ Back to Top](#products)
 
 
 
-## Tech
-
-### Products
-- [ESR Phone Kickstand](https://www.amazon.com/ESR-Kickstand-Vertical-Horizontal-Adjustable/dp/B08FB5GWZZ) — Adjustable vertical and horizontal phone kickstand/stand
-- [UBeesize 62" Phone Tripod & Selfie Stick](https://www.amazon.com/dp/B07NWC3L95) — 62-inch extendable phone tripod and selfie stick
-- [Akia Screens Fixed Frame Projector Screen (120")](https://www.amazon.com/dp/B07HF34ZP9) — 120-inch fixed-frame projection screen for home theater setups
-- [USX Mount Full Motion TV Wall Mount (42–85")](https://www.amazon.com/dp/B08M92P11W) — Articulating full-motion wall mount for 42- to 85-inch TVs
-- [Sony WH-1000XM4 Wireless Noise-Canceling Headphones](https://www.amazon.com/dp/B0863FR3S9) — Over-ear wireless noise-canceling headphones
-- [THINKSCALE Shipping Scale](https://www.amazon.com/dp/B0BVBC5BP6) — Digital postal and shipping scale for weighing packages
-- [tomtoc 16" Laptop Case](https://www.amazon.com/tomtoc-Protective-16-inch-2022-2019-Water-Resistant/dp/B0B5CXV1WH) — Water-resistant protective sleeve/case for 16-inch laptops
-- [onn 4K Plus Streaming Device](https://www.walmart.com/ip/ONN-4K-PLUS/15557424949) — 4K media streaming box/device
-- [ESR Phone MagSafe Ring Sticker](https://www.amazon.com/dp/B09BZ17JM7) — Adhesive magnetic ring adapter for MagSafe-style phone mounts/accessories
-- [TRMNL](https://shop.usetrmnl.com/) — E-ink companion display for dashboards, widgets, and focused info
-- [ESR Car Mount](https://www.amazon.com/dp/B0B38P9TF8) — Dashboard/vent car mount for phones
-- [amFilm OneTouch Screen Protector](https://www.amazon.com/amFilm-OneTouch-Protector-Auto-Alignment-Protection/dp/B0CQJYD4NP) — Tempered glass screen protector with auto-alignment tray
-- [Samsung 27" 1080p Computer Monitor (LF27T350FHNXZA)](https://www.amazon.com/SAMSUNG-27-inch-Border-Less-FreeSync-LF27T350FHNXZA/dp/B08FF3JQ28) — 27-inch borderless 1080p FreeSync desktop monitor
-- [Govee TV Backlight](https://www.amazon.com/Govee-Backlight-Fish-Eye-Correction-Function/dp/B0CKR74DM4) — Smart color-syncing LED backlight strip system for TVs
-- [Lenovo ThinkPad T-Series / X1 Carbon](https://www.lenovo.com/) — MIL-STD tested business laptops famed for spill-resistant keyboards and decade-long durability
-- [Framework Laptop 13 / 16](https://frame.work/) — Fully modular, user-repairable laptop with swappable ports, mainboards, and batteries
-- [Apple MacBook Air (M-Series)](https://www.apple.com/macbook-air/) — Fanless, all-day-battery aluminum laptop consistently recommended as the top everyday computer
-- [Dell UltraSharp 27" 4K USB-C Hub Monitor (U2725QE)](https://www.dell.com/) — Color-accurate IPS Black productivity monitor with single-cable 140W USB-C charging and Ethernet
-- [Logitech MX Master 3S / 4 Mouse](https://www.logitech.com/) — Ergonomic wireless productivity mouse with MagSpeed electromagnetic scroll wheel and multi-device switching
-- [Keychron Q-Series Mechanical Keyboard](https://www.keychron.com/) — CNC-machined solid aluminum hot-swappable QMK/VIA keyboard built to last decades
-- [Apple TV 4K](https://www.apple.com/apple-tv-4k/) — Snappy, ad-free living-room streaming box universally praised over sluggish smart-TV interfaces
-- [NVIDIA Shield TV Pro](https://www.nvidia.com/en-us/shield/shield-tv-pro/) — Power-user Android TV box with full lossless audio passthrough for Plex and local media servers
-- [Ubiquiti UniFi Cloud Gateway Ultra & U7 Pro](https://ui.com/) — Prosumer local-control router and Wi-Fi 7 access points with zero subscription fees
-- [Synology DiskStation DS923+ / DS423+ NAS](https://www.synology.com/) — Reliable 4-bay home network storage server for local photo backups, media, and Docker apps
-- [UGREEN NASync DXP4800 Plus](https://nas.ugreen.com/) — Aluminum 4-bay NAS hardware trending heavily on r/homelab for 10GbE networking and open OS support
-- [Samsung T7 Shield Portable SSD](https://www.samsung.com/us/computing/memory-storage/portable-solid-state-drives/) — IP65 ruggedized rubberized external NVMe SSD built for drops, dust, and fast transfers
-- [WD_BLACK SN850X NVMe SSD](https://www.westerndigital.com/) — High-endurance PCIe Gen4 internal SSD widely trusted for desktops, laptops, and PS5 upgrades
-- [CyberPower CP1500PFCLCD Pure Sine Wave UPS](https://www.cyberpowersystems.com/) — Battery backup and surge protector that shields desktops, NAS units, and routers from power blips
-- [CalDigit TS4 Thunderbolt 4 Dock](https://www.caldigit.com/) — 18-port aluminum desktop dock widely considered the gold standard for single-cable laptop setups
-- [iFixit Pro Tech Toolkit](https://www.ifixit.com/) — 64-bit precision driver kit, spudgers, and opening tools backed by a lifetime warranty
-- [Bambu Lab A1 / P1S 3D Printer](https://bambulab.com/) — Reliable out-of-the-box 3D printers dominating home prototyping, replacement parts, and workshop prints
-- [Kobo Clara BW / Kindle Paperwhite](https://us.kobobooks.com/) — Waterproof glare-free E-Ink e-readers built for weeks of battery life and distraction-free reading
-- [YubiKey 5C NFC Security Key](https://www.yubico.com/) — Crushproof, waterproof hardware 2FA/passkey token for phishing-resistant account security
-- [UGREEN Nexode Pro 100W / 160W GaN Charger](https://www.ugreen.com/) — High-efficiency multi-port desktop and wall GaN charger for powering multiple laptops simultaneously    
-- [WHOOSH! Laptop Screen Cleaner Spray & Wipe](https://www.amazon.com/WHOOSH-Screen-Cleaner-Kit-Smartphones/dp/B07BVZ4TN7) — Screen cleaning spray and microfiber wipe kit for monitors, laptops, and phones
-
-[↑ Back to Top](#products)
-
-
-
 ## Tools
+
+### Companies
+- [Knipex](https://www.knipex-tools.com/) (Germany) — Precision pliers and hand tools
+- [Makita](https://www.makitatools.com/) (Japan) — Cordless power tools, outdoor equipment, and jobsite gear
+- [Rockwell](https://www.rockwelltools.com/) (USA) — Power tools and home DIY equipment
 
 ### Products
 - [DEWALT 20V MAX XR 1/2" Cordless Hammer Drill (DCD1007B)](https://www.amazon.com/DEWALT-Cordless-Hammer-Drill-DCD1007B/dp/B0D8TM5MW4) — 20V MAX XR brushless 1/2-inch cordless hammer drill (tool only)
@@ -915,7 +917,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Starrett 12-Inch Combination Square](https://www.starrett.com/) — Hardened American-made precision layout square trusted by woodworkers and metalworkers
 - [Vessel Ball Grip Screwdriver (No. 220)](https://vesseltools.com/) — Japanese ergonomic ball-handle screwdriver with JIS-compatible tips that prevent cam-out
 - [Bahco 9031 Wide-Jaw Adjustable Wrench](https://www.bahco.com/) — Swedish-designed ergonomic adjustable wrench with zero-slop jaws and extra-wide capacity
-- [Bessey K Body REVO Parallel Bar Clamps](https://www.bessey.de/en-US) — Heavy-duty German woodworking clamps delivering flat, non-marring clamping force for glue-ups   
+- [Bessey K Body REVO Parallel Bar Clamps](https://www.bessey.de/en-US) — Heavy-duty German woodworking clamps delivering flat, non-marring clamping force for glue-ups
 - [FLEXTAILGEAR Mini Bike Tire Pump](https://www.amazon.com/FLEXTAILGEAR-Professional-Taillight-Portable-Motorcycle/dp/B0F32BLDBQ) — Compact portable electric air pump for bike and motorcycle tires
 - [DEWALT XR POWER DETECT 1/2" Cordless Hammer Drill (DCD998W1)](https://www.lowes.com/pd/DEWALT-XR-POWER-DETECT-1-2-in-20-Volt-Max-Variable-Speed-Brushless-Cordless-Hammer-Drill-1-Battery-Included/1002097694) — 20V MAX XR brushless hammer drill kit with battery
 - [Screw Extractor Set](https://www.amazon.com/Extractor-Set-Christmas-Stocking-Stuffers-Stripped/dp/B0BTNT4225) — Drill-out screw and bolt extractor set for stripped fasteners
@@ -935,11 +937,6 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Sewer Jetter Kit](https://www.amazon.com/Pressure-5800PSI-Cleaner-Rotating-Waterproof/dp/B085WJ4GWG) — Pressure-washer sewer and drain jetting hose/nozzle kit
 - [Werner 6-Foot Fiberglass Stepladder (300-lb)](https://www.amazon.com/Werner-6207-300-Pound-Fiberglass-Stepladder/dp/B00004RKAM) — 6-foot Type IA 300-lb rated non-conductive fiberglass stepladder
 - [SurfaceMaxx 1/4" x 50' Drain Cleaner Hose](https://www.lowes.com/pd/SurfaceMaxx-Drain-Cleaner-Hose-1-4-in-x-50-ft-Pressure-Washer-Hose/5013764753) — 50-foot drain cleaning hose attachment for pressure washers
-
-### Companies
-- [Knipex](https://www.knipex-tools.com/) (Germany) — Precision pliers and hand tools
-- [Makita](https://www.makitatools.com/) (Japan) — Cordless power tools, outdoor equipment, and jobsite gear
-- [Rockwell](https://getrockwell.com/) (USA) — Power tools and home DIY equipment
 
 [↑ Back to Top](#products)
 
@@ -991,6 +988,6 @@ Curated directory of reliable, long-lasting products, tools, and brands across 1
 - [Gorilla Carts Heavy-Duty Poly Utility Dump Cart](https://www.amazon.com/Gorilla-Carts-GOR6PS-Heavy-Duty-Convertible/dp/B01BECQF6K) — Heavy-duty poly dump cart for hauling soil, yard waste, and gear
 - [Fiskars Bypass Pruning Shears](https://www.amazon.com/Fiskars-91095935J-Bypass-Pruning-Shears/dp/B00002N66H) — Bypass hand pruners for trimming stems, branches, and plants
 
-[↑ Back to Top](#products)  
+[↑ Back to Top](#products)
 
 

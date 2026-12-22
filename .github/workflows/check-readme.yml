@@ -1,0 +1,86 @@
+name: Check README
+
+on:
+  push:
+    branches: [main]
+    paths: ["README.md", ".github/workflows/check-readme.yml"]
+  pull_request:
+    paths: ["README.md", ".github/workflows/check-readme.yml"]
+
+jobs:
+  validate-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate markdown links, anchors, and formatting
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          from collections import defaultdict
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              raw = f.read()
+          lines = raw.splitlines()
+          errors = []
+
+          def slugify(text):
+              s = text.lower()
+              s = re.sub(r"`|\*\*|\*|__|_", "", s)
+              s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
+              s = re.sub(r"[^\w\s-]", "", s, flags=re.U)
+              s = re.sub(r"\s+", "-", s.strip())
+              return s
+
+          headings = []
+          for i, line in enumerate(lines, 1):
+              m = re.match(r"^(#{1,6})\s+(.*)$", line)
+              if m:
+                  headings.append((i, len(m.group(1)), m.group(2).strip()))
+
+          anchors = set()
+          seen_slugs = defaultdict(int)
+          for _, _, txt in headings:
+              sl = slugify(txt)
+              anchors.add(f"{sl}-{seen_slugs[sl]}" if seen_slugs[sl] else sl)
+              seen_slugs[sl] += 1
+
+          seen_urls = {}
+          for i, line in enumerate(lines, 1):
+              if line != line.rstrip():
+                  errors.append(f"L{i}: trailing whitespace")
+              for m in re.finditer(r"\[([^\]]*)\]\(([^)]*)\)", line):
+                  text, url = m.group(1), m.group(2).strip()
+                  if not text.strip():
+                      errors.append(f"L{i}: empty link text for {url}")
+                  if not url:
+                      errors.append(f"L{i}: empty URL for [{text}]")
+                  elif url.startswith("#"):
+                      if url[1:].lower() not in anchors:
+                          errors.append(f"L{i}: broken internal anchor {url}")
+                  elif url.startswith("http://"):
+                      errors.append(f"L{i}: non-HTTPS URL {url}")
+                  elif not re.match(r"^https://", url):
+                      errors.append(f"L{i}: invalid URL scheme {url}")
+                  elif "(" in url:
+                      errors.append(f"L{i}: unescaped '(' in URL {url}")
+                  elif re.match(r"^https://www\.amazon\.com/(?:[^/]+/)?dp/([A-Z0-9]{10})", url):
+                      asin = re.match(r"^https://www\.amazon\.com/(?:[^/]+/)?dp/([A-Z0-9]{10})", url).group(1)
+                      if asin in seen_urls:
+                          errors.append(f"L{i}: duplicate Amazon ASIN {asin} (already on L{seen_urls[asin]})")
+                      else:
+                          seen_urls[asin] = i
+
+          # Detect trailing URL fragments caused by unescaped parens
+          for i, line in enumerate(lines, 1):
+              if re.search(r"\]\(https?://[^)]*\([^)]*\)", line):
+                  errors.append(f"L{i}: unescaped parenthesis inside markdown link URL")
+
+          if errors:
+              print(f"Found {len(errors)} issue(s):")
+              for e in errors[:50]:
+                  print(" -", e)
+              sys.exit(1)
+
+          print(f"README.md passed all checks ({len(lines)} lines, {len(headings)} headings).")
+          PY
