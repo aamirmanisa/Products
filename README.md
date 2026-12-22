@@ -205,7 +205,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 - [Koch-Chemie Pol Star & Gsf](https://www.koch-chemie.com/) — German pro-grade pH-neutral snow foam and interior leather/Alcantara/textile cleaner
 - [P&S Brake Buster](https://psdetailproducts.com/) — Non-acidic foaming wheel and tire cleaner staple for stripping brake dust safely
 - [P&S Xpress Interior Cleaner](https://psdetailproducts.com/) — Residue-free, factory-matte interior cleaner safe on dashboards, vinyl, and leather
-- [303 Aerospace Protectant](https://www.goldeagle.com/brands/303-products/) — UV-blocking satin protectant that stops dashboard cracking and exterior plastic fading
+- [303 Aerospace Protectant](https://www.goldeagle.com/product/303-aerospace-protectant/) — UV-blocking satin protectant that stops dashboard cracking and exterior plastic fading
 - [Turtle Wax Hybrid Solutions Ceramic Spray Coating](https://www.turtlewax.com/) — Affordable SiO2 spray sealant praised on r/AutoDetailing for durability far above its price
 - [The Rag Company Eagle Edgeless Microfiber](https://theragcompany.com/) — High-GSM Korean split-microfiber towels that prevent clear-coat swirl marks
 - [Stoner Invisible Glass](https://www.invisibleglass.com/) — Ammonia-free, streak-free automotive glass cleaner safe for tinted windows
@@ -294,7 +294,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 - [Aquaphor Healing Ointment](https://www.aquaphorus.com/) — Petrolatum-lanolin occlusive staple used daily for chapped lips, slugging, and cracked skin
 - [Paula's Choice 2% BHA Liquid Exfoliant](https://www.paulaschoice.com/) — Cult-favorite salicylic acid leave-on exfoliant for clearing pores and smoothing texture
 - [The Ordinary Glycolic Acid 7% Exfoliating Toner](https://theordinary.com/) — Multi-use budget exfoliating toner used on face, scalp, and body across skincare communities
-- [Biore UV Aqua Rich Watery Essence SPF 50+](https://www.kao.com/global/en/) — Cult-favorite Japanese daily sunscreen praised for weightless, zero-white-cast wear
+- [Biore UV Aqua Rich Watery Essence SPF 50+](https://www.biore.com/en-gb/products/biore-uv-aqua-rich-watery-essence-spf50/) — Cult-favorite Japanese daily sunscreen praised for weightless, zero-white-cast wear
 - [Philosophy Amazing Grace Lotion](https://philosophy.com/products/amazing-grace-firming-body-emulsion?variant=43879354859774) — Scented firming body lotion/emulsion
 - [Shark HD430 FlexStyle Air Styling & Drying System](https://www.amazon.com/dp/B0B89P16MC) — Multi-attachment air styler and hair dryer
 - [Groom Mate Platinum Nose & Ear Hair Trimmer](https://www.amazon.com/Groom-Mate-Platinum-Nose-Trimmer/dp/B000EBFJXS) — Manual nose and ear hair trimmer
@@ -319,7 +319,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 - [The Company Store Company Cotton Quilt](https://www.thecompanystore.com/) — Heavyweight, machine-washable cotton top-layer quilt frequently highlighted in BIFL bedding setups
 - [Libeco Belgian Linen Sheets](https://www.libeco.com/) — Master-woven Belgian flax linen sheets that soften over decades without thinning out
 - [Linoto 100% Linen Sheet Set](https://www.linoto.com/) — Heavyweight, cut-and-sewn New York real linen sheets praised on r/Bedding for unmatched durability
-- [Target Threshold Performance 400TC Cotton Sheets](https://www.target.com/) — Top-rated budget cotton sateen sheets widely praised on Reddit for longevity and fitted-sheet grip
+- [Target Threshold Performance 400TC Cotton Sheets](https://www.target.com/p/solid-performance-400-thread-count-sheet-set-threshold-153/-/A-51846287) — Top-rated budget cotton sateen sheets widely praised on Reddit for longevity and fitted-sheet grip
 - [Sleep On Latex Pure Green Mattress](https://sleeponlatex.com/) — Solid Dunlop natural latex mattress praised across r/Mattress and r/BuyItForLife for resisting sagging
 - [Engineered Sleep DUO Mattress](https://engineeredsleep.com/collections/mattresses) — Modular flippable mattress with a zip-off replaceable comfort layer built for long-term serviceability
 - [Avocado Green Mattress](https://www.avocadogreenmattress.com/) — GOTS/GOLS-certified organic latex and pocketed-coil mattress handcrafted in California
@@ -343,8 +343,8 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 ### Products
 - [Rust-Oleum EpoxyShield Clear High-Gloss Coating](https://www.homedepot.com/p/Rust-Oleum-EpoxyShield-90-oz-Clear-High-Gloss-2-Part-Epoxy-Interior-Low-VOC-Premium-Concrete-Garage-Floor-Paint-Top-Coat-Kit-365188/314107317) — 90 oz clear high-gloss 2-part topcoat kit for concrete garage floors
 - [NewAge Products Pro Series 3.0 Garage Cabinets](https://newageproducts.com/) — Welded 18-gauge steel garage cabinetry consistently top-ranked on r/garageporn
-- [U.S. General Series 3 Rolling Tool Cabinet](https://www.harborfreight.com/) — Heavy-duty powder-coated rolling tool chest widely regarded as the best value alternative to Snap-on
-- [Husky Heavy-Duty Welded Garage Cabinets](https://www.homedepot.com/) — 20-gauge welded steel wall and base cabinets praised for durability and frequent sale value
+- [U.S. General Series 3 Rolling Tool Cabinet](https://www.harborfreight.com/brands/us-general/series-3.html) — Heavy-duty powder-coated rolling tool chest widely regarded as the best value alternative to Snap-on
+- [Husky Heavy-Duty Welded Garage Cabinets](https://www.homedepot.com/b/Garage-Garage-Storage-Garage-Storage-Systems/Husky/N-5yc1vZ2fkookgZrd) — 20-gauge welded steel wall and base cabinets praised for durability and frequent sale value
 - [Seville Classics UltraHD Workbench & Cabinets](https://www.sevilleclassics.com/) — Solid beechwood-top steel workbench and textured-steel cabinets beloved for home workshops
 - [Gladiator GearTrack & GearWall Organization System](https://www.gladiatorgarageworks.com/) — Modular heavy-duty slatwall panels, hooks, and wall cabinets built for garage abuse
 - [Wall Control Metal Pegboard System](https://www.wallcontrol.com/) — USA-made 20-gauge galvanized steel pegboards that hold heavy tools without sagging or tearing
@@ -352,9 +352,9 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 - [RaceDeck Free-Flow Garage Flooring](https://racedeck.com/) — Made-in-USA interlocking modular garage tiles resistant to oil, gas, and floor jacks
 - [Barrina T5 / T8 LED Shop Lights](https://barrina-led.com/) — Linkable, super-bright 5000K–6500K LED shop lights favored for instantly transforming dark garages
 - [Fleximounts Overhead Garage Storage Rack](https://www.fleximounts.com/) — Heavy-gauge cold-rolled steel ceiling storage racks rated up to 600 lbs for seasonal totes
-- [HDX 27-Gallon Tough Storage Tote](https://www.homedepot.com/) — Heavy-duty stackable black-and-yellow storage bins used across organized workshops and garages
+- [HDX 27-Gallon Tough Storage Tote](https://www.homedepot.com/p/HDX-27-Gal-Tough-Storage-Bin-Tote-in-Black-and-Yellow-999-27G-HDX/327528802) — Heavy-duty stackable black-and-yellow storage bins used across organized workshops and garages
 - [QuickJack Portable Car Lift](https://www.quickjack.com/) — Hydraulic portable vehicle lift frame giving home mechanics safe under-car access in standard garages
-- [Daytona Super Duty 3-Ton Floor Jack](https://www.harborfreight.com/) — Low-profile steel hydraulic floor jack famous for matching pro-shop specs at a fraction of the price
+- [Daytona Super Duty 3-Ton Floor Jack](https://www.harborfreight.com/automotive/jacks-jack-stands/floor-jacks/3-ton/3-ton-low-profile-super-duty-floor-jack-with-rapid-pump-yellow-63183.html) — Low-profile steel hydraulic floor jack famous for matching pro-shop specs at a fraction of the price
 - [ESCO 3-Ton Performance Jack Stands](https://esco.net/) — Flat rubber-padded pin-style jack stands preferred by DIY mechanics over ratcheting stands for safety
 - [RIDGID 16-Gallon Wet/Dry Shop Vac (WD1680)](https://www.ridgid.com/) — High-suction garage vacuum backed by RIDGID's lifetime warranty and wide filter/hose availability
 - [LiftMaster 98022 Wall-Mount Jackshaft Garage Door Opener](https://www.liftmaster.com/) — Direct-drive side-mount garage door opener that frees up overhead ceiling space and runs ultra-quiet
@@ -447,7 +447,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 - [Sunco 10-Pack A15 LED Light Bulb](https://www.amazon.com/Sunco-Lighting-Equivalent-Dimmable-Appliance/dp/B07LFRSL83) — Dimmable A15 LED bulbs for appliances, ceiling fans, and fixtures
 - [Large Heat Resistant Mat](https://www.amazon.com/Resistant-Curling-Straightener-Styling-Silicone/dp/B08ZKP72WM) — Silicone heat-resistant mat for hot styling tools or surfaces
 - [Simple Houseware 4-Pack Drawer Organizer Set](https://www.amazon.com/dp/B07Q3XZ8Z6) — Fabric/mesh drawer organizers
-- [Miyili Hand Towel Holder](https://www.amazon.com/KLXHOME-Bathroom-Mounted-Stainless-Polished/dp/B086HKBTH8) — Wall-mounted polished stainless steel hand towel holder
+- [Miyili Hand Towel Holder](https://www.wayfair.com/home-improvement/pdp/wking-miyili-stainless-steel-wall-mounted-hand-towel-bar-with-modern-square-design-polished-finish-for-bathroom-kitchen-and-laundry-room-wbng2527.html) — Wall-mounted polished stainless steel hand towel holder
 - [Modern Chrome LED Chandelier with Remote Control](https://www.amazon.com/dp/B0CKVCDYN2) — Chrome LED chandelier with remote control
 - [Tiblue Insulated Lunch Bag](https://www.amazon.com/Insulated-Lunch-Bag-Women-Men/dp/B07WVWSVL3) — Insulated lunch bag
 - [Metal Furniture Support Legs (Adjustable Height, Heavy Duty)](https://www.amazon.com/dp/B08R6X9X3K) — Heavy-duty adjustable-height metal support legs for furniture
@@ -623,7 +623,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 - [Knife Sharpening Stone Set](https://www.amazon.com/Sharpening-HMPLL-Whetstone-Professional-Flattening/dp/B0913DMDP4) — Whetstone sharpening set with flattening stone
 - [Cuisinart 14-Cup Food Processor (DFP-14BCNY)](https://www.amazon.com/Cuisinart-DFP-14BCNY-Processor-Brushed-Stainless/dp/B01AXM4WV2) — 14-cup food processor for chopping, slicing, and dough
 - [Fiskars 7-Inch Fast-Prep Kitchen Shears](https://www.amazon.com/Fiskars-All-purpose-Kitchen-Shears-510041-1001/dp/B0108YGV8C) — All-purpose 7-inch kitchen shears
-- [Weber Genesis Grill](https://www.amazon.com/s?k=weber+genesis+grill) — Weber Genesis gas grill search/catalog page
+- [Weber Genesis Grill](https://amer.weber.com/en-us/collections/genesis) — Weber Genesis gas grill collection
 - [Victorinox Fibrox 8-Inch Chef's Knife](https://www.amazon.com/Victorinox-Fibrox-Chefs-Knife-8-Inch/dp/B008M5U1C2) — Lightweight 8-inch chef's knife with Fibrox handle
 
 [↑ Back to Top](#products)
@@ -769,21 +769,21 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 - [Watts Pressure Vacuum Breaker (800M4-QT)](https://www.homedepot.com/p/Watts-1-in-Pressure-Vacuum-Breaker-800M4-QT/100023435) — 1-inch pressure vacuum breaker assembly for backflow prevention
 - [Garden Hose Quick Connector](https://www.amazon.com/dp/B086PZG7S6) — Quick-release connector for attaching and swapping garden hoses
 - [Rachio 3 Smart Sprinkler Controller](https://rachio.com/) — Weather-aware Wi-Fi irrigation controller consistently ranked #1 on r/irrigation and r/lawncare
-- [Hunter Hydrawise Pro-HC Controller](https://www.hunterindustries.com/) — Commercial-grade Wi-Fi irrigation controller favored by pros for predictive watering and flow-meter alerts
-- [Rain Bird ESP-TM2 Irrigation Controller](https://www.rainbird.com/) — Simple, ultra-reliable contractor-grade sprinkler timer with optional LNK2 Wi-Fi module
-- [Hunter MP Rotator Nozzles](https://www.hunterindustries.com/) — Multi-stream rotary nozzles that cut water waste by up to 30% and resist wind drift
-- [Rain Bird R-VAN Rotary Nozzles](https://www.rainbird.com/) — Hand-adjustable multi-stream rotary nozzles with pull-up flush to clear dirt and grit
-- [Rain Bird 1800 Series Pop-Up Spray Body (1804-SAM-PRS)](https://www.rainbird.com/) — Commercial-standard pop-up spray head with built-in pressure regulation and check valve
-- [Rain Bird 5000 Series Gear-Drive Rotor (5004-PC-SAM-PRS)](https://www.rainbird.com/) — Heavy-duty medium-to-large turf rotor prized for Rain Curtain uniform water distribution
-- [Hunter PGP Ultra Rotor](https://www.hunterindustries.com/) — Flagship gear-drive rotor with automatic arc return and non-strippable drive mechanism
-- [Rain Bird HE-VAN High-Efficiency Variable Arc Nozzles](https://www.rainbird.com/) — Even-coverage spray nozzles engineered to eliminate dry brown spots around sprinkler heads
-- [Rain Bird DV / DVF 100 Irrigation Valve](https://www.rainbird.com/) — Double-filtered 1-inch solenoid manifold valve trusted by irrigation techs for easy servicing
-- [Hunter PGV-101G Irrigation Valve](https://www.hunterindustries.com/) — Heavy-duty residential manifold valve with flow control and captive bonnet screws
+- [Hunter Hydrawise Pro-HC Controller](https://www.hunterindustries.com/irrigation-product/controllers/pro-hc) — Commercial-grade Wi-Fi irrigation controller favored by pros for predictive watering and flow-meter alerts
+- [Rain Bird ESP-TM2 Irrigation Controller](https://www.rainbird.com/products/esp-tm2-series-controllers) — Simple, ultra-reliable contractor-grade sprinkler timer with optional LNK2 Wi-Fi module
+- [Hunter MP Rotator Nozzles](https://www.hunterindustries.com/irrigation-product/mp-rotator/standard-mp-rotatorr-nozzle) — Multi-stream rotary nozzles that cut water waste by up to 30% and resist wind drift
+- [Rain Bird R-VAN Rotary Nozzles](https://www.rainbird.com/products/r-van-rotary-nozzles) — Hand-adjustable multi-stream rotary nozzles with pull-up flush to clear dirt and grit
+- [Rain Bird 1800 Series Pop-Up Spray Body (1804-SAM-PRS)](https://www.rainbird.com/products/1800-series-spray-sprinkler-bodies) — Commercial-standard pop-up spray head with built-in pressure regulation and check valve
+- [Rain Bird 5000 Series Gear-Drive Rotor (5004-PC-SAM-PRS)](https://www.rainbird.com/products/5000-series) — Heavy-duty medium-to-large turf rotor prized for Rain Curtain uniform water distribution
+- [Hunter PGP Ultra Rotor](https://www.hunterindustries.com/irrigation-product/rotors/pgp-ultra) — Flagship gear-drive rotor with automatic arc return and non-strippable drive mechanism
+- [Rain Bird HE-VAN High-Efficiency Variable Arc Nozzles](https://www.rainbird.com/products/he-van-high-efficiency-variable-arc-nozzles) — Even-coverage spray nozzles engineered to eliminate dry brown spots around sprinkler heads
+- [Rain Bird DV / DVF 100 Irrigation Valve](https://www.rainbird.com/products/dvdvf-series) — Double-filtered 1-inch solenoid manifold valve trusted by irrigation techs for easy servicing
+- [Hunter PGV-101G Irrigation Valve](https://www.hunterindustries.com/irrigation-product/1-pgv/pgv-101-g) — Heavy-duty residential manifold valve with flow control and captive bonnet screws
 - [King Innovation DryConn Waterproof Wire Connectors](https://www.kinginnovation.com/) — Silicone-filled direct-bury wire nuts essential for preventing valve-box electrical corrosion
-- [Rain Bird WR2 Wireless Rain/Freeze Sensor](https://www.rainbird.com/) — Automatically pauses watering cycles during rainfall or freezing temperatures
+- [Rain Bird WR2 Wireless Rain/Freeze Sensor](https://www.rainbird.com/products/wr2-wr2-48-series-wireless-rainfreeze-sensors) — Automatically pauses watering cycles during rainfall or freezing temperatures
 - [Netafim Techline CV Drip Tubing](https://www.netafimusa.com/) — Commercial pressure-compensating subsurface and bed dripline with built-in check valves
-- [Rain Bird XFD On-Surface Dripline](https://www.rainbird.com/) — Flexible, kink-resistant copper-shielded drip irrigation tubing for garden beds and shrubs
-- [Rain Bird Swing Pipe (Funny Pipe) & Spiral Barb Elbows](https://www.rainbird.com/) — Flexible polyethylene riser tubing that cushions sprinkler heads against lawnmower strikes
+- [Rain Bird XFD On-Surface Dripline](https://www.rainbird.com/products/xfd-surface-dripline) — Flexible, kink-resistant copper-shielded drip irrigation tubing for garden beds and shrubs
+- [Rain Bird Swing Pipe (Funny Pipe) & Spiral Barb Elbows](https://www.rainbird.com/products/swing-pipe) — Flexible polyethylene riser tubing that cushions sprinkler heads against lawnmower strikes
 - [Orbit B-hyve XD Smart Hose Faucet Timer](https://www.orbitonline.com/) — Weather-sensing programmable hose-bib timer for above-ground zones and garden beds
 - [Dramm ColorStorm Brass Impact Sprinkler](https://www.dramm.com/) — Heavy-duty solid brass pulsating tripod/sled sprinkler built to outlast plastic oscillating units
 - [Melnor XT Metal Turbo Oscillating Sprinkler](https://melnor.com/) — Aluminum-base oscillating lawn sprinkler with brass nozzles for reliable hose-end coverage
@@ -849,7 +849,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 - [Samsonite Framelock Max Large Spinner](https://shop.samsonite.com/collections/framelock-max/framelock-max-large-spinner/149619XXXX.html?dwvar_149619XXXX_color=1496194127&cgid=framelock-max) — Large hardside spinner suitcase with frame lock closure
 - [Etekcity Luggage Scale](https://www.amazon.com/dp/B0822G8NCF) — Compact luggage weight scale for travel
 - [TESSAN Universal Travel Adapter](https://www.amazon.com/dp/B0CSDH16QP) — International travel plug adapter for outlets abroad
-- [Specialized Bike Helmet](https://www.specialized.com/us/en/search/helmet) — Cycling helmet catalog for road, mountain, and commuting rides
+- [Specialized Bike Helmet](https://www.specialized.com/us/en/shop/cycling-gear/bike-accessories/bike-helmets) — Cycling helmet catalog for road, mountain, and commuting rides
 - [tomtoc Travel Backpack](https://www.amazon.com/tomtoc-Backpack-Water-resistant-Lightweight-Weekender/dp/B097P4JVP7) — Water-resistant travel and weekender backpack
 - [tomtoc Compact EDC Sling Bag](https://www.amazon.com/tomtoc-Minimalist-Shoulder-Crossbody-Lightweight/dp/B08HSZ7HSF) — Minimalist crossbody sling bag for everyday carry and travel
 - [Relavel Travel Makeup Train Case](https://www.amazon.com/dp/B07MHR69X4) — Structured travel cosmetic and makeup organizer case
@@ -907,9 +907,9 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 - [Tekton 3/8-Inch Drive 6-Point Socket & Ratchet Set](https://www.tekton.com/) — No-skip SAE and metric mechanics socket set backed by Tekton's photo-only lifetime warranty
 - [Fluke 117 / 87V Digital Multimeter](https://www.fluke.com/) — Industry-standard ruggedized electrical test meter trusted by electricians for multi-decade safety
 - [Klein Tools 11-in-1 Screwdriver / Nut Driver](https://www.kleintools.com/) — Tradesperson pocket staple combining the most common residential bits and nut drivers in one handle
-- [Milwaukee M12 FUEL 1/4" Hex Impact Driver & Installation Driver](https://www.milwaukeetool.com/) — Compact 12V brushless powerhouse favored over bulky 18V drills for 90% of home and shop tasks
-- [Milwaukee FASTBACK 6-in-1 Folding Utility Knife](https://www.milwaukeetool.com/) — One-handed press-and-flip utility knife with integrated locking screwdriver bit holder
-- [Milwaukee PACKOUT Modular Tool Storage System](https://www.milwaukeetool.com/) — Impact-resistant interlocking rolling toolboxes and organizers dominating jobsite and garage storage
+- [Milwaukee M12 FUEL 1/4" Hex Impact Driver & Installation Driver](https://www.milwaukeetool.com/products/details/m12-fuel-1-4-hex-impact-driver/3453-20) — Compact 12V brushless powerhouse favored over bulky 18V drills for 90% of home and shop tasks
+- [Milwaukee FASTBACK 6-in-1 Folding Utility Knife](https://www.milwaukeetool.com/products/details/fastback-6in1-folding-utility-knife/48-22-1505) — One-handed press-and-flip utility knife with integrated locking screwdriver bit holder
+- [Milwaukee PACKOUT Modular Tool Storage System](https://www.milwaukeetool.com/products/storage-solutions/packout) — Impact-resistant interlocking rolling toolboxes and organizers dominating jobsite and garage storage
 - [Stanley FatMax 25-Foot Tape Measure](https://www.stanleytools.com/) — Heavy-duty Mylar-coated tape measure with 14-foot standout trusted on construction sites
 - [Estwing 16 oz / 20 oz One-Piece Forged Steel Hammer](https://www.estwing.com/) — Solid USA-forged steel framing and claw hammer with shock-reduction grip that cannot break at the neck
 - [Channellock 430 / 440 Tongue & Groove Pliers](https://channellock.com/) — Classic American-made high-carbon steel slip-joint pliers built for generations of plumbing and shop work
