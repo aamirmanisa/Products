@@ -2,7 +2,7 @@
 Curated directory of reliable, long-lasting products, tools, and brands across 20 categories—from apparel, kitchen, and home to tech, tools, and outdoors.
 
 ## Resources
-- [Personal BIFL Bible](https://docs.google.com/document/d/18mNjTbQo2lAsooXA022Qwe60rrBn41IuwAsaUGqc2HM/edit?pli=1&tab=t.0#heading=h.67m41mp1yhzi) — Personal purchasing guide
+- [Personal BIFL Bible](https://docs.google.com/document/d/18mNjTbQo2lAsooXA022Qwe60rrBn41IuwAsaUGqc2HM/edit?tab=t.0#heading=h.67m41mp1yhzi) — Personal purchasing guide
 - [Looria](https://www.looria.com/) — Aggregates reviews to surface top-rated products
 - [BuyItForLife](https://buyitforlife.com/) — Durable, long-lasting products curated for longevity
 
@@ -24,10 +24,9 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 - [🐜 Pest Control](#pest-control)
 - [💦 Sprinkler System](#sprinkler-system)
 - [📱 Tech](#tech)
-- [✈️ Travel](#travel)
 - [🔧 Tools](#tools)
+- [✈️ Travel](#travel)
 - [🌿 Yard and Outdoors](#yard-and-outdoors)
-
 
 
 ## Apparel
@@ -148,14 +147,14 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 - [Rasasi — Hawas for Him](https://www.rasasi.com/) — High-projection Middle Eastern fresh plum-ambergris staple praised for everyday longevity
 
 ### Sites
-- [Oriental Fragrance](https://www.oriental-fragrance.com/en/)
-- [Ajmal US](https://ajmalperfumeus.com/)
-- [MyPerfumesSelectUSA](https://www.myperfumesselectusa.com/)
-- [Parfum De France](https://perfumedefrance.com/)
-- [Scentsplit](https://www.scentsplit.com/)
-- [FragranceNet](https://www.fragrancenet.com/)
-- [FragranceX](https://www.fragrancex.com/)
-- [MaxAroma](https://www.maxaroma.com/)
+- [Oriental Fragrance](https://www.oriental-fragrance.com/en/) — Online retailer specializing in Middle Eastern perfumes and attars
+- [Ajmal US](https://ajmalperfumeus.com/) — Official US storefront for Ajmal perfumes, oud, and attar oils
+- [MyPerfumesSelectUSA](https://www.myperfumesselectusa.com/) — US distributor of Middle Eastern and Arabian fragrance brands
+- [Parfum De France](https://perfumedefrance.com/) — Specialty boutique offering designer, niche, and Middle Eastern fragrances
+- [Scentsplit](https://www.scentsplit.com/) — Fragrance decant retailer offering sample sizes of niche and luxury scents
+- [FragranceNet](https://www.fragrancenet.com/) — Discount online retailer for authentic designer and niche fragrances
+- [FragranceX](https://www.fragrancex.com/) — Discount fragrance storefront carrying thousands of designer and classic scents
+- [MaxAroma](https://www.maxaroma.com/) — Online fragrance retailer known for niche, designer, and Middle Eastern releases
 
 [↑ Back to Top](#products)
 
@@ -240,7 +239,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 - [Philips Sonicare ProtectiveClean 4100 / 5100](https://www.usa.philips.com/) — Dependable sonic toothbrush with pressure sensing and no unnecessary smart-app bloat
 - [Waterpik Aquarius Water Flosser](https://www.waterpik.com/) — Countertop oral irrigator built with stronger pressure and longer lifespan than cordless models
 - [Cocofloss](https://cocofloss.com/) — Textured woven dental floss repeatedly singled out on Reddit for noticeably cleaner flossing
-- [Simplehuman Tension Shower Caddy](https://www.simplehuman.com/) — Rust-proof stainless steel and anodized aluminum floor-to-ceiling shower pole caddy
+- [Simplehuman Tension Shower Caddy](https://www.simplehuman.com/products/tension-shower-caddy-8-ft) — Rust-proof stainless steel and anodized aluminum floor-to-ceiling shower pole caddy
 - [Dorai Bath Stone](https://doraihome.com/) — Rigid diatomaceous earth bath mat that absorbs water instantly and stays mold-free
 - [Fluidmaster 400A Toilet Fill Valve](https://www.fluidmaster.com/) — Classic plumber-standard replacement toilet fill valve for quiet, leak-free fills
 - [Dr. Bronner's Pure-Castile Liquid Soap](https://www.drbronner.com/) — Concentrated organic soap staple for body wash, foaming hand dispensers, and bathroom cleaning
@@ -285,7 +284,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 - [Oster Classic 76 Hair Clipper](https://www.osterpro.com/) — Heavy-duty detachable-blade rotary motor hair clipper trusted by barbers for decades
 - [Dyson Supersonic Hair Dryer](https://www.dyson.com/) — Intelligent heat-control hair dryer prized for rapid drying and reduced thermal damage
 - [Panasonic Nanoe Hair Dryer](https://shop.panasonic.com/) — Japanese moisture-infusing salon hair dryer praised on r/HaircareScience for multi-year durability
-- [Simplehuman Sensor Vanity Mirror](https://www.simplehuman.com/) — Stainless steel tru-lux LED makeup mirror built for long-term daily reliability
+- [Simplehuman Sensor Vanity Mirror](https://www.simplehuman.com/pages/category-sensor-mirror) — Stainless steel tru-lux LED makeup mirror built for long-term daily reliability
 - [K18 Leave-In Molecular Repair Hair Mask](https://www.k18hair.com/) — Biotech peptide leave-in mask clinically praised for reversing bleach and heat damage
 - [Nizoral Anti-Dandruff Shampoo](https://www.nizoral.com/) — 1% ketoconazole scalp treatment universally recommended across Reddit skincare and haircare subs
 - [CeraVe Moisturizing Cream](https://www.cerave.com/) — Fragrance-free ceramide barrier cream consistently ranked #1 everyday staple on r/SkincareAddiction
@@ -299,7 +298,7 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 - [Shark HD430 FlexStyle Air Styling & Drying System](https://www.amazon.com/dp/B0B89P16MC) — Multi-attachment air styler and hair dryer
 - [Groom Mate Platinum Nose & Ear Hair Trimmer](https://www.amazon.com/Groom-Mate-Platinum-Nose-Trimmer/dp/B000EBFJXS) — Manual nose and ear hair trimmer
 - [Kenra Professional Volume Spray 25 | Super Hold](https://www.amazon.com/dp/B01N2ROL68) — High-hold finishing hairspray
-- [Magnifeko Professional Hair Dryer](https://www.amazon.com.mx/Magnifeko-1875W-Professional-Dryer-Conditioning/dp/B07DKF5SQZ) — 1875W salon hair dryer
+- [Magnifeko Professional Hair Dryer](https://www.amazon.com.mx/Magnifeko-1875W-Professional-Dryer-Conditioning/dp/B07DKF5SQZ) — 1875W salon hair dryer *(Amazon Mexico)*
 - [Got2b Glued Spray Wax](https://www.amazon.com/dp/B08PLFZB89) — Aerosol styling spray wax for texture and hold
 - [BaBylissPRO Nano Titanium Ultra-Thin Hair Straightener](https://www.amazon.com/dp/B0CCWJ5J4S) — Ultra-thin titanium flat iron hair straightener
 - [Conair Double Ceramic 1-Inch Curling Iron](https://www.amazon.com/dp/B07CKKGR83) — 1-inch ceramic curling iron
@@ -508,7 +507,6 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 [↑ Back to Top](#products)
 
 
-
 ## Kitchen
 
 ### Companies
@@ -627,7 +625,6 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 - [Victorinox Fibrox 8-Inch Chef's Knife](https://www.amazon.com/Victorinox-Fibrox-Chefs-Knife-8-Inch/dp/B008M5U1C2) — Lightweight 8-inch chef's knife with Fibrox handle
 
 [↑ Back to Top](#products)
-
 
 
 ## Korean
@@ -792,7 +789,6 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 [↑ Back to Top](#products)
 
 
-
 ## Tech
 
 ### Products
@@ -833,54 +829,6 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 - [WHOOSH! Laptop Screen Cleaner Spray & Wipe](https://www.amazon.com/WHOOSH-Screen-Cleaner-Kit-Smartphones/dp/B07BVZ4TN7) — Screen cleaning spray and microfiber wipe kit for monitors, laptops, and phones
 
 [↑ Back to Top](#products)
-
-
-
-## Travel
-
-### Products
-- [EPICKA Universal Travel Adapter](https://www.amazon.com/EPICKA-Universal-Travel-Adapter-Power/dp/B078S3M2NX) — All-in-one international plug adapter with USB ports for worldwide travel
-- [Bonine MAX Chewable for Motion Sickness Relief](https://www.amazon.com/Bonine-Chewable-Motion-Sickness-Relief/dp/B0BZQNJM7X) — Chewable motion sickness relief tablets for travel
-- [AstroAI Tire Inflator](https://www.amazon.com/AstroAI-Portable-Compressor-Inflator-Motorcycle/dp/B07QR4Q42L) — Portable air compressor for tires on cars, motorcycles, and bikes
-- [BAGSMART Tote Bag](https://www.amazon.com/dp/B0CS2R1S1B) — Everyday and travel tote bag
-- [BALEINE Heavy Duty Garment Bag with Shoe Storage](https://www.amazon.com/BALEINE-Garment-Storage-Dresses-Essential/dp/B0C7BCV3XS) — Garment travel bag with dedicated shoe compartment for dresses and suits
-- [40" Garment Bags for Travel](https://www.amazon.com/dp/B09BPV31N7) — 40-inch garment bags for protecting hanging clothes during travel
-- [Etekcity Portable Digital Luggage Scale](https://www.amazon.com/Etekcity-Portable-Handheld-Suitcase-Temperature/dp/B082LYC2TN) — Handheld digital scale for weighing suitcases before flights
-- [Samsonite Framelock Max Large Spinner](https://shop.samsonite.com/collections/framelock-max/framelock-max-large-spinner/149619XXXX.html?dwvar_149619XXXX_color=1496194127&cgid=framelock-max) — Large hardside spinner suitcase with frame lock closure
-- [Etekcity Luggage Scale](https://www.amazon.com/dp/B0822G8NCF) — Compact luggage weight scale for travel
-- [TESSAN Universal Travel Adapter](https://www.amazon.com/dp/B0CSDH16QP) — International travel plug adapter for outlets abroad
-- [Specialized Bike Helmet](https://www.specialized.com/us/en/shop/cycling-gear/bike-accessories/bike-helmets) — Cycling helmet catalog for road, mountain, and commuting rides
-- [tomtoc Travel Backpack](https://www.amazon.com/tomtoc-Backpack-Water-resistant-Lightweight-Weekender/dp/B097P4JVP7) — Water-resistant travel and weekender backpack
-- [tomtoc Compact EDC Sling Bag](https://www.amazon.com/tomtoc-Minimalist-Shoulder-Crossbody-Lightweight/dp/B08HSZ7HSF) — Minimalist crossbody sling bag for everyday carry and travel
-- [Relavel Travel Makeup Train Case](https://www.amazon.com/dp/B07MHR69X4) — Structured travel cosmetic and makeup organizer case
-- [Chrome Industries Mini Kadet Sling Bag](https://www.amazon.com/Chrome-Industries-Kadet-Sling-Liter/dp/B08P57FJXY) — Compact crossbody sling bag for daily carry and travel
-- [Nikon Monarch 8x42 Binoculars](https://www.amazon.com/Nikon-16767-NIKON-Monarch-8x42/dp/B09GV5J647) — 8x42 roof-prism binoculars for travel, birding, and outdoor viewing
-- [MSR WindBurner Personal Stove System](https://www.amazon.com/MSR-WindBurner-Personal-System-1-0-Liter/dp/B00Y143XF0) — Windproof 1.0L stove system for backpacking and camping
-- [SE Bikes](https://www.sebikes.com/) — Bicycles and cruiser/BMX bikes for riding and commuting
-- [Briggs & Riley Baseline Essential Carry-On Spinner](https://www.briggs-riley.com/) — Ballistic-nylon carry-on with CX compression and an unconditional lifetime repair guarantee
-- [Travelpro Platinum Elite Carry-On Spinner](https://travelpro.com/) — Airline-crew favorite softside carry-on built for years of heavy overhead-bin mileage
-- [Pelican 1510 / 1535 Air Carry-On Case](https://www.pelican.com/) — Crushproof, watertight hard-shell carry-on case built for cameras, gear, and rough baggage handlers
-- [Osprey Farpoint 40 / Fairview 40 Travel Pack](https://www.osprey.com/) — Gold-standard carry-on travel backpack with stowable hipbelt backed by Osprey's All Mighty Guarantee
-- [Patagonia Black Hole Mini MLC 30L](https://www.patagonia.com/) — Weather-resistant convertible backpack/duffel widely praised on r/onebag as a personal-item workhorse
-- [Aer Travel Pack 3 / City Pack Pro 2](https://aersf.com/) — Structured 1680D Cordura ballistic nylon travel backpack dominating r/ManyBaggers setups
-- [Cotopaxi Allpa 35L Travel Pack](https://www.cotopaxi.com/) — Clamshell suitcase-style carry-on backpack with built-in mesh internal organization
-- [Peak Design Compression Packing Cubes](https://www.peakdesign.com/) — Ripstop nylon packing cubes with instant tear-away zippers and separate dirty-laundry compartments
-- [Eagle Creek Pack-It Isolate Compression Cubes](https://www.eaglecreek.com/) — Ultralight, translucent antimicrobial packing cubes trusted by long-term travelers
-- [Peak Design Tech Pouch](https://www.peakdesign.com/) — Origami-style clamshell organizer that keeps chargers, cables, and adapters neatly upright
-- [Alpaka Elements Tech Case](https://alpakagear.com/) — Weatherproof X-Pac tech organizer that converts into a compact crossbody sling at your destination
-- [Matador FlatPak Waterproof Toiletry Bottles & Soap Bar Case](https://www.matadorequipment.com/) — Ultralight welded Cordura travel bottles and dry-through soap pouch that never leak in luggage
-- [Gravel Explorer Slim / Plus Toiletry Bag](https://www.graveltravel.com/) — Durable hanging TPU-lined dopp kit with dedicated waterproof toothbrush and liquid pockets
-- [Heroclip Medium Carabiner Clip](https://www.gearaid.com/collections/heroclip) — Swivel-hook carabiner staple on r/onebag for hanging backpacks off airport bathroom doors and tables
-- [Anker Prime / Nano 100W GaN Wall Charger](https://www.anker.com/) — Compact multi-port GaN charger that powers a laptop, phone, and earbuds from a single outlet
-- [Anker 737 / Zolo 25K Power Bank](https://www.anker.com/) — High-output airline-approved portable battery pack capable of fast-charging laptops in transit
-- [Apple AirTag (4-Pack)](https://www.apple.com/airtag/) — Ultra-wideband luggage trackers essential for pinpointing delayed or misplaced checked bags
-- [Twelve South AirFly Pro 2](https://www.twelvesouth.com/) — Compact Bluetooth transmitter that pairs wireless headphones to airplane seatback audio jacks
-- [Trtl Travel Pillow](https://trtltravel.com/) — Packable internal-support fleece wrap that prevents head-bobbing on red-eye flights
-- [GL.iNet Beryl AX (GL-MT3000) Travel Router](https://www.gl-inet.com/) — Pocket Wi-Fi 6 travel router with built-in WireGuard VPN for sharing hotel Wi-Fi securely
-- [Coleman Gas Camping Stove](https://www.amazon.com/Coleman-2000020943NP-Classic-Propane-Stove/dp/B00005OU9D) — Classic two-burner propane camping stove
-
-[↑ Back to Top](#products)
-
 
 
 ## Tools
@@ -937,6 +885,52 @@ Curated directory of reliable, long-lasting products, tools, and brands across 2
 - [Sewer Jetter Kit](https://www.amazon.com/Pressure-5800PSI-Cleaner-Rotating-Waterproof/dp/B085WJ4GWG) — Pressure-washer sewer and drain jetting hose/nozzle kit
 - [Werner 6-Foot Fiberglass Stepladder (300-lb)](https://www.amazon.com/Werner-6207-300-Pound-Fiberglass-Stepladder/dp/B00004RKAM) — 6-foot Type IA 300-lb rated non-conductive fiberglass stepladder
 - [SurfaceMaxx 1/4" x 50' Drain Cleaner Hose](https://www.lowes.com/pd/SurfaceMaxx-Drain-Cleaner-Hose-1-4-in-x-50-ft-Pressure-Washer-Hose/5013764753) — 50-foot drain cleaning hose attachment for pressure washers
+
+[↑ Back to Top](#products)
+
+
+## Travel
+
+### Products
+- [EPICKA Universal Travel Adapter](https://www.amazon.com/EPICKA-Universal-Travel-Adapter-Power/dp/B078S3M2NX) — All-in-one international plug adapter with USB ports for worldwide travel
+- [Bonine MAX Chewable for Motion Sickness Relief](https://www.amazon.com/Bonine-Chewable-Motion-Sickness-Relief/dp/B0BZQNJM7X) — Chewable motion sickness relief tablets for travel
+- [AstroAI Tire Inflator](https://www.amazon.com/AstroAI-Portable-Compressor-Inflator-Motorcycle/dp/B07QR4Q42L) — Portable air compressor for tires on cars, motorcycles, and bikes
+- [BAGSMART Tote Bag](https://www.amazon.com/dp/B0CS2R1S1B) — Everyday and travel tote bag
+- [BALEINE Heavy Duty Garment Bag with Shoe Storage](https://www.amazon.com/BALEINE-Garment-Storage-Dresses-Essential/dp/B0C7BCV3XS) — Garment travel bag with dedicated shoe compartment for dresses and suits
+- [40" Garment Bags for Travel](https://www.amazon.com/dp/B09BPV31N7) — 40-inch garment bags for protecting hanging clothes during travel
+- [Etekcity Portable Digital Luggage Scale](https://www.amazon.com/Etekcity-Portable-Handheld-Suitcase-Temperature/dp/B082LYC2TN) — Handheld digital scale for weighing suitcases before flights
+- [Samsonite Framelock Max Large Spinner](https://shop.samsonite.com/collections/framelock-max/framelock-max-large-spinner/149619XXXX.html?dwvar_149619XXXX_color=1496194127&cgid=framelock-max) — Large hardside spinner suitcase with frame lock closure
+- [Etekcity Luggage Scale](https://www.amazon.com/dp/B0822G8NCF) — Compact luggage weight scale for travel
+- [TESSAN Universal Travel Adapter](https://www.amazon.com/dp/B0CSDH16QP) — International travel plug adapter for outlets abroad
+- [Specialized Bike Helmet](https://www.specialized.com/us/en/shop/cycling-gear/bike-accessories/bike-helmets) — Cycling helmet catalog for road, mountain, and commuting rides
+- [tomtoc Travel Backpack](https://www.amazon.com/tomtoc-Backpack-Water-resistant-Lightweight-Weekender/dp/B097P4JVP7) — Water-resistant travel and weekender backpack
+- [tomtoc Compact EDC Sling Bag](https://www.amazon.com/tomtoc-Minimalist-Shoulder-Crossbody-Lightweight/dp/B08HSZ7HSF) — Minimalist crossbody sling bag for everyday carry and travel
+- [Relavel Travel Makeup Train Case](https://www.amazon.com/dp/B07MHR69X4) — Structured travel cosmetic and makeup organizer case
+- [Chrome Industries Mini Kadet Sling Bag](https://www.amazon.com/Chrome-Industries-Kadet-Sling-Liter/dp/B08P57FJXY) — Compact crossbody sling bag for daily carry and travel
+- [Nikon Monarch 8x42 Binoculars](https://www.amazon.com/Nikon-16767-NIKON-Monarch-8x42/dp/B09GV5J647) — 8x42 roof-prism binoculars for travel, birding, and outdoor viewing
+- [MSR WindBurner Personal Stove System](https://www.amazon.com/MSR-WindBurner-Personal-System-1-0-Liter/dp/B00Y143XF0) — Windproof 1.0L stove system for backpacking and camping
+- [SE Bikes](https://www.sebikes.com/) — Bicycles and cruiser/BMX bikes for riding and commuting
+- [Briggs & Riley Baseline Essential Carry-On Spinner](https://www.briggs-riley.com/) — Ballistic-nylon carry-on with CX compression and an unconditional lifetime repair guarantee
+- [Travelpro Platinum Elite Carry-On Spinner](https://travelpro.com/) — Airline-crew favorite softside carry-on built for years of heavy overhead-bin mileage
+- [Pelican 1510 / 1535 Air Carry-On Case](https://www.pelican.com/) — Crushproof, watertight hard-shell carry-on case built for cameras, gear, and rough baggage handlers
+- [Osprey Farpoint 40 / Fairview 40 Travel Pack](https://www.osprey.com/) — Gold-standard carry-on travel backpack with stowable hipbelt backed by Osprey's All Mighty Guarantee
+- [Patagonia Black Hole Mini MLC 30L](https://www.patagonia.com/) — Weather-resistant convertible backpack/duffel widely praised on r/onebag as a personal-item workhorse
+- [Aer Travel Pack 3 / City Pack Pro 2](https://aersf.com/) — Structured 1680D Cordura ballistic nylon travel backpack dominating r/ManyBaggers setups
+- [Cotopaxi Allpa 35L Travel Pack](https://www.cotopaxi.com/) — Clamshell suitcase-style carry-on backpack with built-in mesh internal organization
+- [Peak Design Compression Packing Cubes](https://www.peakdesign.com/) — Ripstop nylon packing cubes with instant tear-away zippers and separate dirty-laundry compartments
+- [Eagle Creek Pack-It Isolate Compression Cubes](https://www.eaglecreek.com/) — Ultralight, translucent antimicrobial packing cubes trusted by long-term travelers
+- [Peak Design Tech Pouch](https://www.peakdesign.com/) — Origami-style clamshell organizer that keeps chargers, cables, and adapters neatly upright
+- [Alpaka Elements Tech Case](https://alpakagear.com/) — Weatherproof X-Pac tech organizer that converts into a compact crossbody sling at your destination
+- [Matador FlatPak Waterproof Toiletry Bottles & Soap Bar Case](https://www.matadorequipment.com/) — Ultralight welded Cordura travel bottles and dry-through soap pouch that never leak in luggage
+- [Gravel Explorer Slim / Plus Toiletry Bag](https://www.graveltravel.com/) — Durable hanging TPU-lined dopp kit with dedicated waterproof toothbrush and liquid pockets
+- [Heroclip Medium Carabiner Clip](https://www.gearaid.com/collections/heroclip) — Swivel-hook carabiner staple on r/onebag for hanging backpacks off airport bathroom doors and tables
+- [Anker Prime / Nano 100W GaN Wall Charger](https://www.anker.com/) — Compact multi-port GaN charger that powers a laptop, phone, and earbuds from a single outlet
+- [Anker 737 / Zolo 25K Power Bank](https://www.anker.com/) — High-output airline-approved portable battery pack capable of fast-charging laptops in transit
+- [Apple AirTag (4-Pack)](https://www.apple.com/airtag/) — Ultra-wideband luggage trackers essential for pinpointing delayed or misplaced checked bags
+- [Twelve South AirFly Pro 2](https://www.twelvesouth.com/) — Compact Bluetooth transmitter that pairs wireless headphones to airplane seatback audio jacks
+- [Trtl Travel Pillow](https://trtltravel.com/) — Packable internal-support fleece wrap that prevents head-bobbing on red-eye flights
+- [GL.iNet Beryl AX (GL-MT3000) Travel Router](https://www.gl-inet.com/) — Pocket Wi-Fi 6 travel router with built-in WireGuard VPN for sharing hotel Wi-Fi securely
+- [Coleman Gas Camping Stove](https://www.amazon.com/Coleman-2000020943NP-Classic-Propane-Stove/dp/B00005OU9D) — Classic two-burner propane camping stove
 
 [↑ Back to Top](#products)
 
