@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """Build Swiss Curated v2 static BIFL catalog site for Products from README.md."""
+import datetime
+import html as html_lib
 import json
 import os
 import re
-from urllib.parse import urlparse
+import struct
+from urllib.parse import quote, urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "site")
+SITE_URL = "https://aamirmanisa.github.io/Products/"
+REPO_URL = "https://github.com/aamirmanisa/Products"
 os.makedirs(OUT_DIR, exist_ok=True)
 
 
@@ -101,7 +106,357 @@ FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="32" fill="#1C1917"/>
   <line x1="20" y1="32" x2="44" y2="32" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
   <line x1="32" y1="20" x2="32" y2="44" stroke="#6EE7B7" stroke-width="5" stroke-linecap="round"/>
-</svg>"""
+</svg>
+"""
+
+
+def build_favicon_ico() -> bytes:
+    """Generate a valid 16x16 32-bit BGRA ICO matching favicon.svg."""
+    w, h = 16, 16
+    pixels = bytearray()
+    # BMP rows are stored bottom-up
+    for y in range(h - 1, -1, -1):
+        for x in range(w):
+            dx = x - 7.5
+            dy = y - 7.5
+            dist2 = dx * dx + dy * dy
+            if dist2 > 8.0 * 8.0:
+                pixels.extend((0, 0, 0, 0))
+            elif 4.5 <= x <= 10.5 and 6.8 <= y <= 8.2:
+                # Amber horizontal bar (#F59E0B -> BGR: 0x0B, 0x9E, 0xF5)
+                pixels.extend((0x0B, 0x9E, 0xF5, 0xFF))
+            elif 6.8 <= x <= 8.2 and 4.5 <= y <= 10.5:
+                # Emerald vertical bar (#6EE7B7 -> BGR: 0xB7, 0xE7, 0x6E)
+                pixels.extend((0xB7, 0xE7, 0x6E, 0xFF))
+            else:
+                # Dark circle (#1C1917 -> BGR: 0x17, 0x19, 0x1C)
+                pixels.extend((0x17, 0x19, 0x1C, 0xFF))
+    # AND mask: 16 bits padded to 4-byte row boundary = 4 bytes per row
+    and_mask = b"\x00" * (h * 4)
+    dib = struct.pack(
+        "<IIIHHIIIIII",
+        40,        # biSize
+        w,         # biWidth
+        h * 2,     # biHeight (XOR + AND)
+        1,         # biPlanes
+        32,        # biBitCount
+        0,         # biCompression (BI_RGB)
+        len(pixels) + len(and_mask),
+        0, 0, 0, 0,
+    )
+    image_data = dib + bytes(pixels) + and_mask
+    icon_dir = struct.pack("<HHH", 0, 1, 1)
+    entry = struct.pack(
+        "<BBBBHHII",
+        w, h, 0, 0, 1, 32,
+        len(image_data),
+        6 + 16,
+    )
+    return icon_dir + entry + image_data
+
+
+def build_og_image_svg(item_count: int, brand_count: int, cat_count: int) -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#FAF8F4"/>
+  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#F2EFE8" stroke="#E3DFD6" stroke-width="2"/>
+  <g transform="translate(108 108)">
+    <rect width="72" height="72" rx="36" fill="#1C1917"/>
+    <line x1="22" y1="36" x2="50" y2="36" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+    <line x1="36" y1="22" x2="36" y2="50" stroke="#6EE7B7" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="108" y="295" font-family="DM Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="108" font-weight="700" letter-spacing="-4" fill="#1C1917">Products</text>
+  <text x="108" y="362" font-family="DM Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="34" font-weight="400" fill="#5E5952">Buy-It-For-Life catalog built directly from README.md.</text>
+  <line x1="108" y1="426" x2="1092" y2="426" stroke="#E3DFD6" stroke-width="2"/>
+  <g font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace">
+    <text x="108" y="492" font-size="40" font-weight="600" fill="#2F5D46">{item_count:,}</text>
+    <text x="108" y="524" font-size="18" fill="#5E5952">CURATED ITEMS</text>
+    <text x="410" y="492" font-size="40" font-weight="600" fill="#B45309">{brand_count:,}</text>
+    <text x="410" y="524" font-size="18" fill="#5E5952">HERITAGE BRANDS</text>
+    <text x="730" y="492" font-size="40" font-weight="600" fill="#1C1917">{cat_count}</text>
+    <text x="730" y="524" font-size="18" fill="#5E5952">CATEGORIES</text>
+  </g>
+</svg>
+"""
+
+
+def build_json_ld(categories, items) -> str:
+    counts = {}
+    for x in items:
+        counts[x["c"]] = counts.get(x["c"], 0) + 1
+    top_cats = sorted(categories, key=lambda c: -counts.get(c, 0))[:12]
+    data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "name": "Products — Buy It For Life Catalog",
+                "url": SITE_URL,
+                "description": f"Curated buy-it-for-life catalog of {len(items)} durable products and heritage brands across {len(categories)} categories.",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {
+                        "@type": "EntryPoint",
+                        "urlTemplate": f"{SITE_URL}?q={{search_term_string}}",
+                    },
+                    "query-input": "required name=search_term_string",
+                },
+            },
+            {
+                "@type": "ItemList",
+                "name": "Top Categories",
+                "numberOfItems": len(top_cats),
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": i + 1,
+                        "name": c,
+                        "url": f"{SITE_URL}?cat={quote(c)}",
+                    }
+                    for i, c in enumerate(top_cats)
+                ],
+            },
+        ],
+    }
+    return json.dumps(data, ensure_ascii=False, indent=2)
+
+
+def build_manifest(item_count: int, cat_count: int) -> str:
+    manifest = {
+        "name": "Products — Buy It For Life Catalog",
+        "short_name": "Products",
+        "description": f"{item_count:,} curated buy-it-for-life products and heritage brands across {cat_count} categories.",
+        "start_url": "./",
+        "scope": "./",
+        "display": "standalone",
+        "theme_color": "#FAFAFA",
+        "background_color": "#FAF8F4",
+        "icons": [
+            {
+                "src": "favicon.svg",
+                "sizes": "any",
+                "type": "image/svg+xml",
+                "purpose": "any",
+            },
+            {
+                "src": "favicon.ico",
+                "sizes": "16x16",
+                "type": "image/x-icon",
+            },
+        ],
+        "shortcuts": [
+            {
+                "name": "Collections",
+                "url": "./?view=collections",
+                "description": "Browse curated BIFL shelves",
+            },
+            {
+                "name": "Saved Items",
+                "url": "./?view=saved",
+                "description": "View your bookmarked picks",
+            },
+        ],
+    }
+    return json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
+
+
+def build_sw(cache_version: str) -> str:
+    return f"""/* Products Service Worker — Swiss Curated v2 */
+const CACHE_NAME = "products-{cache_version}";
+const SHELL_ASSETS = [
+  "./",
+  "./index.html",
+  "./favicon.svg",
+  "./favicon.ico",
+  "./manifest.webmanifest",
+  "./og-image.svg",
+];
+
+self.addEventListener("install", (event) => {{
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS))
+  );
+}});
+
+self.addEventListener("activate", (event) => {{
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => key.startsWith("products-") && key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
+  );
+}});
+
+self.addEventListener("message", (event) => {{
+  if (event.data && event.data.type === "SKIP_WAITING") {{
+    self.skipWaiting();
+  }}
+}});
+
+self.addEventListener("fetch", (event) => {{
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Stale-while-revalidate for catalog data.json
+  if (url.pathname.endsWith("/data.json") || url.pathname === "/data.json") {{
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {{
+        const cached = await cache.match(req);
+        const network = fetch(req)
+          .then((res) => {{
+            if (res && res.ok) cache.put(req, res.clone());
+            return res;
+          }})
+          .catch(() => cached);
+        return cached || network;
+      }})
+    );
+    return;
+  }}
+
+  // Cache-first for shell and static assets
+  event.respondWith(
+    caches.match(req).then((cached) => {{
+      if (cached) return cached;
+      return fetch(req).then((res) => {{
+        if (res && res.ok && (req.mode === "navigate" || SHELL_ASSETS.some((a) => url.pathname.endsWith(a.replace("./", "/"))))) {{
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }}
+        return res;
+      }});
+    }})
+  );
+}});
+"""
+
+
+def build_llms_txt(categories, items) -> str:
+    brands = sum(1 for x in items if x["k"] == "Brands")
+    counts = {}
+    for x in items:
+        counts[x["c"]] = counts.get(x["c"], 0) + 1
+    lines = [
+        "# Products — Buy It For Life Catalog",
+        "",
+        f"> A Swiss-minimalist, zero-ad catalog of {len(items)} durable buy-it-for-life products, {brands} heritage brands, and workshop tools across {len(categories)} categories, built directly from README.md.",
+        "",
+        "## Categories",
+        "",
+    ]
+    for c in categories:
+        cnt = counts.get(c, 0)
+        anchor = re.sub(r"[^a-z0-9\s-]", "", c.lower()).strip().replace(" ", "-")
+        lines.append(f"- [{c}]({REPO_URL}#{anchor}) ({cnt} items) — [Browse web view]({SITE_URL}?cat={quote(c)})")
+    lines.extend([
+        "",
+        "## Resources",
+        "",
+        f"- [Full Catalog Markdown]({SITE_URL}llms-full.txt)",
+        f"- [Structured JSON Data]({SITE_URL}data.json)",
+        f"- [RSS Feed]({SITE_URL}feed.xml)",
+        f"- [GitHub Repository]({REPO_URL})",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+def build_llms_full_txt(categories, items) -> str:
+    lines = [
+        "# Products — Complete Buy It For Life Catalog",
+        "",
+        f"> {len(items)} curated entries across {len(categories)} categories. Source: {REPO_URL}",
+        "",
+    ]
+    for c in categories:
+        cat_items = [x for x in items if x["c"] == c]
+        if not cat_items:
+            continue
+        lines.append(f"## {c}")
+        lines.append("")
+        kinds = []
+        for x in cat_items:
+            if x["k"] not in kinds:
+                kinds.append(x["k"])
+        for k in kinds:
+            k_items = [x for x in cat_items if x["k"] == k]
+            lines.append(f"### {k}")
+            lines.append("")
+            for x in k_items:
+                meta = []
+                if x["o"]:
+                    meta.append(x["o"])
+                if x["s"]:
+                    meta.append(x["s"])
+                meta_str = f" ({', '.join(meta)})" if meta else ""
+                lines.append(f"- [{x['t']}]({x['u']}){meta_str} — {x['d']}")
+            lines.append("")
+    return "\n".join(lines)
+
+
+def build_sitemap(categories) -> str:
+    today = datetime.date.today().isoformat()
+    urls = [
+        (SITE_URL, "weekly", "1.0"),
+        (f"{SITE_URL}?view=collections", "weekly", "0.8"),
+        (f"{SITE_URL}?view=saved", "monthly", "0.4"),
+    ]
+    for c in categories:
+        urls.append((f"{SITE_URL}?cat={quote(c)}", "weekly", "0.7"))
+    body = []
+    for loc, freq, prio in urls:
+        body.append(
+            f"  <url>\n"
+            f"    <loc>{html_lib.escape(loc, quote=True)}</loc>\n"
+            f"    <lastmod>{today}</lastmod>\n"
+            f"    <changefreq>{freq}</changefreq>\n"
+            f"    <priority>{prio}</priority>\n"
+            f"  </url>"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(body)
+        + "\n</urlset>\n"
+    )
+
+
+def build_feed(categories, items) -> str:
+    now_rfc = datetime.datetime.now(datetime.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+    counts = {}
+    for x in items:
+        counts[x["c"]] = counts.get(x["c"], 0) + 1
+    entries = []
+    for c in categories:
+        cnt = counts.get(c, 0)
+        sample = [x["t"] for x in items if x["c"] == c][:5]
+        link = f"{SITE_URL}?cat={quote(c)}"
+        desc = f"{cnt} curated BIFL picks including: {', '.join(sample)}."
+        entries.append(
+            f"    <item>\n"
+            f"      <title>{html_lib.escape(c)} ({cnt} picks)</title>\n"
+            f"      <link>{html_lib.escape(link, quote=True)}</link>\n"
+            f"      <guid isPermaLink=\"true\">{html_lib.escape(link, quote=True)}</guid>\n"
+            f"      <pubDate>{now_rfc}</pubDate>\n"
+            f"      <description>{html_lib.escape(desc)}</description>\n"
+            f"    </item>"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0">\n'
+        "  <channel>\n"
+        "    <title>Products — Buy It For Life Catalog</title>\n"
+        f"    <link>{SITE_URL}</link>\n"
+        f"    <description>{len(items)} durable buy-it-for-life products and heritage brands across {len(categories)} categories.</description>\n"
+        f"    <lastBuildDate>{now_rfc}</lastBuildDate>\n"
+        + "\n".join(entries)
+        + "\n  </channel>\n"
+        "</rss>\n"
+    )
 
 
 HTML = r"""<!doctype html>
@@ -110,6 +465,9 @@ HTML = r"""<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self' https://github.com;">
   <script>
     try {
       const s = localStorage.getItem("color-scheme");
@@ -118,14 +476,44 @@ HTML = r"""<!doctype html>
   </script>
   <title>Products — Buy It For Life Catalog</title>
   <meta name="description" content="A Swiss-minimalist buy-it-for-life catalog of 770+ durable products, heritage brands, and workshop tools across 20 categories.">
+  <link rel="canonical" href="https://aamirmanisa.github.io/Products/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Products Feed" href="feed.xml">
   <meta property="og:title" content="Products — Buy It For Life Catalog">
   <meta property="og:description" content="Discover 770+ heirloom tools, durable gear, and everyday essentials.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aamirmanisa.github.io/Products/">
+  <meta property="og:image" content="https://aamirmanisa.github.io/Products/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Products — Buy It For Life Catalog">
+  <meta name="twitter:description" content="Discover 770+ heirloom tools, durable gear, and everyday essentials.">
+  <meta name="twitter:image" content="https://aamirmanisa.github.io/Products/og-image.svg">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+__JSONLD__
+  </script>
+  <script type="speculationrules">
+    {
+      "prefetch": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/*/sw.js" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
   <style>
+    @view-transition { navigation: auto; }
+
     :root {
       color-scheme: light dark;
       --bg: light-dark(#FAF8F4, #0C0B0A);
@@ -147,6 +535,11 @@ HTML = r"""<!doctype html>
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --ease: cubic-bezier(0.23, 1, 0.32, 1);
     }
+    @supports (color: contrast-color(red)) {
+      :root {
+        --inv-ink: contrast-color(var(--inv-bg));
+      }
+    }
     :root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
     :root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
 
@@ -154,6 +547,25 @@ HTML = r"""<!doctype html>
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.45; -webkit-font-smoothing: antialiased; }
+
+    .skip-link {
+      position: fixed; top: 8px; left: 8px; z-index: 100;
+      padding: 8px 14px; border-radius: 99px;
+      background: var(--inv-bg); color: var(--inv-ink);
+      font-size: 13px; font-weight: 600; text-decoration: none;
+      transform: translateY(-200%); transition: transform 140ms var(--ease);
+    }
+    .skip-link:focus, .skip-link:focus-visible { transform: translateY(0); outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 50;
+      background: var(--accent); transform-origin: 0 50%; transform: scaleX(0);
+      pointer-events: none;
+    }
+    @supports (animation-timeline: scroll()) {
+      @keyframes grow-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      .scroll-progress { animation: grow-progress linear both; animation-timeline: scroll(root block); }
+    }
 
     .nav {
       position: sticky; top: 0; z-index: 30;
@@ -174,6 +586,7 @@ HTML = r"""<!doctype html>
     .npill:hover { color: var(--ink); background: var(--surface); }
     .npill:active { transform: scale(0.97); }
     .npill.active { background: var(--surface-2); color: var(--ink); font-weight: 600; }
+    #shortcutsTrig { anchor-name: --shortcuts-btn; font-family: var(--mono); font-weight: 600; }
 
     .cmd-trig {
       display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-width: 240px;
@@ -189,6 +602,9 @@ HTML = r"""<!doctype html>
     }
     .cta:hover { opacity: 0.88; }
     .cta:active { transform: scale(0.97); }
+
+    h1, h2, .col-card h3 { text-wrap: balance; }
+    .hero p, .col-card p, .card-desc, #detailModal p { text-wrap: pretty; }
 
     .hero { max-width: 820px; margin: 0 auto; padding: 52px 20px 28px; text-align: center; }
     .hero h1 { margin: 0; font-size: clamp(2.25rem, 5.2vw, 3.7rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.04; }
@@ -230,17 +646,25 @@ HTML = r"""<!doctype html>
     .cpill:hover { color: var(--ink); background: var(--surface-2); }
     .cpill.active { background: var(--inv-bg); color: var(--inv-ink); }
     .cpill .cnt { font-family: var(--mono); font-size: 11px; opacity: 0.65; }
-    .bar-right { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .bar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .saved-actions { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
     .seg { display: inline-flex; background: var(--surface); padding: 3px; border-radius: 99px; border: 1px solid var(--line); }
     .seg button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 99px; cursor: pointer; }
     .seg button.active { background: var(--bg); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
 
-    .refine { max-width: 1380px; margin: 0 auto 14px; padding: 0 24px; }
+    .refine {
+      max-width: 1380px; margin: 0 auto 14px; padding: 0 24px;
+      opacity: 1; transform: translateY(0);
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease), display 180ms allow-discrete;
+    }
+    @starting-style {
+      .refine:not([hidden]) { opacity: 0; transform: translateY(-6px); }
+    }
     .refine-inner { padding: 14px 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
     .refine-inner label { font-size: 12px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 7px; }
     .refine-inner select { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); max-width: 210px; }
 
-    .grid-wrap { max-width: 1380px; margin: 0 auto; padding: 0 24px 36px; }
+    .grid-wrap { max-width: 1380px; margin: 0 auto; padding: 0 24px 36px; container-type: inline-size; container-name: catalog; }
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .grid.cols2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .grid.cols2 article.card { aspect-ratio: auto; min-height: 230px; }
@@ -250,14 +674,20 @@ HTML = r"""<!doctype html>
       position: relative; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden;
       border: 1px solid var(--line); background: var(--surface); padding: 20px;
       display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+      content-visibility: auto; contain-intrinsic-size: 0 230px;
+      view-transition-class: card;
       transition: transform 180ms var(--ease), border-color 180ms var(--ease);
     }
     article.card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
     article.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .card-glow { position: absolute; inset: 0; opacity: 0.13; pointer-events: none; }
     .card-head { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .fav { width: 38px; height: 38px; border-radius: 11px; background: var(--bg); border: 1px solid var(--line); display: grid; place-items: center; font-weight: 700; font-size: 14px; color: var(--accent); overflow: hidden; flex: none; }
-    .fav img { width: 22px; height: 22px; object-fit: contain; display: block; }
+    .fav {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: var(--bg); border: 1px solid var(--line);
+      display: grid; place-items: center; font-weight: 700; font-size: 13px; letter-spacing: -0.02em;
+      color: var(--accent); flex: none; user-select: none;
+    }
     .card-actions { display: flex; gap: 6px; opacity: 0; transform: translateY(-4px); transition: 150ms var(--ease); }
     article.card:hover .card-actions, article.card:focus-within .card-actions, article.card.is-saved .card-actions { opacity: 1; transform: none; }
     .fab { width: 32px; height: 32px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; display: grid; place-items: center; font-size: 13px; text-decoration: none; }
@@ -272,7 +702,20 @@ HTML = r"""<!doctype html>
     .pill-accent { background: var(--accent-soft); color: var(--accent); border: 0; }
     .domain { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--muted); }
 
-    .grid.list-view article.card { aspect-ratio: auto; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 12px 18px; flex-direction: row; align-items: center; gap: 14px; }
+    @container catalog (max-width: 640px) {
+      article.card { padding: 16px; }
+      .card-title { font-size: 16px; }
+    }
+    @container catalog (min-width: 1160px) {
+      .grid:not(.list-view):not(.cols2) article.card { padding: 22px; }
+      .grid:not(.list-view):not(.cols2) .card-title { font-size: 18.5px; }
+    }
+
+    .grid.list-view article.card {
+      aspect-ratio: auto; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+      padding: 12px 18px; flex-direction: row; align-items: center; gap: 14px;
+      content-visibility: visible; contain-intrinsic-size: auto;
+    }
     .grid.list-view article.card:last-child { border-bottom: 0; }
     .grid.list-view article.card:hover { transform: none; background: var(--surface-2); }
     .grid.list-view .card-glow { display: none; }
@@ -292,16 +735,37 @@ HTML = r"""<!doctype html>
     .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
     .foot-row a { color: var(--ink); text-decoration: none; font-weight: 500; }
     .foot-row a:hover { color: var(--accent); }
+    .foot-link-btn { border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 500; padding: 0; cursor: pointer; }
+    .foot-link-btn:hover { color: var(--accent); }
     .ghost-word { font-size: clamp(3.5rem, 15vw, 13rem); font-weight: 700; letter-spacing: -0.055em; line-height: 0.8; text-align: center; color: var(--ink); opacity: 0.045; user-select: none; margin-top: 24px; pointer-events: none; }
 
-    dialog { border: 1px solid var(--line-strong); border-radius: 20px; background: var(--bg); color: var(--ink); padding: 0; width: min(92vw, 680px); box-shadow: 0 32px 80px rgba(0,0,0,0.32); }
-    dialog::backdrop { background: rgba(0,0,0,0.5); backdrop-filter: blur(6px); }
+    dialog {
+      border: 1px solid var(--line-strong); border-radius: 20px; background: var(--bg); color: var(--ink);
+      padding: 0; width: min(92vw, 680px); box-shadow: 0 32px 80px rgba(0,0,0,0.32);
+      opacity: 0; transform: translateY(10px) scale(0.985);
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease), display 180ms allow-discrete, overlay 180ms allow-discrete;
+    }
+    dialog[open] { opacity: 1; transform: translateY(0) scale(1); }
+    @starting-style {
+      dialog[open] { opacity: 0; transform: translateY(10px) scale(0.985); }
+    }
+    dialog::backdrop {
+      background: rgba(0,0,0,0); backdrop-filter: blur(0px);
+      transition: background 180ms var(--ease), backdrop-filter 180ms var(--ease), display 180ms allow-discrete, overlay 180ms allow-discrete;
+    }
+    dialog[open]::backdrop { background: rgba(0,0,0,0.5); backdrop-filter: blur(6px); }
+    @starting-style {
+      dialog[open]::backdrop { background: rgba(0,0,0,0); backdrop-filter: blur(0px); }
+    }
     dialog.cmd { width: min(92vw, 600px); }
-    .cmd-input { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 16px; padding: 16px 20px; outline: none; }
+    .cmd-bar { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+    .cmd-input { flex: 1; min-width: 0; width: 100%; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 16px; padding: 16px 20px; outline: none; }
+    .cmd-ai-btn { margin-right: 12px; flex: none; }
+    .cmd-ai-out { margin: 8px 12px 0; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; color: var(--ink); white-space: pre-wrap; }
     .cmd-list { max-height: 390px; overflow: auto; padding: 8px; }
     .cmd-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 11px; cursor: pointer; color: inherit; border: 0; background: transparent; width: 100%; text-align: left; font: inherit; }
     .cmd-item:hover, .cmd-item.sel { background: var(--surface); }
-    .cmd-foot { padding: 10px 16px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; gap: 14px; }
+    .cmd-foot { padding: 10px 16px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
     .m-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line); gap: 8px; flex-wrap: wrap; }
     .m-body { padding: 22px; }
     .m-tabs { display: flex; gap: 6px; margin-bottom: 16px; }
@@ -314,8 +778,48 @@ HTML = r"""<!doctype html>
     .field input, .field textarea { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
     .field-err { font-size: 12px; color: var(--save); margin-top: -6px; margin-bottom: 10px; }
 
-    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(14px); padding: 9px 16px; border-radius: 99px; background: var(--inv-bg); color: var(--inv-ink); font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: 180ms var(--ease); z-index: 60; }
+    .shortcuts-pop {
+      position: fixed; inset: auto 20px 24px auto; margin: 0; padding: 16px 18px;
+      width: min(92vw, 290px); border-radius: 16px;
+      border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.22);
+      opacity: 0; transform: translateY(6px);
+      transition: opacity 160ms var(--ease), transform 160ms var(--ease), display 160ms allow-discrete, overlay 160ms allow-discrete;
+    }
+    .shortcuts-pop:popover-open { opacity: 1; transform: translateY(0); }
+    @starting-style {
+      .shortcuts-pop:popover-open { opacity: 0; transform: translateY(6px); }
+    }
+    @supports (anchor-name: --a) {
+      .shortcuts-pop {
+        position-anchor: --shortcuts-btn;
+        inset: auto;
+        top: anchor(bottom);
+        right: anchor(right);
+        margin-top: 8px;
+      }
+    }
+    .shortcuts-pop h3 { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: -0.01em; }
+    .shortcut-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 5px 0; font-size: 12.5px; color: var(--muted); }
+    .shortcut-row + .shortcut-row { border-top: 1px solid var(--line); }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(14px);
+      padding: 9px 16px; border-radius: 99px; background: var(--inv-bg); color: var(--inv-ink);
+      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; z-index: 60;
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease), display 180ms allow-discrete;
+    }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.actionable { pointer-events: auto; }
+    .toast button {
+      border: 1px solid color-mix(in srgb, var(--inv-ink) 30%, transparent);
+      background: transparent; color: var(--inv-ink); font: inherit; font-size: 12px;
+      font-weight: 600; padding: 3px 9px; border-radius: 99px; cursor: pointer;
+    }
+    @starting-style {
+      .toast.show { opacity: 0; transform: translateX(-50%) translateY(14px); }
+    }
     .mobile-search { display: none; }
 
     @media (max-width: 980px) {
@@ -329,7 +833,7 @@ HTML = r"""<!doctype html>
       .nav-left::-webkit-scrollbar { display: none; }
       .nav-right { gap: 4px; flex: none; }
       .nav .npill { padding: 6px 9px; font-size: 12px; }
-      .cmd-trig, .nav-left a[href*="onenomad"], #submitNavBtn, #surpriseBtn, #col2, #col3 { display: none; }
+      .cmd-trig, .nav-left a[href*="onenomad"], #submitNavBtn, #surpriseBtn, #shortcutsTrig, #col2, #col3 { display: none; }
       .hero { padding: 30px 16px 18px; }
       .hero p { font-size: 14px; margin: 10px auto 18px; }
       .suggestions { display: none; }
@@ -346,10 +850,21 @@ HTML = r"""<!doctype html>
       }
       footer.site-footer { padding-bottom: 72px; }
     }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+    @media (prefers-reduced-transparency: reduce) {
+      .nav, .mobile-search { backdrop-filter: none; background: var(--bg); }
+      .mobile-search { background: var(--surface); }
+      dialog::backdrop, dialog[open]::backdrop { backdrop-filter: none; background: rgba(0,0,0,0.68); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+      .scroll-progress { display: none; }
+    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
   <nav class="nav" aria-label="Primary">
     <div class="nav-left">
       <img src="favicon.svg" alt="Products" class="brand-mark" width="32" height="32">
@@ -360,6 +875,7 @@ HTML = r"""<!doctype html>
     </div>
     <button type="button" class="cmd-trig" id="cmdBtn"><span>Search BIFL catalog…</span><kbd class="kbd">⌘K</kbd></button>
     <div class="nav-right">
+      <button type="button" class="npill" id="shortcutsTrig" popovertarget="shortcutsPop" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">?</button>
       <button type="button" class="npill" id="themeBtn" aria-label="Toggle color scheme" title="Toggle theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
       <button type="button" class="npill" id="submitNavBtn">+ Submit</button>
       <button type="button" class="cta" id="surpriseBtn">Random</button>
@@ -394,7 +910,12 @@ HTML = r"""<!doctype html>
       <div class="pills" id="catPills" role="group" aria-label="Filter by category"></div>
       <div class="bar-right">
         <span id="countTxt">0 items</span>
-        <button type="button" class="npill" id="exportSavedBtn" hidden>Copy saved MD</button>
+        <span class="saved-actions" id="savedActions" hidden>
+          <button type="button" class="npill" id="exportSavedBtn">Copy saved MD</button>
+          <button type="button" class="npill" id="exportJsonBtn">Export JSON</button>
+          <button type="button" class="npill" id="importJsonBtn">Import JSON</button>
+          <input type="file" id="importJsonFile" accept="application/json,.json" hidden>
+        </span>
         <div class="seg" role="group" aria-label="Grid density">
           <button type="button" id="col2">2 col</button>
           <button type="button" id="col3" class="active">3 col</button>
@@ -428,7 +949,7 @@ HTML = r"""<!doctype html>
       </div>
     </div>
 
-    <main class="grid-wrap">
+    <main class="grid-wrap" id="mainContent">
       <div class="grid" id="grid" aria-live="polite"></div>
       <div class="load-wrap"><button type="button" class="cta" id="moreBtn" hidden>Show more</button></div>
     </main>
@@ -437,7 +958,10 @@ HTML = r"""<!doctype html>
   <footer class="site-footer">
     <div class="foot-row">
       <span>Built directly from <code>README.md</code> · Zero ads, zero affiliate links.</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="foot-link-btn" popovertarget="shortcutsPop">Shortcuts (?)</button>
+        <a href="llms.txt">llms.txt</a>
+        <a href="feed.xml">RSS</a>
         <a href="https://aamirmanisa.github.io/onenomad/">One Nomad</a>
         <a href="https://github.com/aamirmanisa/Products">GitHub</a>
         <a href="https://github.com/aamirmanisa/Products/blob/main/CONTRIBUTING.md">Contributing</a>
@@ -447,10 +971,24 @@ HTML = r"""<!doctype html>
     <div class="ghost-word" aria-hidden="true">Products</div>
   </footer>
 
+  <div id="shortcutsPop" popover class="shortcuts-pop" aria-label="Keyboard shortcuts">
+    <h3>Keyboard shortcuts</h3>
+    <div class="shortcut-row"><span>Quick search</span><kbd class="kbd">⌘K</kbd></div>
+    <div class="shortcut-row"><span>Focus filter bar</span><kbd class="kbd">/</kbd></div>
+    <div class="shortcut-row"><span>Prev / Next in modal</span><kbd class="kbd">← / →</kbd></div>
+    <div class="shortcut-row"><span>Random item</span><kbd class="kbd">R</kbd></div>
+    <div class="shortcut-row"><span>Toggle shortcuts</span><kbd class="kbd">?</kbd></div>
+    <div class="shortcut-row"><span>Close dialog / popover</span><kbd class="kbd">Esc</kbd></div>
+  </div>
+
   <button type="button" class="mobile-search" id="mobileCmd"><span>Search Products…</span><kbd class="kbd">⌘K</kbd></button>
 
   <dialog class="cmd" id="cmdModal" aria-label="Quick search">
-    <input class="cmd-input" id="cmdInput" placeholder="Jump to any product, brand, or category…" autocomplete="off">
+    <div class="cmd-bar">
+      <input class="cmd-input" id="cmdInput" aria-label="Quick search" placeholder="Jump to any product, brand, or category…" autocomplete="off">
+      <button type="button" class="npill cmd-ai-btn" id="cmdAiBtn" hidden>Ask AI</button>
+    </div>
+    <div class="cmd-ai-out" id="cmdAiOut" hidden></div>
     <div class="cmd-list" id="cmdList"></div>
     <div class="cmd-foot"><span>↑↓ navigate</span><span>↵ open</span><span>esc close</span></div>
   </dialog>
@@ -458,7 +996,7 @@ HTML = r"""<!doctype html>
   <dialog id="detailModal" aria-labelledby="dTitle">
     <div class="m-head">
       <div style="display:flex;gap:6px"><button type="button" class="npill" id="prevBtn">← Prev</button><button type="button" class="npill" id="nextBtn">Next →</button></div>
-      <div style="display:flex;gap:6px"><button type="button" class="npill" id="dSave">Save</button><a class="cta" id="dVisit" target="_blank" rel="noopener noreferrer">View item ↗</a><button type="button" class="npill" id="dClose" aria-label="Close">✕</button></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="npill" id="dShare">Share</button><button type="button" class="npill" id="dSave">Save</button><a class="cta" id="dVisit" target="_blank" rel="noopener noreferrer">View item ↗</a><button type="button" class="npill" id="dClose" aria-label="Close">✕</button></div>
     </div>
     <div class="m-body">
       <div class="m-tabs">
@@ -490,6 +1028,8 @@ HTML = r"""<!doctype html>
   <script>
     const PAGE_SIZE = 60;
     const SAVED_KEY = "products-saved-v1";
+    const IDB_NAME = "products-db";
+    const IDB_STORE = "prefs";
     const GLOW = ["#2F5D46","#B45309","#44403C","#0F766E","#7C2D12","#1D4ED8"];
     const COLLECTIONS = [
       { title: "Kitchen Heirlooms", desc: "Cast iron, Japanese knives, espresso, and rice cookers.", apply: () => { activeCat = "Kitchen"; } },
@@ -503,7 +1043,51 @@ HTML = r"""<!doctype html>
     let allItems = [], diverseItems = [], categories = [], filtered = [], shown = PAGE_SIZE;
     let viewTab = "catalog", activeCat = "", activeKind = "", activeRetailer = "", activeSub = "", activeSort = "diverse", activeQ = "";
     let savedSet = new Set(), curIdx = 0, curTab = "overview", cmdSel = 0, cmdResults = [];
-    try { const r = JSON.parse(localStorage.getItem(SAVED_KEY)||"[]"); if (Array.isArray(r)) savedSet = new Set(r); } catch (_) {}
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+    try { const r = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"); if (Array.isArray(r)) savedSet = new Set(r); } catch (_) {}
+
+    function withVT(fn) {
+      if (typeof document.startViewTransition === "function" && !reduceMotion.matches) {
+        try { document.startViewTransition(fn); return; } catch (_) {}
+      }
+      fn();
+    }
+
+    function openIDB() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) return reject(new Error("no-idb"));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function syncSavedToIDB(arr) {
+      try {
+        const db = await openIDB();
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(arr, "saved");
+      } catch (_) {}
+    }
+
+    async function loadSavedFromIDB() {
+      try {
+        const db = await openIDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get("saved");
+          req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (_) {
+        return null;
+      }
+    }
 
     const meta = document.querySelector('meta[name="color-scheme"]');
     const mq = matchMedia("(prefers-color-scheme: dark)");
@@ -517,21 +1101,50 @@ HTML = r"""<!doctype html>
 
     const toastEl = document.getElementById("toast");
     let toastT;
-    const toast = (m) => { toastEl.textContent = m; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("show"), 1800); };
+    function toast(m, actionLabel, onAction) {
+      toastEl.replaceChildren();
+      toastEl.classList.toggle("actionable", Boolean(actionLabel && onAction));
+      const span = document.createElement("span");
+      span.textContent = m;
+      toastEl.appendChild(span);
+      if (actionLabel && onAction) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = actionLabel;
+        btn.onclick = () => { toastEl.classList.remove("show"); onAction(); };
+        toastEl.appendChild(btn);
+      }
+      toastEl.classList.add("show");
+      clearTimeout(toastT);
+      toastT = setTimeout(() => toastEl.classList.remove("show"), actionLabel ? 6000 : 1800);
+    }
+
     const colorOf = (s) => GLOW[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % GLOW.length];
     const savePersist = () => {
-      try { localStorage.setItem(SAVED_KEY, JSON.stringify([...savedSet])); } catch (_) {}
+      const arr = [...savedSet];
+      try { localStorage.setItem(SAVED_KEY, JSON.stringify(arr)); } catch (_) {}
+      syncSavedToIDB(arr);
       document.getElementById("savedNav").textContent = `Saved (${savedSet.size})`;
     };
 
+    function getMonogram(title) {
+      const clean = (title || "?").replace(/^the\s+/i, "").trim();
+      const parts = clean.split(/[\s\-_/]+/).filter(Boolean);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return (clean[0] || "?").toUpperCase();
+    }
+
     function makeFav(it, size = 38) {
-      const d = document.createElement("div"); d.className = "fav";
+      const d = document.createElement("div");
+      d.className = "fav";
+      d.setAttribute("aria-hidden", "true");
       d.style.width = d.style.height = `${size}px`;
-      const img = document.createElement("img");
-      img.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(it.h)}&sz=64`;
-      img.alt = ""; img.loading = "lazy"; img.decoding = "async";
-      img.addEventListener("error", () => { d.textContent = (it.t || "?")[0].toUpperCase(); }, { once: true });
-      d.appendChild(img);
+      d.style.fontSize = size >= 44 ? "16px" : size <= 32 ? "11.5px" : "13px";
+      const clr = colorOf(it.h || it.c || it.t);
+      d.style.color = clr;
+      d.style.background = `color-mix(in srgb, ${clr} 14%, var(--bg))`;
+      d.style.borderColor = `color-mix(in srgb, ${clr} 28%, var(--line))`;
+      d.textContent = getMonogram(it.t);
       return d;
     }
 
@@ -581,7 +1194,7 @@ HTML = r"""<!doctype html>
         const n = document.createElement("span"); n.textContent = cat || "All";
         const c = document.createElement("span"); c.className = "cnt"; c.textContent = cnt;
         b.append(n, c);
-        b.onclick = () => { activeCat = cat; activeSub = ""; renderCats(); populateSubs(); apply(); };
+        b.onclick = () => withVT(() => { activeCat = cat; activeSub = ""; renderCats(); populateSubs(); apply(); });
         el.appendChild(b);
       });
     }
@@ -617,12 +1230,12 @@ HTML = r"""<!doctype html>
         const h = document.createElement("h3"); h.textContent = col.title;
         const p = document.createElement("p"); p.textContent = col.desc;
         b.append(c, h, p);
-        b.onclick = () => {
+        b.onclick = () => withVT(() => {
           activeCat = ""; activeKind = ""; activeRetailer = ""; activeSub = "";
           document.getElementById("kindSelect").value = ""; document.getElementById("retailerSelect").value = "";
           col.apply();
-          setTab("catalog"); renderCats(); populateSubs(); apply();
-        };
+          setTab("catalog", false); renderCats(); populateSubs(); apply();
+        });
         el.appendChild(b);
       });
     }
@@ -654,7 +1267,7 @@ HTML = r"""<!doctype html>
       if (!slice.length) {
         const div = document.createElement("div"); div.className = "empty";
         div.textContent = viewTab === "saved" && !savedSet.size
-          ? "No saved items yet. Hover any card and click ☆ to build your wishlist."
+          ? "No saved items yet. Hover any card and click ☆ to build your wishlist, or import a JSON backup."
           : "No matching items. Try a broader query or reset filters.";
         grid.appendChild(div);
       } else {
@@ -696,21 +1309,21 @@ HTML = r"""<!doctype html>
           const p = document.createElement("p"); p.className = "card-desc"; p.textContent = it.d;
           body.append(h3, p);
 
-          const meta = document.createElement("div"); meta.className = "card-meta";
+          const metaEl = document.createElement("div"); metaEl.className = "card-meta";
           const cTag = document.createElement("span"); cTag.className = "pill-tag pill-accent"; cTag.textContent = it.s || it.c;
-          meta.appendChild(cTag);
+          metaEl.appendChild(cTag);
           if (it.k === "Brands") {
-            const bt = document.createElement("span"); bt.className = "pill-tag pill-brass"; bt.textContent = "Brand"; meta.appendChild(bt);
+            const bt = document.createElement("span"); bt.className = "pill-tag pill-brass"; bt.textContent = "Brand"; metaEl.appendChild(bt);
           } else {
-            const rt = document.createElement("span"); rt.className = "pill-tag"; rt.textContent = it.r; meta.appendChild(rt);
+            const rt = document.createElement("span"); rt.className = "pill-tag"; rt.textContent = it.r; metaEl.appendChild(rt);
           }
           if (it.o) {
-            const ot = document.createElement("span"); ot.className = "pill-tag"; ot.textContent = it.o; meta.appendChild(ot);
+            const ot = document.createElement("span"); ot.className = "pill-tag"; ot.textContent = it.o; metaEl.appendChild(ot);
           }
           const dom = document.createElement("span"); dom.className = "domain"; dom.textContent = it.h;
-          meta.appendChild(dom);
+          metaEl.appendChild(dom);
 
-          card.append(glow, head, body, meta);
+          card.append(glow, head, body, metaEl);
           card.onclick = () => openDetail(idx);
           card.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(idx); } };
           frag.appendChild(card);
@@ -721,7 +1334,9 @@ HTML = r"""<!doctype html>
       document.getElementById("moreBtn").hidden = shown >= filtered.length;
       const hasF = Boolean(activeQ || activeCat || activeKind || activeRetailer || activeSub || activeSort !== "diverse");
       document.getElementById("resetBtn").hidden = !hasF;
-      document.getElementById("exportSavedBtn").hidden = !(viewTab === "saved" && savedSet.size > 0);
+      document.getElementById("savedActions").hidden = viewTab !== "saved";
+      document.getElementById("exportSavedBtn").hidden = savedSet.size === 0;
+      document.getElementById("exportJsonBtn").hidden = savedSet.size === 0;
     }
 
     function openDetail(idx) {
@@ -734,6 +1349,13 @@ HTML = r"""<!doctype html>
       ds.onclick = () => {
         if (savedSet.has(it.u)) savedSet.delete(it.u); else savedSet.add(it.u);
         savePersist(); openDetail(curIdx); render(false);
+      };
+      document.getElementById("dShare").onclick = async () => {
+        const payload = { title: it.t, text: `${it.t} — ${it.d}`, url: it.u };
+        if (typeof navigator.share === "function") {
+          try { await navigator.share(payload); return; } catch (err) { if (err && err.name === "AbortError") return; }
+        }
+        try { await navigator.clipboard.writeText(it.u); toast("Copied link"); } catch (_) { toast(it.h); }
       };
       renderTab(it);
       const dm = document.getElementById("detailModal");
@@ -767,16 +1389,27 @@ HTML = r"""<!doctype html>
       }
     }
 
-    function setTab(t) {
-      viewTab = t;
-      document.querySelectorAll("[data-view-tab]").forEach(b => b.classList.toggle("active", b.dataset.viewTab === t));
-      document.getElementById("collectionsSec").hidden = t !== "collections";
-      document.getElementById("dirWrap").hidden = t === "collections";
-      document.getElementById("heroSec").hidden = t === "collections";
-      if (t !== "collections") apply(); else syncURL();
+    function setTab(t, useTransition = true) {
+      const run = () => {
+        viewTab = t;
+        document.querySelectorAll("[data-view-tab]").forEach(b => b.classList.toggle("active", b.dataset.viewTab === t));
+        document.getElementById("collectionsSec").hidden = t !== "collections";
+        document.getElementById("dirWrap").hidden = t === "collections";
+        document.getElementById("heroSec").hidden = t === "collections";
+        if (t !== "collections") apply(); else syncURL();
+      };
+      if (useTransition) withVT(run); else run();
     }
 
-    function openCmd() { const m = document.getElementById("cmdModal"); document.getElementById("cmdInput").value = ""; renderCmd(""); m.showModal(); document.getElementById("cmdInput").focus(); }
+    function openCmd() {
+      const m = document.getElementById("cmdModal");
+      document.getElementById("cmdInput").value = "";
+      document.getElementById("cmdAiOut").hidden = true;
+      document.getElementById("cmdAiOut").textContent = "";
+      renderCmd("");
+      m.showModal();
+      document.getElementById("cmdInput").focus();
+    }
     function renderCmd(val) {
       const t = val.toLowerCase().trim();
       cmdResults = allItems.filter(x => !t || `${x.t} ${x.c} ${x.o} ${x.h} ${x.d}`.toLowerCase().includes(t)).slice(0, 24);
@@ -796,37 +1429,150 @@ HTML = r"""<!doctype html>
       });
     }
 
+    // Built-in on-device Browser AI hook (Chrome Prompt API)
+    if ("LanguageModel" in window) {
+      const aiBtn = document.getElementById("cmdAiBtn");
+      const aiOut = document.getElementById("cmdAiOut");
+      aiBtn.hidden = false;
+      aiBtn.onclick = async () => {
+        const q = document.getElementById("cmdInput").value.trim() || "What are the best durable starter items here?";
+        const context = (cmdResults.length ? cmdResults : allItems.slice(0, 12))
+          .slice(0, 10)
+          .map(x => `- ${x.t} (${x.c}, ${x.r}${x.o ? ", " + x.o : ""}): ${x.d}`)
+          .join("\n");
+        aiOut.hidden = false;
+        aiOut.textContent = "Thinking locally…";
+        try {
+          const session = await window.LanguageModel.create();
+          const answer = await session.prompt(
+            `You are a concise buy-it-for-life catalog assistant. Based only on these catalog items:\n${context}\n\nQuestion: ${q}\nReply in 2-3 short sentences.`
+          );
+          aiOut.textContent = answer;
+          if (typeof session.destroy === "function") session.destroy();
+        } catch (err) {
+          aiOut.textContent = "On-device AI is unavailable right now.";
+        }
+      };
+    }
+
+    // WebMCP Adapter (read-only JSON-Schema tools)
+    const PRODUCTS_TOOLS = [
+      {
+        name: "search_products",
+        description: "Search the Buy It For Life catalog by keyword, brand, category, or origin.",
+        inputSchema: {
+          type: "object",
+          properties: {
+            query: { type: "string", description: "Search keywords" },
+            limit: { type: "integer", description: "Max results (default 10)", minimum: 1, maximum: 50 },
+          },
+          required: ["query"],
+        },
+        execute: async ({ query = "", limit = 10 } = {}) => {
+          const terms = String(query).toLowerCase().trim().split(/\s+/).filter(Boolean);
+          const cap = Math.min(50, Math.max(1, Number(limit) || 10));
+          return allItems.filter(x => {
+            const h = `${x.t} ${x.d} ${x.c} ${x.k} ${x.s} ${x.o} ${x.r} ${x.h}`.toLowerCase();
+            return terms.every(t => h.includes(t));
+          }).slice(0, cap);
+        },
+      },
+      {
+        name: "filter_category",
+        description: "List products in a specific catalog category.",
+        inputSchema: {
+          type: "object",
+          properties: {
+            category: { type: "string", description: "Category name (e.g. Kitchen, Tools, Home)" },
+          },
+          required: ["category"],
+        },
+        execute: async ({ category = "" } = {}) => {
+          const c = String(category).toLowerCase().trim();
+          return allItems.filter(x => x.c.toLowerCase() === c);
+        },
+      },
+      {
+        name: "get_saved_items",
+        description: "Return all items currently saved/bookmarked by the user.",
+        inputSchema: { type: "object", properties: {} },
+        execute: async () => allItems.filter(x => savedSet.has(x.u)),
+      },
+      {
+        name: "get_random_product",
+        description: "Return a single random buy-it-for-life item from the catalog.",
+        inputSchema: { type: "object", properties: {} },
+        execute: async () => (allItems.length ? allItems[Math.floor(Math.random() * allItems.length)] : null),
+      },
+    ];
+    window.__PRODUCTS_TOOLS__ = PRODUCTS_TOOLS;
+    const modelCtx = document.modelContext || navigator.modelContext;
+    if (modelCtx && typeof modelCtx.registerTool === "function") {
+      PRODUCTS_TOOLS.forEach(tool => {
+        try { modelCtx.registerTool(tool); } catch (_) {}
+      });
+    }
+
     document.querySelectorAll("[data-view-tab]").forEach(b => b.onclick = () => setTab(b.dataset.viewTab));
     document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
       curTab = b.dataset.tab; document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("active", x === b)); renderTab(filtered[curIdx]);
     });
-    document.querySelectorAll(".sug").forEach(b => b.onclick = () => { activeQ = b.dataset.q; document.getElementById("heroQ").value = activeQ; apply(); });
+    document.querySelectorAll(".sug").forEach(b => b.onclick = () => withVT(() => { activeQ = b.dataset.q; document.getElementById("heroQ").value = activeQ; apply(); }));
     document.getElementById("heroForm").onsubmit = e => { e.preventDefault(); activeQ = document.getElementById("heroQ").value; apply(); };
     document.getElementById("heroQ").oninput = e => { activeQ = e.target.value; apply(); };
-    document.getElementById("clearQ").onclick = () => { activeQ = ""; document.getElementById("heroQ").value = ""; apply(); };
-    document.getElementById("kindSelect").onchange = e => { activeKind = e.target.value; apply(); };
-    document.getElementById("retailerSelect").onchange = e => { activeRetailer = e.target.value; apply(); };
-    document.getElementById("subSelect").onchange = e => { activeSub = e.target.value; apply(); };
-    document.getElementById("sortSelect").onchange = e => { activeSort = e.target.value; apply(); };
+    document.getElementById("clearQ").onclick = () => withVT(() => { activeQ = ""; document.getElementById("heroQ").value = ""; apply(); });
+    document.getElementById("kindSelect").onchange = e => withVT(() => { activeKind = e.target.value; apply(); });
+    document.getElementById("retailerSelect").onchange = e => withVT(() => { activeRetailer = e.target.value; apply(); });
+    document.getElementById("subSelect").onchange = e => withVT(() => { activeSub = e.target.value; apply(); });
+    document.getElementById("sortSelect").onchange = e => withVT(() => { activeSort = e.target.value; apply(); });
     document.getElementById("refineBtn").onclick = () => { const p = document.getElementById("refinePanel"); p.hidden = !p.hidden; };
     document.getElementById("moreBtn").onclick = () => { shown += PAGE_SIZE; render(false); };
-    document.getElementById("resetBtn").onclick = () => {
+    document.getElementById("resetBtn").onclick = () => withVT(() => {
       activeQ = ""; activeCat = ""; activeKind = ""; activeRetailer = ""; activeSub = ""; activeSort = "diverse";
       document.getElementById("heroQ").value = ""; document.getElementById("kindSelect").value = "";
       document.getElementById("retailerSelect").value = ""; document.getElementById("sortSelect").value = "diverse";
       renderCats(); populateSubs(); apply();
       document.getElementById("catPills").scrollLeft = 0;
-    };
+    });
     document.getElementById("exportSavedBtn").onclick = async () => {
       const md = allItems.filter(x => savedSet.has(x.u)).map(x => `- [${x.t}](${x.u}) — ${x.d}`).join("\n");
       try { await navigator.clipboard.writeText(md); toast(`Copied ${savedSet.size} items as Markdown`); } catch (_) {}
     };
-    const setDens = (mode) => {
+    document.getElementById("exportJsonBtn").onclick = () => {
+      const urls = [...savedSet];
+      const payload = JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), saved: urls }, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "products-saved.json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast(`Exported ${urls.length} saved items`);
+    };
+    document.getElementById("importJsonBtn").onclick = () => document.getElementById("importJsonFile").click();
+    document.getElementById("importJsonFile").onchange = async e => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed && parsed.saved) ? parsed.saved : null;
+        if (!list) throw new Error("Invalid format");
+        const valid = list.filter(u => typeof u === "string" && u.startsWith("https://"));
+        valid.forEach(u => savedSet.add(u));
+        savePersist(); apply();
+        toast(`Imported ${valid.length} items`);
+      } catch (_) {
+        toast("Invalid JSON bookmark file");
+      }
+    };
+
+    const setDens = (mode) => withVT(() => {
       const g = document.getElementById("grid");
       g.classList.toggle("cols2", mode === "2"); g.classList.toggle("list-view", mode === "list");
       ["col2","col3","colList"].forEach(id => document.getElementById(id).classList.remove("active"));
       document.getElementById(mode === "2" ? "col2" : mode === "list" ? "colList" : "col3").classList.add("active");
-    };
+    });
     document.getElementById("col2").onclick = () => setDens("2");
     document.getElementById("col3").onclick = () => setDens("3");
     document.getElementById("colList").onclick = () => setDens("list");
@@ -877,18 +1623,61 @@ HTML = r"""<!doctype html>
     };
 
     document.addEventListener("keydown", e => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmd(); }
-      else if (e.key === "/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName) && !document.querySelector("dialog[open]")) {
+      const tag = document.activeElement && document.activeElement.tagName;
+      const inInput = ["INPUT","TEXTAREA","SELECT"].includes(tag);
+      const openDialog = document.querySelector("dialog[open]");
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmd(); return; }
+      if (openDialog && openDialog.id === "detailModal" && !inInput) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); openDetail(curIdx - 1); return; }
+        if (e.key === "ArrowRight") { e.preventDefault(); openDetail(curIdx + 1); return; }
+      }
+      if (inInput || openDialog) return;
+      if (e.key === "/") {
         e.preventDefault(); document.getElementById("heroQ").focus();
+      } else if (e.key === "?") {
+        e.preventDefault();
+        const pop = document.getElementById("shortcutsPop");
+        if (typeof pop.togglePopover === "function") pop.togglePopover();
+        else pop.hidden = !pop.hidden;
+      } else if (e.key.toLowerCase() === "r" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault(); openDetail(Math.floor(Math.random() * Math.max(1, filtered.length)));
       }
     });
 
-    fetch("data.json").then(r => r.json()).then(data => {
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").then(reg => {
+          reg.addEventListener("updatefound", () => {
+            const next = reg.installing;
+            if (!next) return;
+            next.addEventListener("statechange", () => {
+              if (next.state === "installed" && navigator.serviceWorker.controller) {
+                toast("Update available", "Reload", () => {
+                  next.postMessage({ type: "SKIP_WAITING" });
+                });
+              }
+            });
+          });
+        }).catch(() => {});
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (refreshing) return;
+          refreshing = true;
+          location.reload();
+        });
+      });
+    }
+
+    fetch("data.json").then(r => r.json()).then(async data => {
       categories = data.categories; allItems = data.items; diverseItems = roundRobin(allItems);
+      const idbSaved = await loadSavedFromIDB();
+      if (idbSaved && idbSaved.length > 0 && savedSet.size === 0) {
+        idbSaved.forEach(u => { if (typeof u === "string") savedSet.add(u); });
+      }
       const brands = allItems.filter(x => x.k === "Brands").length;
       document.getElementById("heroSub").textContent = `${allItems.length.toLocaleString()} durable picks & ${brands} heritage brands across ${categories.length} categories.`;
       savePersist(); readURL(); renderCats(); populateRetailers(); populateSubs(); renderCollections();
-      setTab(viewTab);
+      setTab(viewTab, false);
     }).catch(() => { document.getElementById("heroSub").textContent = "Failed to load catalog data."; });
   </script>
 </body>
@@ -900,13 +1689,36 @@ def main():
     categories, items = parse_readme()
     assert len(items) > 700, f"Unexpectedly few items: {len(items)}"
     assert all(x["u"].startswith("https://") for x in items), "Found non-HTTPS URL"
-    with open(os.path.join(OUT_DIR, "data.json"), "w", encoding="utf-8") as f:
-        json.dump({"categories": categories, "items": items}, f, ensure_ascii=False, separators=(",", ":"))
-    with open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8") as f:
-        f.write(HTML)
-    with open(os.path.join(OUT_DIR, "favicon.svg"), "w", encoding="utf-8") as f:
-        f.write(FAVICON_SVG)
-    print(f"Built Products Swiss Curated v2: {len(items)} items across {len(categories)} categories")
+    brand_count = sum(1 for x in items if x["k"] == "Brands")
+    cache_version = f"v2-{len(items)}-{len(categories)}"
+
+    html_out = HTML.replace("__JSONLD__", build_json_ld(categories, items))
+
+    outputs = {
+        "data.json": json.dumps({"categories": categories, "items": items}, ensure_ascii=False, separators=(",", ":")),
+        "index.html": html_out,
+        "favicon.svg": FAVICON_SVG,
+        "og-image.svg": build_og_image_svg(len(items), brand_count, len(categories)),
+        "manifest.webmanifest": build_manifest(len(items), len(categories)),
+        "sw.js": build_sw(cache_version),
+        "llms.txt": build_llms_txt(categories, items),
+        "llms-full.txt": build_llms_full_txt(categories, items),
+        "robots.txt": f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n",
+        "sitemap.xml": build_sitemap(categories),
+        "feed.xml": build_feed(categories, items),
+    }
+
+    for name, content in outputs.items():
+        with open(os.path.join(OUT_DIR, name), "w", encoding="utf-8") as f:
+            f.write(content)
+
+    with open(os.path.join(OUT_DIR, "favicon.ico"), "wb") as f:
+        f.write(build_favicon_ico())
+
+    print(
+        f"Built Products Swiss Curated v2: {len(items)} items, {brand_count} brands "
+        f"across {len(categories)} categories ({len(outputs) + 1} files in site/)"
+    )
 
 
 if __name__ == "__main__":
