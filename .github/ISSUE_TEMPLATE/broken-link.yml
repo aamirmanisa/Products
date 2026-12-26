@@ -1,0 +1,75 @@
+name: Broken Link
+description: Report a dead, redirected, parked, or tracking-laden link in Products.
+title: "[Broken Link]: "
+labels: ["broken-link"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: URL
+      description: The exact URL currently listed in `README.md`.
+      placeholder: "https://example.com/product"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Which category contains the link?
+      options:
+        - Apparel
+        - Attars and Perfumes
+        - Audio
+        - Auto
+        - Bath
+        - Beauty
+        - Bed
+        - Garage
+        - Grocery
+        - Home
+        - Kitchen
+        - Korean
+        - Medicine and Vitamins
+        - Personal
+        - Pest Control
+        - Sprinkler System
+        - Tech
+        - Tools
+        - Travel
+        - Yard and Outdoors
+        - Resources / Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue Type
+      options:
+        - 404 / Dead link
+        - Discontinued product
+        - Domain expired or parked
+        - Redirects to wrong page
+        - Tracking or affiliate parameters
+        - Non-HTTPS / SSL error
+        - Duplicate entry
+    validations:
+      required: true
+
+  - type: input
+    id: replacement
+    attributes:
+      label: Replacement URL (optional)
+      description: Direct HTTPS replacement link, if available.
+      placeholder: "https://example.com/new-product-url"
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: Any additional context.
+    validations:
+      required: false

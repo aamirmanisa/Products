@@ -1,0 +1,111 @@
+name: Submit Approved Item
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  create-pr:
+    if: >-
+      github.event.label.name == 'approved' &&
+      contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Parse issue form and add item
+        id: add
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess, sys
+
+          body = os.environ.get("ISSUE_BODY", "")
+
+          def parse_sections(md: str) -> dict[str, str]:
+              sections = {}
+              parts = re.split(r"^###\s+", md, flags=re.M)
+              for part in parts[1:]:
+                  lines = part.splitlines()
+                  header = lines[0].strip().lower()
+                  value = "\n".join(lines[1:]).strip()
+                  if value == "_No response_":
+                      value = ""
+                  sections[header] = value
+              return sections
+
+          s = parse_sections(body)
+          name = s.get("name", "").strip()
+          url = s.get("direct https url", "").strip()
+          category = s.get("category", "").strip()
+          kind_raw = s.get("kind", "Product").strip().lower()
+          origin = s.get("origin country (optional)", "").strip()
+          desc = s.get("short description", "").strip()
+
+          kind_map = {
+              "product": "Products",
+              "products": "Products",
+              "brand": "Brands",
+              "brands": "Brands",
+              "site": "Sites",
+              "sites": "Sites",
+          }
+          kind = kind_map.get(kind_raw, "Products")
+
+          if not (name and url and category and desc):
+              print(f"ERROR: Missing required fields: name={name!r}, url={url!r}, category={category!r}, desc={desc!r}", file=sys.stderr)
+              sys.exit(1)
+
+          cmd = [
+              sys.executable,
+              "scripts/add_item.py",
+              "--title", name,
+              "--url", url,
+              "--desc", desc,
+              "--cat", category,
+              "--kind", kind,
+          ]
+          if origin:
+              cmd.extend(["--origin", origin])
+
+          subprocess.run(cmd, check=True)
+          subprocess.run([sys.executable, "scripts/validate.py"], check=True)
+
+          slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40] or "item"
+          branch = f"submit/issue-{os.environ['ISSUE_NUMBER']}-{slug}"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"branch={branch}\n")
+              out.write(f"item_name={name}\n")
+              out.write(f"category={category}\n")
+          PY
+
+      - name: Commit and open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.add.outputs.branch }}
+          ITEM_NAME: ${{ steps.add.outputs.item_name }}
+          CATEGORY: ${{ steps.add.outputs.category }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add README.md assets/hero-light.svg assets/hero-dark.svg
+          git commit -m "feat: add ${ITEM_NAME} to ${CATEGORY} (#${ISSUE_NUMBER})"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --title "Add ${ITEM_NAME} to ${CATEGORY}" \
+            --body "Automated submission PR from issue #${ISSUE_NUMBER}." \
+            --label "submission"

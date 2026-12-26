@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Build Swiss Curated v2 static BIFL catalog site for Products from README.md."""
 import datetime
+import hashlib
 import html as html_lib
 import json
 import os
 import re
+import shutil
 import struct
 from urllib.parse import quote, urlparse
 
@@ -52,7 +54,7 @@ def parse_readme():
     with open(path, "r", encoding="utf-8") as f:
         lines = f.read().splitlines()
 
-    skip_h2 = {"resources", "contents", "featured categories"}
+    skip_h2 = {"resources", "contents", "featured categories", "contribute in 60 seconds"}
     categories = []
     items = []
     h2 = ""
@@ -475,19 +477,19 @@ HTML = r"""<!doctype html>
     } catch (_) {}
   </script>
   <title>Products — Buy It For Life Catalog</title>
-  <meta name="description" content="A Swiss-minimalist buy-it-for-life catalog of 770+ durable products, heritage brands, and workshop tools across 20 categories.">
+  <meta name="description" content="A Swiss-minimalist buy-it-for-life catalog of __ITEM_COUNT__ durable products, heritage brands, and workshop tools across __CAT_COUNT__ categories.">
   <link rel="canonical" href="https://aamirmanisa.github.io/Products/">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="Products Feed" href="feed.xml">
   <meta property="og:title" content="Products — Buy It For Life Catalog">
-  <meta property="og:description" content="Discover 770+ heirloom tools, durable gear, and everyday essentials.">
+  <meta property="og:description" content="Discover __ITEM_COUNT__ heirloom tools, durable gear, and everyday essentials.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aamirmanisa.github.io/Products/">
-  <meta property="og:image" content="https://aamirmanisa.github.io/Products/og-image.svg">
+  <meta property="og:image" content="https://aamirmanisa.github.io/Products/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Products — Buy It For Life Catalog">
-  <meta name="twitter:description" content="Discover 770+ heirloom tools, durable gear, and everyday essentials.">
-  <meta name="twitter:image" content="https://aamirmanisa.github.io/Products/og-image.svg">
+  <meta name="twitter:description" content="Discover __ITEM_COUNT__ heirloom tools, durable gear, and everyday essentials.">
+  <meta name="twitter:image" content="https://aamirmanisa.github.io/Products/og-image.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1649,9 +1651,9 @@ __JSONLD__
       const fd = new FormData(e.target);
       const err = validateSub(fd);
       if (err) { subErr.textContent = err; subErr.hidden = false; return; }
-      const title = encodeURIComponent(`Add ${fd.get("title")} to ${fd.get("cat")}`);
+      const title = encodeURIComponent(`[Submit]: ${fd.get("title")}`);
       const body = encodeURIComponent(`- [${fd.get("title")}](${fd.get("url")}) — ${fd.get("desc")}\n\nCategory: ${fd.get("cat")}`);
-      window.open(`https://github.com/aamirmanisa/Products/issues/new?title=${title}&body=${body}`, "_blank", "noopener,noreferrer");
+      window.open(`https://github.com/aamirmanisa/Products/issues/new?template=product-submission.yml&labels=submission&title=${title}&body=${body}`, "_blank", "noopener,noreferrer");
       subM.close();
     };
 
@@ -1723,12 +1725,18 @@ def main():
     assert len(items) > 700, f"Unexpectedly few items: {len(items)}"
     assert all(x["u"].startswith("https://") for x in items), "Found non-HTTPS URL"
     brand_count = sum(1 for x in items if x["k"] == "Brands")
-    cache_version = f"v2-{len(items)}-{len(categories)}"
 
-    html_out = HTML.replace("__JSONLD__", build_json_ld(categories, items))
+    data_json = json.dumps({"categories": categories, "items": items}, ensure_ascii=False, separators=(",", ":"))
+    html_out = (
+        HTML.replace("__JSONLD__", build_json_ld(categories, items))
+        .replace("__ITEM_COUNT__", f"{len(items):,}")
+        .replace("__CAT_COUNT__", str(len(categories)))
+    )
+    digest = hashlib.sha256((data_json + "\n" + html_out).encode("utf-8")).hexdigest()[:12]
+    cache_version = f"v2-{digest}"
 
     outputs = {
-        "data.json": json.dumps({"categories": categories, "items": items}, ensure_ascii=False, separators=(",", ":")),
+        "data.json": data_json,
         "index.html": html_out,
         "favicon.svg": FAVICON_SVG,
         "og-image.svg": build_og_image_svg(len(items), brand_count, len(categories)),
@@ -1748,9 +1756,15 @@ def main():
     with open(os.path.join(OUT_DIR, "favicon.ico"), "wb") as f:
         f.write(build_favicon_ico())
 
+    extra_files = 1
+    og_png_src = os.path.join(ROOT, "assets", "og-image.png")
+    if os.path.isfile(og_png_src):
+        shutil.copy2(og_png_src, os.path.join(OUT_DIR, "og-image.png"))
+        extra_files += 1
+
     print(
-        f"Built Products Swiss Curated v2: {len(items)} items, {brand_count} brands "
-        f"across {len(categories)} categories ({len(outputs) + 1} files in site/)"
+        f"Built Products Swiss Curated v2 ({cache_version}): {len(items)} items, {brand_count} brands "
+        f"across {len(categories)} categories ({len(outputs) + extra_files} files in site/)"
     )
 
 

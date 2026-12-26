@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discussions & Questions
+    url: https://github.com/aamirmanisa/Products/discussions
+    about: Ask for recommendations, discuss BIFL criteria, or propose new categories.
+  - name: Companion Directory — One Nomad
+    url: https://github.com/aamirmanisa/onenomad
+    about: Submit websites, apps, software tools, and general services to One Nomad instead.

@@ -1,0 +1,96 @@
+name: Product Submission
+description: Suggest a durable, buy-it-for-life product, heritage brand, or specialist site for Products.
+title: "[Submit]: "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for recommending a BIFL item! **Products** focuses on durable physical goods, heritage brands, and specialist retailers.
+        For websites, apps, or software tools, please submit to [One Nomad](https://github.com/aamirmanisa/onenomad) instead.
+
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: Brand and product name (e.g., `Lodge 12" Cast Iron Skillet` or `Knipex`).
+      placeholder: "Lodge 12-Inch Cast Iron Skillet"
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: Direct HTTPS URL
+      description: Direct product or brand URL starting with `https://`. No tracking or affiliate parameters.
+      placeholder: "https://www.lodgecastiron.com/product/round-cast-iron-classic-skillet"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Choose the best matching category in README.md.
+      options:
+        - Apparel
+        - Attars and Perfumes
+        - Audio
+        - Auto
+        - Bath
+        - Beauty
+        - Bed
+        - Garage
+        - Grocery
+        - Home
+        - Kitchen
+        - Korean
+        - Medicine and Vitamins
+        - Personal
+        - Pest Control
+        - Sprinkler System
+        - Tech
+        - Tools
+        - Travel
+        - Yard and Outdoors
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      description: Is this a specific product SKU, a heritage brand/company, or a specialist site?
+      options:
+        - Product
+        - Brand
+        - Site
+    validations:
+      required: true
+
+  - type: input
+    id: origin
+    attributes:
+      label: Origin Country (optional)
+      description: Country of manufacture or brand origin, e.g., `USA`, `Japan`, `Germany`, `UK`.
+      placeholder: "USA"
+    validations:
+      required: false
+
+  - type: input
+    id: description
+    attributes:
+      label: Short Description
+      description: One concise sentence describing what it is and why it belongs in the catalog.
+      placeholder: "Pre-seasoned American cast iron skillet built to last generations."
+    validations:
+      required: true
+
+  - type: textarea
+    id: bifl_notes
+    attributes:
+      label: Why it's BIFL / Warranty
+      description: Mention repairability, materials, warranty terms, or multi-year ownership experience.
+      placeholder: "Solid single-pour cast iron with no coatings to flake; lifetime warranty and readily re-seasonable."
+    validations:
+      required: true

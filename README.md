@@ -3,23 +3,51 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img alt="Products — Buy-it-for-life directory of 780+ durable products, tools, and brands" src="assets/hero-light.svg" width="100%">
+    <img alt="Products — Buy-it-for-life directory of 776 durable products, tools, and brands" src="assets/hero-light.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <a href="https://aamirmanisa.github.io/Products/"><img src="https://img.shields.io/badge/Live_Catalog-GitHub_Pages-2F5D46?style=flat-square" alt="Live Catalog"></a>
-  <img src="https://img.shields.io/badge/Links-780%2B-1C1917?style=flat-square" alt="780+ Links">
+  <img src="https://img.shields.io/badge/Links-776-1C1917?style=flat-square" alt="776 Links">
+  <img src="https://img.shields.io/badge/Brands-79-1C1917?style=flat-square" alt="79 Brands">
   <img src="https://img.shields.io/badge/Categories-20-1C1917?style=flat-square" alt="20 Categories">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-57534E?style=flat-square" alt="MIT License"></a>
+  <a href="https://github.com/aamirmanisa/Products/stargazers"><img src="https://img.shields.io/github/stars/aamirmanisa/Products?style=flat-square&color=B45309" alt="GitHub Stars"></a>
+  <a href="https://github.com/aamirmanisa/Products/commits/main"><img src="https://img.shields.io/github/last-commit/aamirmanisa/Products?style=flat-square&color=57534E" alt="Last Commit"></a>
   <a href="https://github.com/aamirmanisa/Products/actions/workflows/check-readme.yml"><img src="https://github.com/aamirmanisa/Products/actions/workflows/check-readme.yml/badge.svg?style=flat-square" alt="Check README"></a>
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-Welcome-B45309?style=flat-square" alt="PRs Welcome"></a>
+  <a href="https://github.com/aamirmanisa/Products/actions/workflows/pages.yml"><img src="https://github.com/aamirmanisa/Products/actions/workflows/pages.yml/badge.svg?style=flat-square" alt="Deploy Pages"></a>
+  <a href="https://aamirmanisa.github.io/Products/feed.xml"><img src="https://img.shields.io/badge/RSS-Feed-B45309?style=flat-square" alt="RSS Feed"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-Welcome-2F5D46?style=flat-square" alt="PRs Welcome"></a>
 </p>
 
 <p align="center">
   <strong><a href="https://aamirmanisa.github.io/Products/">Search the Live Catalog</a></strong> ·
+  <a href="https://github.com/aamirmanisa/Products/issues/new?template=product-submission.yml&labels=submission">Submit a Product</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="DESIGN.md">Design System</a> ·
   <a href="https://github.com/aamirmanisa/onenomad">Companion: One Nomad</a>
+</p>
+
+<p align="center">
+  <a href="https://aamirmanisa.github.io/Products/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/preview-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="assets/preview-light.png">
+      <img alt="Live preview of the Products Swiss Curated v2 catalog" src="assets/preview-light.png" width="100%">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <strong>Starter Collections:</strong>
+  <a href="https://aamirmanisa.github.io/Products/?view=collections">All Collections</a> ·
+  <a href="https://aamirmanisa.github.io/Products/?cat=Kitchen">Kitchen Essentials</a> ·
+  <a href="https://aamirmanisa.github.io/Products/?cat=Tools">Workshop Tools</a> ·
+  <a href="https://aamirmanisa.github.io/Products/?cat=Apparel">Heritage Apparel</a> ·
+  <a href="https://aamirmanisa.github.io/Products/?kind=Brands">Heritage Brands</a> ·
+  <a href="https://aamirmanisa.github.io/Products/feed.xml">RSS (<code>feed.xml</code>)</a> ·
+  <a href="https://aamirmanisa.github.io/Products/llms.txt">AI Index (<code>llms.txt</code>)</a>
 </p>
 
 > **Division of labor:** **Products** indexes *specific buy-it-for-life physical items and SKUs*. For *websites, brands, apps, tools, and services*, see [One Nomad](https://github.com/aamirmanisa/onenomad).
@@ -32,7 +60,7 @@
 |---|---|---:|
 | **[Kitchen](#kitchen)** | Cast iron, knives, espresso, rice cookers, and grilling | 111 |
 | **[Home](#home)** | Air purifiers, vacuums, lighting, plumbing, and hardware | 101 |
-| **[Attars and Perfumes](#attars-and-perfumes)** | Traditional Kannauj attars, Arabian oud, and niche houses | 59 |
+| **[Attars and Perfumes](#attars-and-perfumes)** | Traditional Kannauj attars, Arabian oud, and niche houses | 28 |
 | **[Apparel](#apparel)** | Heritage workwear, selvedge denim, wool, and footwear | 53 |
 | **[Tools](#tools)** | Knipex, Wera, Milwaukee, Mitutoyo, and shop essentials | 49 |
 | **[Bath](#bath)** | Showerheads, bidets, oral care, towels, and plumbing | 42 |
@@ -1076,5 +1104,21 @@
 - [Grampa's Weeder](https://www.amazon.com/Grampas-Weeder-CW-01-Original-Remover/dp/B001D1FFZA) — Stand-up manual weed puller tool for removing dandelions and taproot weeds
 - [Gorilla Carts Heavy-Duty Poly Utility Dump Cart](https://www.amazon.com/Gorilla-Carts-GOR6PS-Heavy-Duty-Convertible/dp/B01BECQF6K) — Heavy-duty poly dump cart for hauling soil, yard waste, and gear
 - [Fiskars Bypass Pruning Shears](https://www.amazon.com/Fiskars-91095935J-Bypass-Pruning-Shears/dp/B00002N66H) — Bypass hand pruners for trimming stems, branches, and plants
+
+---
+
+## Contribute in 60 seconds
+
+Know a durable, repairable item or heritage brand that belongs here?
+
+1. **Submit via form (no git required):** Open the [Product Submission Form](https://github.com/aamirmanisa/Products/issues/new?template=product-submission.yml&labels=submission). Approved issues automatically open a validated PR.
+2. **Submit via PR:** Read the BIFL rubric in [CONTRIBUTING.md](CONTRIBUTING.md), then run:
+   ```bash
+   python3 scripts/add_item.py --title "Brand & Product" --url "https://..." --desc "Why it lasts" --cat "Kitchen"
+   ```
+3. **Report a dead link:** Use the [Broken Link Form](https://github.com/aamirmanisa/Products/issues/new?template=broken-link.yml&labels=broken-link).
+4. **Ask or propose a category:** Join [GitHub Discussions](https://github.com/aamirmanisa/Products/discussions).
+
+Licensed under the [MIT License](LICENSE). See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).
 
 [↑ Back to Top](#products)
