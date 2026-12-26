@@ -208,8 +208,8 @@ HTML = r"""<!doctype html>
     .sug:hover { border-color: var(--line-strong); color: var(--ink); background: var(--surface); }
 
     .shell { max-width: 1380px; margin: 0 auto; padding: 0 24px; }
-    .collections-sec { padding: 14px 0 60px; }
-    .col-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; margin-top: 16px; }
+    .collections-sec { padding-top: 14px; padding-bottom: 60px; }
+    .col-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
     .col-card {
       text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 16px; padding: 20px;
       cursor: pointer; color: inherit; font: inherit; display: flex; flex-direction: column; gap: 8px;
@@ -243,6 +243,7 @@ HTML = r"""<!doctype html>
     .grid-wrap { max-width: 1380px; margin: 0 auto; padding: 0 24px 36px; }
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .grid.cols2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid.cols2 article.card { aspect-ratio: auto; min-height: 230px; }
     .grid.list-view { grid-template-columns: 1fr; gap: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); }
 
     article.card {
@@ -258,7 +259,7 @@ HTML = r"""<!doctype html>
     .fav { width: 38px; height: 38px; border-radius: 11px; background: var(--bg); border: 1px solid var(--line); display: grid; place-items: center; font-weight: 700; font-size: 14px; color: var(--accent); overflow: hidden; flex: none; }
     .fav img { width: 22px; height: 22px; object-fit: contain; display: block; }
     .card-actions { display: flex; gap: 6px; opacity: 0; transform: translateY(-4px); transition: 150ms var(--ease); }
-    article.card:hover .card-actions, article.card:focus-within .card-actions { opacity: 1; transform: none; }
+    article.card:hover .card-actions, article.card:focus-within .card-actions, article.card.is-saved .card-actions { opacity: 1; transform: none; }
     .fab { width: 32px; height: 32px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; display: grid; place-items: center; font-size: 13px; text-decoration: none; }
     .fab:hover { border-color: var(--line-strong); transform: scale(1.06); }
     .fab.saved { background: var(--save-soft); border-color: var(--save); color: var(--save); }
@@ -275,11 +276,13 @@ HTML = r"""<!doctype html>
     .grid.list-view article.card:last-child { border-bottom: 0; }
     .grid.list-view article.card:hover { transform: none; background: var(--surface-2); }
     .grid.list-view .card-glow { display: none; }
-    .grid.list-view .card-actions { opacity: 1; transform: none; order: 3; }
-    .grid.list-view .card-body { margin-top: 0; padding-top: 0; flex: 1; min-width: 0; display: flex; gap: 14px; align-items: center; }
+    .grid.list-view .card-head { display: contents; }
+    .grid.list-view .fav { order: 0; }
+    .grid.list-view .card-actions { opacity: 1; transform: none; order: 3; margin-left: 8px; flex: none; }
+    .grid.list-view .card-body { order: 1; margin-top: 0; padding-top: 0; flex: 1; min-width: 0; display: flex; gap: 14px; align-items: center; }
     .grid.list-view .card-title { margin: 0; font-size: 14.5px; min-width: 210px; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .grid.list-view .card-desc { -webkit-line-clamp: 1; flex: 1; }
-    .grid.list-view .card-meta { margin-top: 0; flex: none; }
+    .grid.list-view .card-meta { order: 2; margin-top: 0; flex: none; }
     .grid.list-view .domain { display: none; }
 
     .load-wrap { display: flex; justify-content: center; padding: 16px 0 40px; gap: 10px; }
@@ -304,9 +307,9 @@ HTML = r"""<!doctype html>
     .m-tabs { display: flex; gap: 6px; margin-bottom: 16px; }
     .m-pre { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-family: var(--mono); font-size: 12px; overflow: auto; white-space: pre-wrap; margin: 0 0 12px; }
     .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 18px; }
-    .kv-cell { padding: 10px 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface); }
+    .kv-cell { padding: 10px 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface); min-width: 0; }
     .kv-cell span { display: block; font-family: var(--mono); font-size: 10px; color: var(--muted); margin-bottom: 3px; }
-    .kv-cell strong { font-size: 13px; }
+    .kv-cell strong { display: block; font-size: 13px; overflow-wrap: anywhere; word-break: break-word; }
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; font-size: 13px; font-weight: 600; }
     .field input, .field textarea { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
     .field-err { font-size: 12px; color: var(--save); margin-top: -6px; margin-bottom: 10px; }
@@ -318,16 +321,20 @@ HTML = r"""<!doctype html>
     @media (max-width: 980px) {
       .nav { grid-template-columns: auto 1fr auto; padding: 10px 16px; }
       .cmd-trig { min-width: 0; width: 100%; max-width: 300px; justify-self: center; }
-      .grid, .grid.cols2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid, .grid.cols2, .col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 680px) {
-      .nav { grid-template-columns: auto auto; }
-      .cmd-trig, .nav-left a[href*="onenomad"], #submitNavBtn { display: none; }
+      .nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; gap: 6px; overflow: hidden; }
+      .nav-left { gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+      .nav-left::-webkit-scrollbar { display: none; }
+      .nav-right { gap: 4px; flex: none; }
+      .nav .npill { padding: 6px 9px; font-size: 12px; }
+      .cmd-trig, .nav-left a[href*="onenomad"], #submitNavBtn, #surpriseBtn, #col2, #col3 { display: none; }
       .hero { padding: 30px 16px 18px; }
       .hero p { font-size: 14px; margin: 10px auto 18px; }
       .suggestions { display: none; }
-      .toolbar, .grid-wrap, .refine { padding-left: 16px; padding-right: 16px; }
-      .grid, .grid.cols2 { grid-template-columns: 1fr; }
+      .toolbar, .grid-wrap, .refine, .shell { padding-left: 16px; padding-right: 16px; }
+      .grid, .grid.cols2, .col-grid { grid-template-columns: 1fr; }
       article.card { aspect-ratio: auto; min-height: 180px; }
       .card-actions { opacity: 1; transform: none; }
       .mobile-search {
@@ -353,7 +360,7 @@ HTML = r"""<!doctype html>
     </div>
     <button type="button" class="cmd-trig" id="cmdBtn"><span>Search BIFL catalog…</span><kbd class="kbd">⌘K</kbd></button>
     <div class="nav-right">
-      <button type="button" class="npill" id="themeBtn" aria-label="Toggle color scheme">◐</button>
+      <button type="button" class="npill" id="themeBtn" aria-label="Toggle color scheme" title="Toggle theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
       <button type="button" class="npill" id="submitNavBtn">+ Submit</button>
       <button type="button" class="cta" id="surpriseBtn">Random</button>
     </div>
@@ -363,7 +370,7 @@ HTML = r"""<!doctype html>
     <h1>Built to last a lifetime.</h1>
     <p id="heroSub">Loading buy-it-for-life gear, heritage brands, and workshop tools…</p>
     <form class="prompt-bar" id="heroForm">
-      <input id="heroQ" type="search" placeholder="Search products, brands, origins, or retailers…" autocomplete="off" aria-label="Search catalog">
+      <input id="heroQ" type="search" placeholder="Search products, brands, or origins…" autocomplete="off" aria-label="Search catalog">
       <button type="button" class="clear-x" id="clearQ" hidden aria-label="Clear search">✕</button>
       <button type="submit" class="submit-arrow" aria-label="Search">→</button>
     </form>
@@ -387,6 +394,7 @@ HTML = r"""<!doctype html>
       <div class="pills" id="catPills" role="group" aria-label="Filter by category"></div>
       <div class="bar-right">
         <span id="countTxt">0 items</span>
+        <button type="button" class="npill" id="exportSavedBtn" hidden>Copy saved MD</button>
         <div class="seg" role="group" aria-label="Grid density">
           <button type="button" id="col2">2 col</button>
           <button type="button" id="col3" class="active">3 col</button>
@@ -416,7 +424,6 @@ HTML = r"""<!doctype html>
             <option value="cat">Category</option>
           </select>
         </label>
-        <button type="button" class="npill" id="exportSavedBtn" hidden>Copy saved as Markdown</button>
         <button type="button" class="npill" id="resetBtn" hidden>Reset filters</button>
       </div>
     </div>
@@ -466,11 +473,11 @@ HTML = r"""<!doctype html>
   <dialog id="submitModal" aria-labelledby="subTitle">
     <div class="m-head"><strong id="subTitle">Submit a BIFL product</strong><button type="button" class="npill" id="subClose" aria-label="Close">✕</button></div>
     <form class="m-body" id="subForm">
-      <div class="field">Product or Brand Name<input name="title" required placeholder="e.g. Lodge 12-Inch Cast Iron Skillet"></div>
-      <div class="field">Direct URL (HTTPS)<input name="url" type="url" required placeholder="https://www.lodgecastiron.com/..."></div>
+      <label class="field">Product or Brand Name<input name="title" required placeholder="e.g. Lodge 12-Inch Cast Iron Skillet"></label>
+      <label class="field">Direct URL (HTTPS)<input name="url" type="url" required placeholder="https://www.lodgecastiron.com/..."></label>
       <div class="field-err" id="subErr" hidden></div>
-      <div class="field">Category<input name="cat" required placeholder="e.g. Kitchen"></div>
-      <div class="field">Why it lasts<textarea name="desc" rows="2" required placeholder="Short description of durability and build."></textarea></div>
+      <label class="field">Category<input name="cat" required placeholder="e.g. Kitchen"></label>
+      <label class="field">Why it lasts<textarea name="desc" rows="2" required placeholder="Short description of durability and build."></textarea></label>
       <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
         <button type="button" class="npill" id="subCopyMd">Copy Markdown</button>
         <button type="submit" class="cta">Open GitHub Issue ↗</button>
@@ -503,11 +510,9 @@ HTML = r"""<!doctype html>
     document.getElementById("themeBtn").addEventListener("click", () => {
       const dark = meta.content === "dark" || (meta.content === "light dark" && mq.matches);
       const target = dark ? "light" : "dark";
-      const sys = mq.matches ? "dark" : "light";
-      try {
-        if (target === sys) { localStorage.removeItem("color-scheme"); meta.content = "light dark"; }
-        else { localStorage.setItem("color-scheme", target); meta.content = target; }
-      } catch (_) { meta.content = target; }
+      meta.content = target;
+      try { localStorage.setItem("color-scheme", target); } catch (_) {}
+      toast(target === "dark" ? "Dark mode" : "Light mode");
     });
 
     const toastEl = document.getElementById("toast");
@@ -655,21 +660,30 @@ HTML = r"""<!doctype html>
       } else {
         const frag = document.createDocumentFragment();
         slice.forEach((it, idx) => {
-          const card = document.createElement("article"); card.className = "card"; card.tabIndex = 0;
+          const card = document.createElement("article");
+          const isS = savedSet.has(it.u);
+          card.className = "card" + (isS ? " is-saved" : "");
+          card.tabIndex = 0;
+          card.setAttribute("role", "button");
+          card.setAttribute("aria-label", `${it.t} — ${it.c}`);
           const glow = document.createElement("div"); glow.className = "card-glow";
           glow.style.background = `radial-gradient(circle at 88% 12%, ${colorOf(it.c)}, transparent 62%)`;
           const head = document.createElement("div"); head.className = "card-head";
           head.appendChild(makeFav(it));
           const acts = document.createElement("div"); acts.className = "card-actions";
           const sb = document.createElement("button"); sb.type = "button";
-          const isS = savedSet.has(it.u);
           sb.className = "fab" + (isS ? " saved" : ""); sb.title = isS ? "Remove" : "Save"; sb.textContent = isS ? "★" : "☆";
           sb.onclick = e => {
             e.stopPropagation();
             if (savedSet.has(it.u)) { savedSet.delete(it.u); toast("Removed"); } else { savedSet.add(it.u); toast("Saved"); }
             savePersist();
             if (viewTab === "saved") apply();
-            else { const n = savedSet.has(it.u); sb.className = "fab" + (n ? " saved" : ""); sb.textContent = n ? "★" : "☆"; }
+            else {
+              const n = savedSet.has(it.u);
+              card.classList.toggle("is-saved", n);
+              sb.className = "fab" + (n ? " saved" : "");
+              sb.textContent = n ? "★" : "☆";
+            }
           };
           const cb = document.createElement("button"); cb.type = "button"; cb.className = "fab"; cb.title = "Copy URL"; cb.textContent = "⧉";
           cb.onclick = async e => { e.stopPropagation(); try { await navigator.clipboard.writeText(it.u); toast("Copied link"); } catch (_) { toast(it.h); } };
@@ -703,7 +717,7 @@ HTML = r"""<!doctype html>
         });
         grid.appendChild(frag);
       }
-      document.getElementById("countTxt").textContent = `${filtered.length.toLocaleString()} items`;
+      document.getElementById("countTxt").textContent = `${filtered.length.toLocaleString()} ${filtered.length === 1 ? "item" : "items"}`;
       document.getElementById("moreBtn").hidden = shown >= filtered.length;
       const hasF = Boolean(activeQ || activeCat || activeKind || activeRetailer || activeSub || activeSort !== "diverse");
       document.getElementById("resetBtn").hidden = !hasF;
@@ -801,6 +815,7 @@ HTML = r"""<!doctype html>
       document.getElementById("heroQ").value = ""; document.getElementById("kindSelect").value = "";
       document.getElementById("retailerSelect").value = ""; document.getElementById("sortSelect").value = "diverse";
       renderCats(); populateSubs(); apply();
+      document.getElementById("catPills").scrollLeft = 0;
     };
     document.getElementById("exportSavedBtn").onclick = async () => {
       const md = allItems.filter(x => savedSet.has(x.u)).map(x => `- [${x.t}](${x.u}) — ${x.d}`).join("\n");
