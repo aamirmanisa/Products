@@ -39,6 +39,8 @@ jobs:
                   headings.append((i, len(m.group(1)), m.group(2).strip()))
 
           anchors = set()
+          for aid in re.findall(r'<a\s+id="([^"]+)"', raw):
+              anchors.add(aid.lower())
           seen_slugs = defaultdict(int)
           for _, _, txt in headings:
               sl = slugify(txt)

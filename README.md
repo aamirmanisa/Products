@@ -1,9 +1,43 @@
-# Products
-Curated directory of reliable, long-lasting products, tools, and brands across 20 categories—from apparel, kitchen, and home to tech, tools, and outdoors.
+<a id="products"></a>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img alt="Products — Buy-it-for-life directory of 780+ durable products, tools, and brands" src="assets/hero-light.svg" width="100%">
+  </picture>
+</p>
 
-> **Looking for websites, apps, tools, and services?** See the companion [One Nomad](https://github.com/aamirmanisa/onenomad) repo. **Products** focuses on specific buy-it-for-life item picks and SKUs; **One Nomad** focuses on websites, brands, and software.
+<p align="center">
+  <a href="https://aamirmanisa.github.io/Products/"><img src="https://img.shields.io/badge/Live_Catalog-GitHub_Pages-2F5D46?style=flat-square" alt="Live Catalog"></a>
+  <img src="https://img.shields.io/badge/Links-780%2B-1C1917?style=flat-square" alt="780+ Links">
+  <img src="https://img.shields.io/badge/Categories-20-1C1917?style=flat-square" alt="20 Categories">
+  <a href="https://github.com/aamirmanisa/Products/actions/workflows/check-readme.yml"><img src="https://github.com/aamirmanisa/Products/actions/workflows/check-readme.yml/badge.svg?style=flat-square" alt="Check README"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-Welcome-B45309?style=flat-square" alt="PRs Welcome"></a>
+</p>
 
-📝 [Contributing Guide](CONTRIBUTING.md)
+<p align="center">
+  <strong><a href="https://aamirmanisa.github.io/Products/">Search the Live Catalog</a></strong> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="DESIGN.md">Design System</a> ·
+  <a href="https://github.com/aamirmanisa/onenomad">Companion: One Nomad</a>
+</p>
+
+> **Division of labor:** **Products** indexes *specific buy-it-for-life physical items and SKUs*. For *websites, brands, apps, tools, and services*, see [One Nomad](https://github.com/aamirmanisa/onenomad).
+
+---
+
+## Featured Categories
+
+| Category | Focus | Items |
+|---|---|---:|
+| **[Kitchen](#kitchen)** | Cast iron, knives, espresso, rice cookers, and grilling | 111 |
+| **[Home](#home)** | Air purifiers, vacuums, lighting, plumbing, and hardware | 101 |
+| **[Attars and Perfumes](#attars-and-perfumes)** | Traditional Kannauj attars, Arabian oud, and niche houses | 59 |
+| **[Apparel](#apparel)** | Heritage workwear, selvedge denim, wool, and footwear | 53 |
+| **[Tools](#tools)** | Knipex, Wera, Milwaukee, Mitutoyo, and shop essentials | 49 |
+| **[Bath](#bath)** | Showerheads, bidets, oral care, towels, and plumbing | 42 |
+
+---
 
 ## Resources
 - [Personal BIFL Bible](https://docs.google.com/document/d/18mNjTbQo2lAsooXA022Qwe60rrBn41IuwAsaUGqc2HM/edit?tab=t.0#heading=h.67m41mp1yhzi) — Personal purchasing guide
