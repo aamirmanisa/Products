@@ -29,15 +29,6 @@
   <a href="https://github.com/aamirmanisa/onenomad">Companion: One Nomad</a>
 </p>
 
-<p align="center">
-  <a href="https://aamirmanisa.github.io/Products/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/preview-dark.png">
-      <source media="(prefers-color-scheme: light)" srcset="assets/preview-light.png">
-      <img alt="Live preview of the Products Swiss Curated v2 catalog" src="assets/preview-light.png" width="100%">
-    </picture>
-  </a>
-</p>
 
 <p align="center">
   <strong>Starter Collections:</strong>
