@@ -1,0 +1,83 @@
+{
+  "Apparel": {
+    "department": "Style & Personal Care",
+    "tip": "Check fabric weight, stitching and whether the maker offers repairs."
+  },
+  "Attars and Perfumes": {
+    "department": "Style & Personal Care",
+    "tip": "Start with a sample and compare the concentration and bottle size.",
+    "wishlist": "- **Ajmal**\n  - Dahn Al Oudh Royal Cambodi\n  - Mukhallat Fazza\n  - Attar Gleam\n  - Different\n- **Arabian Oud**\n  - Mukhalat Nagdy Malaky\n- **Creed**\n  - Aventus\n  - Absolu Aventus\n- **Roja**\n  - Roja Dove Amber Aoud\n- **Clive Christian**\n  - Original Series\n- **Maison Francis Kurkdjian**\n  - Baccarat Rouge 540\n- **Khadlaj**\n  - Mahasin Abaya (Air Freshener)\n- **The Dua Brand**\n  - Une Rose Pakistani\n- **Zegna**\n  - Indonesian Oud\n- **Boadicea the Victorious**\n  - Exalted\n- **Spirit of Dubai**\n  - Abjar\n  - Baz\n  - Dubai Durra\n  - Narjesi\n- **Yusuf Bhai**\n  - Imperial Valley"
+  },
+  "Audio": {
+    "department": "Technology & Audio",
+    "tip": "Check whether cables, ear pads and batteries can be replaced."
+  },
+  "Auto": {
+    "department": "Travel & Automotive",
+    "tip": "Match the part number, connector and model year to your vehicle."
+  },
+  "Bath": {
+    "department": "Home & Living",
+    "tip": "Check fixture dimensions and look for replacement seals or cartridges."
+  },
+  "Beauty": {
+    "department": "Style & Personal Care",
+    "tip": "Compare sizes and ingredient lists before choosing a refill."
+  },
+  "Bed": {
+    "department": "Home & Living",
+    "tip": "Measure the mattress depth and check the care instructions."
+  },
+  "Garage": {
+    "department": "Tools & Property",
+    "tip": "Allow for drawer clearance and check cabinet load limits."
+  },
+  "Grocery": {
+    "department": "Kitchen & Food",
+    "tip": "Compare package sizes, storage requirements and how quickly you use each ingredient."
+  },
+  "Home": {
+    "department": "Home & Living",
+    "tip": "Check the cost and availability of filters, belts and other wear parts."
+  },
+  "Kitchen": {
+    "department": "Kitchen & Food",
+    "tip": "Look for replaceable handles, compatible lids and serviceable appliances."
+  },
+  "Korean": {
+    "department": "Style & Personal Care",
+    "tip": "Compare skin care by formulation and size. The category also includes Korean kitchenware."
+  },
+  "Medicine and Vitamins": {
+    "department": "Health & Wellness",
+    "tip": "Distinguish devices from refills and consumables. Inclusion does not establish effectiveness or suitability."
+  },
+  "Personal": {
+    "department": "Style & Personal Care",
+    "tip": "Check dimensions, materials and storage capacity."
+  },
+  "Pest Control": {
+    "department": "Tools & Property",
+    "tip": "Compare the intended setting and target pest on the current product label."
+  },
+  "Sprinkler System": {
+    "department": "Tools & Property",
+    "tip": "Check fitting sizes and compatibility with the rest of the system."
+  },
+  "Tech": {
+    "department": "Technology & Audio",
+    "tip": "Compare ports, power requirements and support for your operating system."
+  },
+  "Tools": {
+    "department": "Tools & Property",
+    "tip": "Check battery compatibility and whether replacement parts are sold separately."
+  },
+  "Travel": {
+    "department": "Travel & Automotive",
+    "tip": "Compare packed dimensions and look for replaceable straps and wheels."
+  },
+  "Yard and Outdoors": {
+    "department": "Tools & Property",
+    "tip": "Check weather resistance and replacement hardware availability."
+  }
+}

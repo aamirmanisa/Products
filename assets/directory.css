@@ -1,12 +1,12 @@
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f9f7ee,#151618);
-  --ink: light-dark(#172f25,#f7f6f2);
+  --bg: light-dark(#f7f5ef,#151618);
+  --ink: light-dark(#262723,#f7f6f2);
   --surface: light-dark(#fff,#202125);
   --soft: light-dark(#eaece1,#2e3036);
   --line: light-dark(#d4d8c9,#393a42);
   --muted: light-dark(#5b6064,#b5b8c1);
-  --accent: light-dark(#215740,#9ddabe);
+  --accent: light-dark(#a43d15,#ffae82);
   --mono: ui-monospace, monospace;
   --title: Georgia,serif;
   --radius: 6px;
@@ -44,13 +44,6 @@ header,nav,.identity,.utilities,.mast,form[role=search],.line,.bar,.views,.refin
 #heroQ,.cmd-input { background:none; border:0; width:100%; outline:none; font-size:16px; padding:10px 3px }
 #heroQ::-webkit-search-cancel-button { display:none }
 kbd { font:13px var(--mono); padding:4px 8px; border:1px solid var(--line); border-radius:5px }
-#featured { display:grid; gap:14px; margin-bottom:34px }
-.poster { position:relative; display:flex; overflow:hidden; color:#191e1b; text-decoration:none; background:var(--tone); border-radius:var(--radius); padding:20px; isolation:isolate }
-.poster > svg { position:absolute; z-index:-1 }
-.poster:hover > svg,.poster:focus-visible > svg { transform:scale(1.07) rotate(4deg) }
-.poster b { font: bold 12px var(--mono); letter-spacing:.04em }
-.poster strong { font: bold clamp(22px,2.1vw,36px)/1 var(--title); letter-spacing:-.045em }
-.poster small { font-size:22px }
 .line,.bar,.refine-inner,#pins,.saved-actions,.saved-tools,footer,.card-meta,.m-head,.m-tabs { flex-wrap:wrap }
 .line { gap:14px; margin-bottom:14px }
 .views { margin-left:auto; gap:2px; padding:3px; background:var(--soft); border-radius:var(--radius) }
@@ -125,8 +118,6 @@ pre { white-space:pre-wrap; word-break:break-word }
   header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding-top:16px }
   .mast { flex-direction:column; align-items:stretch; margin:24px 0 18px; gap:14px }
   #heroForm { width:100%; height:48px }
-  #featured { gap:9px; margin-bottom:24px }
-  .poster { padding:13px }
   .list-view .card { grid-template-columns:auto 1fr auto }
   .list-view .card-actions { grid-column:3 }
   .list-view .card-meta { grid-column:2/-1 }
@@ -173,10 +164,6 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
 nav .active { background:none; text-decoration:underline; text-underline-offset:7px; font-weight:bold }
 h1 { font-weight:400; font-size:clamp(41px,5.3vw,88px); letter-spacing:-.06em }
 h1 em { color:var(--accent) }
-#featured { grid-template-columns:repeat(3,1fr) }
-.poster { height:clamp(158px,15vw,236px); flex-direction:column; align-items:flex-start; justify-content:space-between }
-.poster strong { font-weight:500; max-width:48%; font-size:clamp(28px,2.9vw,48px) }
-.poster > svg { right:0; width:55%; top:0; height:100% }
 #jump { min-width:200px }
 #grid { counter-reset:entry }
 .list-view .card { counter-increment:entry }
@@ -192,10 +179,18 @@ td button { display:block; text-decoration:underline; padding-left:0 }
 @media(max-width:720px) {
   .identity { font-size:23px }
   .list-view .card::before { display:none }
-  #featured { gap:6px }
-  .poster { padding:10px; height:142px }
-  .poster strong { max-width:none; font-size:clamp(16px,4.5vw,24px); letter-spacing:-.04em }
-  .poster small { display:none }
-  .poster > svg { top:18px; width:100%; height:88px }
-  .poster b { font-size:10px }
+}
+
+#featured { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin-bottom:34px }
+.poster { overflow:hidden; border-radius:8px }
+.poster svg { display:block; width:100%; height:auto }
+.poster:hover svg,.poster:focus-visible svg { transform:scale(1.035) }
+#department,#usage { max-width:230px }
+@media(max-width:1050px) {
+  #featured { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media(max-width:720px) {
+  #featured { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:22px }
+  .bar #usage,.bar #department { flex:1 1 42%; min-width:0 }
+  .bar #jump { min-width:0 }
 }

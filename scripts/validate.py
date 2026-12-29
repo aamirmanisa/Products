@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Reusable validator and linter for the Products directory."""
 import os
+from pathlib import Path
+from catalog import CATEGORIES, read, slug
+from sync_stats import generate
 import re
 import subprocess
 import sys
@@ -67,13 +70,17 @@ def check_doc_relative_links(doc_name: str, errors: list[str]) -> None:
     in_fence = False
 
     for i, line in enumerate(raw.splitlines(), 1):
+        if line != line.rstrip():
+            errors.append(f"{doc_name}:L{i}: trailing whitespace")
         if line.strip().startswith("```"):
             in_fence = not in_fence
             continue
         if in_fence:
             continue
-        for m in re.finditer(r"\[([^\]]*)\]\(([^)]*)\)", line):
-            url = m.group(2).strip()
+        urls = re.findall(r"\[[^\]]*\]\(([^)]*)\)", line)
+        urls += re.findall(r'(?:src|srcset|href)="([^"]+)"', line)
+        for url in urls:
+            url = url.strip()
             if not url or url.startswith(("https://", "http://", "mailto:")):
                 continue
             if url.startswith("#"):
@@ -87,101 +94,37 @@ def check_doc_relative_links(doc_name: str, errors: list[str]) -> None:
             resolved = os.path.normpath(os.path.join(doc_dir, target_path))
             if not os.path.exists(resolved):
                 errors.append(f"{doc_name}:L{i}: broken relative link '{url}'")
+            elif _anchor and resolved.endswith(".md"):
+                if _anchor not in extract_anchors(Path(resolved).read_text(encoding="utf-8")):
+                    errors.append(f"{doc_name}:L{i}: missing anchor in {url}")
 
 
-def check_readme(errors: list[str], warnings: list[str]) -> tuple[int, int]:
-    path = os.path.join(ROOT, "README.md")
-    with open(path, "r", encoding="utf-8") as f:
-        raw = f.read()
-    lines = raw.splitlines()
-    anchors = extract_anchors(raw)
-
-    headings = []
-    seen_asins = {}
-    shared_non_amazon = defaultdict(list)
-    skip_h2 = {"resources", "contents", "featured categories", "contribute in 60 seconds"}
-    categories = []
-    in_fence = False
-
-    for i, line in enumerate(lines, 1):
-        if line.strip().startswith("```"):
-            in_fence = not in_fence
-            continue
-        if in_fence:
-            continue
-
-        if line != line.rstrip():
-            errors.append(f"README.md:L{i}: trailing whitespace")
-
-        mh = re.match(r"^(#{1,6})\s+(.*)$", line)
-        if mh:
-            level = len(mh.group(1))
-            htext = mh.group(2).strip()
-            headings.append((i, level, htext))
-            if level == 2 and htext.lower() not in skip_h2:
-                categories.append((i, htext))
-
-        # Detect trailing URL fragments caused by unescaped parens
-        if re.search(r"\]\(https?://[^)]*\([^)]*\)", line):
-            errors.append(f"README.md:L{i}: unescaped parenthesis inside markdown link URL")
-
-        for m in re.finditer(r"\[([^\]]*)\]\(([^)]*)\)", line):
-            text, url = m.group(1), m.group(2).strip()
-            if not text.strip():
-                errors.append(f"README.md:L{i}: empty link text for {url}")
-            if not url:
-                errors.append(f"README.md:L{i}: empty URL for [{text}]")
-                continue
-            if url.startswith("#"):
-                if url[1:].lower() not in anchors:
-                    errors.append(f"README.md:L{i}: broken internal anchor {url}")
-                continue
-            if url.startswith("http://"):
-                errors.append(f"README.md:L{i}: non-HTTPS URL {url}")
-                continue
-            if not re.match(r"^https://", url):
-                # Relative links already checked by check_doc_relative_links
-                continue
-            if "(" in url:
-                errors.append(f"README.md:L{i}: unescaped '(' in URL {url}")
-
-            bad_params = has_tracking_params(url)
-            if bad_params:
-                errors.append(f"README.md:L{i}: tracking/affiliate param(s) {bad_params} in {url}")
-
-            asin_m = AMAZON_ASIN_RE.match(url)
-            if asin_m:
-                asin = asin_m.group(1)
-                if asin in seen_asins:
-                    errors.append(
-                        f"README.md:L{i}: duplicate Amazon ASIN {asin} (already on L{seen_asins[asin]})"
-                    )
-                else:
-                    seen_asins[asin] = i
-            elif line.lstrip().startswith(("- ", "* ", "+ ")):
-                norm = url.rstrip("/").replace("https://www.", "https://").lower()
-                if "github.com/aamirmanisa/" not in norm and not url.startswith("#"):
-                    shared_non_amazon[norm].append((i, text))
-
-    # Alphabetical category order check
-    cat_names = [c[1] for c in categories]
-    sorted_names = sorted(cat_names, key=lambda s: s.lower())
-    if cat_names != sorted_names:
-        for idx, (got, exp) in enumerate(zip(cat_names, sorted_names)):
-            if got != exp:
-                line_no = categories[idx][0]
-                errors.append(
-                    f"README.md:L{line_no}: category '{got}' is out of alphabetical order (expected '{exp}')"
-                )
-                break
-
-    # Report intentional non-Amazon shared URLs as warnings
-    for norm_url, occurrences in sorted(shared_non_amazon.items()):
-        if len(occurrences) > 1:
-            locs = ", ".join(f"L{ln} ({lbl})" for ln, lbl in occurrences)
-            warnings.append(f"Shared non-Amazon URL {norm_url} appears {len(occurrences)}x: {locs}")
-
-    return len(lines), len(headings)
+def check_entries(errors, warnings):
+    entries = read()
+    asins = {}
+    shared = defaultdict(list)
+    for row in entries:
+        url, key = row["url"], row["id"]
+        if has_tracking_params(url):
+            errors.append(f"{key}: tracking parameters in {url}")
+        match = AMAZON_ASIN_RE.match(url)
+        if match:
+            asin = match.group(1)
+            if asin in asins:
+                errors.append(f"{key}: duplicate ASIN {asin} with {asins[asin]}")
+            asins[asin] = key
+        else:
+            shared[url.rstrip("/").replace("https://www.", "https://").lower()].append(key)
+    for url, keys in shared.items():
+        if len(keys) > 1:
+            warnings.append(f"Shared URL {url} ({', '.join(keys)})")
+    if list(CATEGORIES) != sorted(CATEGORIES, key=str.lower):
+        errors.append("Keep category definitions in alphabetical order")
+    if {row["category"] for row in entries} != set(CATEGORIES):
+        errors.append("Every category must have entries")
+    if len({slug(c) for c in CATEGORIES}) != len(CATEGORIES):
+        errors.append("Category filenames collide")
+    return len(entries)
 
 
 def check_sync_stats(errors: list[str]) -> None:
@@ -202,9 +145,12 @@ def main():
     warnings: list[str] = []
 
     check_required_docs(errors)
-    for doc in REQUIRED_DOCS:
+    count = check_entries(errors, warnings)
+    docs = set(REQUIRED_DOCS) | set(generate()) | {"guides/README.md", "methodology/README.md", "CHANGELOG.md"}
+    for doc in sorted(docs):
+        if not (Path(ROOT) / doc).is_file():
+            errors.append(f"Missing {doc}")
         check_doc_relative_links(doc, errors)
-    line_count, heading_count = check_readme(errors, warnings)
     check_sync_stats(errors)
 
     if warnings:
@@ -218,7 +164,7 @@ def main():
             print(f"  - {e}")
         sys.exit(1)
 
-    print(f"Validation passed ({line_count} lines, {heading_count} headings, {len(warnings)} warning(s)).")
+    print(f"Validation passed ({count} entries, {len(docs)} documents, {len(warnings)} warning(s)).")
 
 
 if __name__ == "__main__":

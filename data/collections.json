@@ -1,0 +1,8 @@
+[
+  {"key":"coffee","name":"Coffee essentials","ids":[428,420,418],"guide":"Start with the brewing method. A moka pot needs a compatible stovetop. For a countertop brewer, measure the space under your cabinets before choosing a grinder.","filters":{"cat":"Kitchen","q":"coffee"}},
+  {"key":"tools","name":"Workshop tools","ids":[668,669,675],"guide":"Start with the fastener or fitting. Check the jaw opening on pliers, the bit sizes in a kit and the weight of a hammer before buying a larger set.","filters":{"cat":"Tools","sub":"Hand Tools & Knives"}},
+  {"key":"audio","name":"Personal audio","ids":[82,83,84],"guide":"Decide where you listen. Compare isolation for travel with an open design for a quiet room. Check replacement pads and the cable connector.","filters":{"cat":"Audio"}},
+  {"key":"kitchen","name":"Cookware","ids":[395,396,397],"guide":"Match the base to the burner and the handle to your grip. Check the weight when full and decide how much upkeep you want between meals.","filters":{"cat":"Kitchen","sub":"Cookware & Bakeware"}},
+  {"key":"travel","name":"Light travel","ids":[701,700,724],"guide":"Measure the bag against your usual airline’s limits. Fit one packing cube inside it before committing to a set, and check the pockets against the objects you carry.","filters":{"cat":"Travel"}},
+  {"key":"home","name":"Home lighting","ids":[309,314,310],"guide":"Choose the job first. Compare a ceiling fixture for general light, a strip for a counter and a low light for a hallway. Check how each light source can be replaced.","filters":{"cat":"Home","sub":"Lighting & Electrical"}}
+]
