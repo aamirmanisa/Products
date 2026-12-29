@@ -1,38 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 288" width="1200" height="288" role="img" aria-label="Products — Curated buy-it-for-life directory of 776 durable products, tools, and brands across 20 categories">
-  <rect width="1200" height="288" rx="20" fill="#191a20"/>
-  <g fill="#faf9f4" font-family="monospace" font-size="18">
-    <text x="42" y="69" letter-spacing="3">THE BUY-IT-FOR-LIFE GUIDE</text>
-    <text x="37" y="173" font-family="Georgia,serif" font-weight="bold" font-size="94" letter-spacing="-5">Products</text>
-    <text x="42" y="232">776 LINKS</text>
-    <text x="194" y="232">20 CATEGORIES</text>
-    <text x="392" y="232">79 BRANDS</text>
-  </g>
-  <g transform="translate(610 43)"><rect width="176" height="202" rx="16" fill="#f3bc77"/><g transform="translate(4 17) scale(.8)"><ellipse cx="104" cy="190" rx="77" ry="6" fill="#161e20" opacity=".15"/><g transform="rotate(-9 105 100)" stroke="#202720" stroke-width="3" stroke-linejoin="round">
-<path d="M115 47H172Q188 48 180 76L165 113H152L163 69Q164 62 150 63H115Z" fill="#2b332c"/>
-<path d="M35 48H151L132 112H72L55 66Z" fill="#fcf7dc"/>
-<path d="M74 112L86 53H115L128 112M51 50H150L110 31H87Z" fill="#b9bfa9"/>
-<path d="M88 33L82 18H111L106 33ZM70 112H133V123H70Z" fill="#2b332c"/>
-<path d="M71 123H133L157 181Q102 196 45 181Z" fill="#fcf7dc"/>
-<path d="M87 124L76 185H125L115 124Z" fill="#b9bfa9"/>
-<path d="M114 51L124 110L141 52ZM116 124L126 184L154 180Z" fill="#616e63"/>
-<circle cx="65" cy="157" r="4" fill="#df8130"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-label="Products. Buy less. Choose better. Keep longer.">
+<rect width="1200" height="340" rx="18" fill="#212321"/>
+<g fill="#f5f2e9"><g transform="translate(48 43)" fill="#ff9358"><path d="M0 9L18 0L36 9L18 18ZM0 13L16 21V37L0 29ZM20 21L36 13V29L20 37Z"/></g>
+<text x="104" y="68" font-size="20" letter-spacing="4" font-family="monospace">THE PRODUCT MUSEUM</text>
+<text x="41" y="221" font-family="Georgia,serif" font-size="158" letter-spacing="-8">Products<tspan fill="#ff9358">.</tspan></text>
+<text x="53" y="288" font-size="30" font-family="Georgia,serif" font-style="italic">Buy less. Choose better. Keep longer.</text>
+<circle cx="935" cy="159" r="139" fill="#d9dcbf"/>
+<g transform="translate(778 3) scale(1.48)"><g stroke="#25251f" stroke-width="4" stroke-linejoin="round">
+<path d="M96 167L60 93L117 36L123 43L76 95L110 168Z" fill="#acb693"/>
+<path d="M53 183Q57 161 101 161Q145 161 149 183Z" fill="#687757"/>
+<circle cx="68" cy="94" r="11" fill="#ffe4af"/>
+<g transform="rotate(-32 136 70)">
+<circle cx="138" cy="94" r="19" fill="#ffb545"/>
+<path d="M88 96Q88 55 119 49V27H157V49Q187 55 187 96Z" fill="#687757"/>
+<path d="M98 86Q101 66 119 61" stroke="#dce1bb" fill="none"/>
 </g></g></g>
-<g transform="translate(803 43)"><rect width="176" height="202" rx="16" fill="#b4ccaf"/><g transform="translate(4 17) scale(.8)"><ellipse cx="104" cy="190" rx="77" ry="6" fill="#161e20" opacity=".15"/><g stroke="#252c24" stroke-width="3" stroke-linejoin="round">
-<path d="M76 42V25Q102 3 130 25V42" fill="none" stroke-width="10"/>
-<rect x="27" y="40" width="150" height="146" rx="28" fill="#86402b"/>
-<rect x="45" y="32" width="130" height="154" rx="24" fill="#e97539"/>
-<path d="M45 65Q43 32 69 31H150Q183 32 177 72L162 94H63Z" fill="#ff9d52"/>
-<rect x="60" y="109" width="101" height="61" rx="9" fill="#ff9d52"/>
-<path d="M64 127H157M142 128v14M98 55l12 -12l12 12l-12 12Z" fill="#ffe6ad"/>
-<path d="M75 75H87V117H75ZM135 75H147V117H135Z" fill="#353a30"/>
-<path d="M73 93H89V103H73ZM133 93H149V103H133Z" fill="#efdfaf"/></g></g></g>
-<g transform="translate(996 43)"><rect width="176" height="202" rx="16" fill="#b4cddd"/><g transform="translate(4 17) scale(.8)"><ellipse cx="104" cy="190" rx="77" ry="6" fill="#161e20" opacity=".15"/><g transform="rotate(18 105 104)" stroke="#1d292a" stroke-width="4">
-<path d="M30 120V86C30 -3 180 -3 180 86V120" fill="none" stroke-width="19"/>
-<path d="M31 116V86C31 -3 179 -3 179 86V116" fill="none" stroke="#f3e7c8" stroke-width="8"/>
-<rect x="18" y="94" width="53" height="79" rx="19" fill="#e9ddbe"/>
-<rect x="48" y="86" width="32" height="95" rx="14" fill="#293833"/>
-<rect x="139" y="94" width="53" height="79" rx="19" fill="#e9ddbe"/>
-<rect x="130" y="86" width="32" height="95" rx="14" fill="#293833"/>
-<path d="M34 110V157M175 110V157" stroke-width="7" stroke-linecap="round"/>
-</g></g></g>
-</svg>
+<path d="M712 286H1150" stroke="#f5f2e9"/>
+<text x="711" y="312" font-size="15" letter-spacing="2" font-family="monospace">FIG. 01   /   THE DESK LAMP</text></g></svg>

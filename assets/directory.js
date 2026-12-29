@@ -5,7 +5,7 @@ const IDB_STORE = "prefs";
 const GLOW = ["#2F5D46","#B45309","#44403C","#0F766E","#7C2D12","#1D4ED8"];
 const COLLECTIONS = [
   { title: "Kitchen Heirlooms", desc: "Cast iron, Japanese knives, espresso, and rice cookers.", apply: () => { activeCat = "Kitchen"; } },
-  { title: "Heritage Brands", desc: "79 enduring companies across apparel, kitchen, home, and tools.", apply: () => { activeKind = "Brands"; document.getElementById("kindSelect").value = "Brands"; } },
+  { title: "Brand directory", desc: "Browse the directory of makers and brands.", apply: () => { activeKind = "Brands"; document.getElementById("kindSelect").value = "Brands"; } },
   { title: "Workshop & Tools", desc: "Knipex, Wera, Milwaukee, Mitutoyo, and shop essentials.", apply: () => { activeCat = "Tools"; } },
   { title: "Direct from Brand", desc: "Skip marketplaces and buy straight from the maker.", apply: () => { activeRetailer = "Direct"; document.getElementById("retailerSelect").value = "Direct"; } },
   { title: "Home & Clean Air", desc: "Vacuums, purifiers, lighting, plumbing, and fasteners.", apply: () => { activeCat = "Home"; } },
@@ -132,8 +132,21 @@ function roundRobin(items) {
   return out;
 }
 
+const department = document.getElementById("department");
+const usage = document.getElementById("usage");
+department.onchange = () => {
+  activeCat = activeSub = "";
+  renderCats(); populateSubs(); apply();
+};
+usage.onchange = () => {
+  activeKind = document.getElementById("kindSelect").value = "";
+  apply();
+};
+
 function syncURL() {
   const p = new URLSearchParams();
+  if (department.value) p.set("department", department.value);
+  if (usage.value) p.set("use", usage.value);
   if (activeQ) p.set("q", activeQ);
   if (activeCat) p.set("cat", activeCat);
   if (activeKind) p.set("type", activeKind);
@@ -147,6 +160,8 @@ function syncURL() {
 
 function readURL() {
   const p = new URLSearchParams(location.search);
+  department.value = p.get("department") || "";
+  usage.value = p.get("use") || "";
   if (p.get("q")) { activeQ = p.get("q"); document.getElementById("heroQ").value = activeQ; }
   if (p.get("cat")) activeCat = p.get("cat");
   if (p.get("type")) { activeKind = p.get("type"); document.getElementById("kindSelect").value = activeKind; }
@@ -158,12 +173,13 @@ function readURL() {
 
 function renderCats() {
   const counts = new Map();
-  allItems.forEach(x => counts.set(x.c, (counts.get(x.c)||0)+1));
+  const pool = allItems.filter(x => !department.value || x.department === department.value);
+  pool.forEach(x => counts.set(x.c, (counts.get(x.c)||0)+1));
   const el = document.getElementById("catPills"); el.replaceChildren(); jump.replaceChildren();
-  [["", allItems.length], ...categories.map(c => [c, counts.get(c)||0])].forEach(([cat, cnt]) => {
+  [["", pool.length], ...categories.filter(c => counts.has(c)).map(c => [c, counts.get(c)||0])].forEach(([cat, cnt]) => {
     const b = document.createElement("button"); b.type = "button";
     b.className = "cpill" + (cat === activeCat ? " active" : "");
-    const n = document.createElement("span"); n.textContent = cat || "All";
+    const n = document.createElement("span"); n.textContent = cat || "All categories";
     const c = document.createElement("span"); c.className = "cnt"; c.textContent = cnt;
     b.append(n, c);
     b.onclick = () => withVT(() => { activeCat = cat; activeSub = ""; renderCats(); populateSubs(); apply(); });
@@ -206,6 +222,7 @@ function renderCollections() {
     const p = document.createElement("p"); p.textContent = col.desc;
     b.append(c, h, p);
     b.onclick = () => withVT(() => {
+      usage.value = department.value = "";
       activeQ = document.getElementById("heroQ").value = "";
       activeCat = ""; activeKind = ""; activeRetailer = ""; activeSub = "";
       document.getElementById("kindSelect").value = ""; document.getElementById("retailerSelect").value = "";
@@ -235,7 +252,7 @@ function updateTools() {
   const saved = viewTab === "saved";
   document.getElementById("heroQ").placeholder = saved ? "Search saved entries" : "Search by item, brand or origin";
   document.getElementById("featured").hidden = saved || Boolean(query);
-  document.getElementById("scope").textContent = saved ? "Saved" : activeCat || "Catalog";
+  document.getElementById("scope").textContent = saved ? "Saved" : activeCat || department.value || usage.value || "Catalog";
   shareButton.hidden = saved;
   pinButton.hidden = saved || !query || pins.includes(query);
   shuffle.hidden = filtered.length < 2;
@@ -284,6 +301,8 @@ function apply() {
   const base = activeSort === "diverse" ? diverseItems : allItems;
   filtered = base.filter(x => {
     if (viewTab === "saved" && !savedSet.has(x.u)) return false;
+    if (department.value && x.department !== department.value) return false;
+    if (usage.value && x.use !== usage.value) return false;
     if (activeCat && x.c !== activeCat) return false;
     if (activeKind && x.k !== activeKind) return false;
     if (activeRetailer && x.r !== activeRetailer) return false;
@@ -311,7 +330,7 @@ function apply() {
       table.replaceChildren();
       for (const [label, key] of Object.entries({
         Item:"t", Category:"c", Section:"s", Description:"d",
-        Origin:"o", Type:"k", Retailer:"r", Website:"h"
+        Origin:"o", Use:"use", Type:"k", Retailer:"r", Website:"h"
       })) {
         const row = table.insertRow();
         const th = document.createElement("th");
@@ -432,7 +451,7 @@ function render(reset = false) {
   }
   document.getElementById("countTxt").textContent = `${filtered.length.toLocaleString()} ${filtered.length === 1 ? "item" : "items"}`;
   document.getElementById("moreBtn").hidden = shown >= filtered.length;
-  const hasF = Boolean(activeQ || activeCat || activeKind || activeRetailer || activeSub || activeSort !== "diverse");
+  const hasF = Boolean(department.value || usage.value || activeQ || activeCat || activeKind || activeRetailer || activeSub || activeSort !== "diverse");
   document.getElementById("resetBtn").hidden = !hasF;
   document.getElementById("savedActions").hidden = viewTab !== "saved";
   document.getElementById("exportSavedBtn").hidden = savedSet.size === 0;
@@ -473,13 +492,22 @@ function renderTab(it) {
     tx.append(h, dm); top.appendChild(tx);
     const p = document.createElement("p"); p.style.cssText = "color:var(--muted);font-size:15px;margin:0"; p.textContent = it.d;
     const kv = document.createElement("div"); kv.className = "kv";
-    [["CATEGORY", it.c], ["SECTION", it.s || "—"], ["TYPE", it.k], ["RETAILER", it.r], ["ORIGIN", it.o || "—"], ["DOMAIN", it.h]].forEach(([k, v]) => {
+    [["DEPARTMENT", it.department], ["USE", it.use], ["CATEGORY", it.c], ["SECTION", it.s || "—"], ["TYPE", it.k], ["RETAILER", it.r], ["LISTED ORIGIN", it.o || "—"], ["DOMAIN", it.h]].forEach(([k, v]) => {
       const c = document.createElement("div"); c.className = "kv-cell";
       const s = document.createElement("span"); s.textContent = k;
       const st = document.createElement("strong"); st.textContent = v;
       c.append(s, st); kv.appendChild(c);
     });
     el.append(top, p, kv);
+    const guide = document.createElement("a");
+    guide.href = "https://github.com/aamirmanisa/Products/blob/main/categories/" + it.c.toLowerCase().replaceAll(" ", "-") + ".md";
+    guide.textContent = "Read the category guide";
+    el.append(guide);
+    if (it.review) {
+      const summary = document.createElement("p");
+      summary.textContent = it.score + "/100 · " + it.review.basis + " · " + it.review.date;
+      el.append(summary);
+    }
   } else {
     const raw = curTab === "md" ? `- [${it.t}](${it.u}) — ${it.d}` : JSON.stringify(it, null, 2);
     const pre = document.createElement("pre"); pre.className = "m-pre"; pre.textContent = raw;
@@ -620,13 +648,14 @@ document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
 document.getElementById("heroForm").onsubmit = e => { e.preventDefault(); activeQ = document.getElementById("heroQ").value; apply(); };
 document.getElementById("heroQ").oninput = e => { activeQ = e.target.value; apply(); };
 document.getElementById("clearQ").onclick = () => withVT(() => { activeQ = ""; document.getElementById("heroQ").value = ""; apply(); });
-document.getElementById("kindSelect").onchange = e => withVT(() => { activeKind = e.target.value; apply(); });
+document.getElementById("kindSelect").onchange = e => withVT(() => { usage.value = ""; activeKind = e.target.value; apply(); });
 document.getElementById("retailerSelect").onchange = e => withVT(() => { activeRetailer = e.target.value; apply(); });
 document.getElementById("subSelect").onchange = e => withVT(() => { activeSub = e.target.value; apply(); });
 document.getElementById("sortSelect").onchange = e => withVT(() => { activeSort = e.target.value; apply(); });
 document.getElementById("refineBtn").onclick = () => { const p = document.getElementById("refinePanel"); p.hidden = !p.hidden; document.getElementById("refineBtn").setAttribute("aria-expanded", String(!p.hidden)); };
 document.getElementById("moreBtn").onclick = () => { shown += PAGE_SIZE; render(false); };
 document.getElementById("resetBtn").onclick = () => withVT(() => {
+  usage.value = department.value = "";
   activeQ = ""; activeCat = ""; activeKind = ""; activeRetailer = ""; activeSub = ""; activeSort = "diverse";
   document.getElementById("heroQ").value = ""; document.getElementById("kindSelect").value = "";
   document.getElementById("retailerSelect").value = ""; document.getElementById("sortSelect").value = "diverse";
@@ -778,6 +807,10 @@ fetch("data.json").then(r => r.json()).then(async data => {
   if (idbSaved && idbSaved.length > 0 && savedSet.size === 0) {
     idbSaved.forEach(u => { if (typeof u === "string") savedSet.add(u); });
   }
+  for (const name of [...new Set(allItems.map(x => x.department))].sort()) {
+    department.add(new Option(name, name));
+  }
+  if (allItems.some(x => x.use === "Unclassified")) usage.add(new Option("Unclassified"));
   const brands = allItems.filter(x => x.k === "Brands").length;
   document.getElementById("heroSub").textContent = `${allItems.length.toLocaleString()} entries, including ${brands} brands, across ${categories.length} categories.`;
   savePersist(); readURL(); renderCats(); populateRetailers(); populateSubs(); renderCollections();

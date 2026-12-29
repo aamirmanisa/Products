@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Build Directory static BIFL catalog site for Products from README.md."""
+"""Build Directory static BIFL catalog site for Products from data/catalog.json."""
 import datetime
 import hashlib
 import html as html_lib
 import json
 import os
 from pathlib import Path
+from catalog import CATEGORIES, read, score, browse
 import re
 import shutil
 import struct
@@ -16,14 +17,6 @@ OUT_DIR = os.path.join(ROOT, "site")
 SITE_URL = "https://aamirmanisa.github.io/Products/"
 REPO_URL = "https://github.com/aamirmanisa/Products"
 os.makedirs(OUT_DIR, exist_ok=True)
-
-
-def clean_md_inline(s: str) -> str:
-    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
-    s = re.sub(r"\*\*([^*]+)\*\*", r"\1", s)
-    s = re.sub(r"\*([^*]+)\*", r"\1", s)
-    s = re.sub(r"`([^`]+)`", r"\1", s)
-    return s.strip()
 
 
 def detect_retailer(host: str) -> str:
@@ -50,59 +43,21 @@ def detect_retailer(host: str) -> str:
     return "Direct"
 
 
-def parse_readme():
-    path = os.path.join(ROOT, "README.md")
-    with open(path, "r", encoding="utf-8") as f:
-        lines = f.read().splitlines()
-
-    skip_h2 = {"resources", "contents", "featured categories", "contribute in 60 seconds"}
-    categories = []
+def parse_catalog():
     items = []
-    h2 = ""
-    h3 = ""
-    h4 = ""
-    for line in lines:
-        if line.startswith("## "):
-            t = line[3:].strip()
-            h2 = "" if t.lower() in skip_h2 else t
-            h3 = ""
-            h4 = ""
-            if h2 and h2 not in categories:
-                categories.append(h2)
-        elif line.startswith("### "):
-            h3 = line[4:].strip()
-            h4 = ""
-        elif line.startswith("#### "):
-            h4 = line[5:].strip()
-        elif h2:
-            m = re.match(r"^\s*[-*+]\s+\[([^\]]+)\]\((https?://[^)]+)\)(.*)$", line)
-            if not m:
-                continue
-            title = m.group(1).strip()
-            url = m.group(2).strip()
-            rest = m.group(3).strip()
-            origin = ""
-            mo = re.match(r"^\(([^)]+)\)\s*[—–\-:]\s*(.*)$", rest)
-            if mo:
-                origin = mo.group(1).strip()
-                desc = clean_md_inline(mo.group(2))
-            else:
-                desc = clean_md_inline(re.sub(r"^[—–\-:]\s*", "", rest))
-            kind = "Brands" if h3 == "Companies" else (h3 or "Products")
-            host = urlparse(url).netloc.lower().removeprefix("www.")
-            items.append({
-                "id": f"pr-{len(items)}",
-                "t": title,
-                "u": url,
-                "d": desc,
-                "c": h2,
-                "k": kind,
-                "s": h4 if h4 != "Linked Picks" else "",
-                "o": origin,
-                "r": detect_retailer(host),
-                "h": host,
-            })
-    return categories, items
+    for row in read():
+        host = urlparse(row["url"]).netloc.lower().removeprefix("www.")
+        category = row["category"]
+        items.append({
+            "id": row["id"], "t": row["title"], "u": row["url"],
+            "d": row["description"], "c": category, "k": row["kind"],
+            "s": row.get("section", ""), "o": row.get("origin", ""),
+            "r": detect_retailer(host), "h": host,
+            "department": CATEGORIES[category]["department"],
+            "use": row.get("use", row["kind"]), "score": score(row),
+            "review": row.get("review"),
+        })
+    return list(CATEGORIES), items
 
 
 FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
@@ -168,7 +123,7 @@ def build_og_image_svg(item_count: int, brand_count: int, cat_count: int) -> str
     <line x1="36" y1="22" x2="36" y2="50" stroke="#6EE7B7" stroke-width="6" stroke-linecap="round"/>
   </g>
   <text x="108" y="295" font-family="DM Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="108" font-weight="700" letter-spacing="-4" fill="#1C1917">Products</text>
-  <text x="108" y="362" font-family="DM Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="34" font-weight="400" fill="#5E5952">Buy-It-For-Life catalog built directly from README.md.</text>
+  <text x="108" y="362" font-family="DM Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="34" font-weight="400" fill="#5E5952">A field guide to everyday goods and supplies.</text>
   <line x1="108" y1="426" x2="1092" y2="426" stroke="#E3DFD6" stroke-width="2"/>
   <g font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace">
     <text x="108" y="492" font-size="40" font-weight="600" fill="#2F5D46">{item_count:,}</text>
@@ -192,9 +147,9 @@ def build_json_ld(categories, items) -> str:
         "@graph": [
             {
                 "@type": "WebSite",
-                "name": "Products — Buy It For Life Catalog",
+                "name": "Products — The Product Museum",
                 "url": SITE_URL,
-                "description": f"Curated buy-it-for-life catalog of {len(items)} durable products and heritage brands across {len(categories)} categories.",
+                "description": f"Curated independent catalog of {len(items)} entries across {len(categories)} categories.",
                 "potentialAction": {
                     "@type": "SearchAction",
                     "target": {
@@ -225,9 +180,9 @@ def build_json_ld(categories, items) -> str:
 
 def build_manifest(item_count: int, cat_count: int) -> str:
     manifest = {
-        "name": "Products — Buy It For Life Catalog",
+        "name": "Products — The Product Museum",
         "short_name": "Products",
-        "description": f"{item_count:,} curated buy-it-for-life products and heritage brands across {cat_count} categories.",
+        "description": f"{item_count:,} curated entries across {cat_count} categories.",
         "start_url": "./",
         "scope": "./",
         "display": "standalone",
@@ -344,9 +299,9 @@ def build_llms_txt(categories, items) -> str:
     for x in items:
         counts[x["c"]] = counts.get(x["c"], 0) + 1
     lines = [
-        "# Products — Buy It For Life Catalog",
+        "# Products — The Product Museum",
         "",
-        f"> A Swiss-minimalist, zero-ad catalog of {len(items)} durable buy-it-for-life products, {brands} heritage brands, and workshop tools across {len(categories)} categories, built directly from README.md.",
+        f"> A catalog of {len(items)} entries, {brands} brands, and workshop tools across {len(categories)} categories, built directly from data/catalog.json.",
         "",
         "## Categories",
         "",
@@ -370,7 +325,7 @@ def build_llms_txt(categories, items) -> str:
 
 def build_llms_full_txt(categories, items) -> str:
     lines = [
-        "# Products — Complete Buy It For Life Catalog",
+        "# Products — Complete The Product Museum",
         "",
         f"> {len(items)} curated entries across {len(categories)} categories. Source: {REPO_URL}",
         "",
@@ -452,9 +407,9 @@ def build_feed(categories, items) -> str:
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0">\n'
         "  <channel>\n"
-        "    <title>Products — Buy It For Life Catalog</title>\n"
+        "    <title>Products — The Product Museum</title>\n"
         f"    <link>{SITE_URL}</link>\n"
-        f"    <description>{len(items)} durable buy-it-for-life products and heritage brands across {len(categories)} categories.</description>\n"
+        f"    <description>{len(items)} entries and brands across {len(categories)} categories.</description>\n"
         f"    <lastBuildDate>{now_rfc}</lastBuildDate>\n"
         + "\n".join(entries)
         + "\n  </channel>\n"
@@ -477,19 +432,19 @@ HTML = r"""<!doctype html>
       if (s === "light" || s === "dark") document.querySelector('meta[name="color-scheme"]').content = s;
     } catch (_) {}
   </script>
-  <title>Products — Buy It For Life Catalog</title>
-  <meta name="description" content="A buy-it-for-life catalog of __ITEM_COUNT__ durable products, heritage brands, and workshop tools across __CAT_COUNT__ categories.">
+  <title>Products — The Product Museum</title>
+  <meta name="description" content="An independent catalog of __ITEM_COUNT__ goods, supplies and brands across __CAT_COUNT__ categories.">
   <link rel="canonical" href="https://aamirmanisa.github.io/Products/">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="Products Feed" href="feed.xml">
-  <meta property="og:title" content="Products — Buy It For Life Catalog">
-  <meta property="og:description" content="Discover __ITEM_COUNT__ heirloom tools, durable gear, and everyday essentials.">
+  <meta property="og:title" content="Products — The Product Museum">
+  <meta property="og:description" content="Discover __ITEM_COUNT__ goods, supplies and brands.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aamirmanisa.github.io/Products/">
   <meta property="og:image" content="https://aamirmanisa.github.io/Products/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Products — Buy It For Life Catalog">
-  <meta name="twitter:description" content="Discover __ITEM_COUNT__ heirloom tools, durable gear, and everyday essentials.">
+  <meta name="twitter:title" content="Products — The Product Museum">
+  <meta name="twitter:description" content="Discover __ITEM_COUNT__ goods, supplies and brands.">
   <meta name="twitter:image" content="https://aamirmanisa.github.io/Products/og-image.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -529,8 +484,15 @@ def main():
     assets = Path(ROOT) / "assets"
     css = (assets / "directory.css").read_text(encoding="utf-8")
     layout = (assets / "layout.html").read_text(encoding="utf-8")
+    collections = json.loads((Path(ROOT) / "data/collections.json").read_text(encoding="utf-8"))
+    plates = []
+    for col in collections:
+        art = (assets / "plates" / (col["key"] + ".svg")).read_text(encoding="utf-8")
+        href = html_lib.escape(browse(**col["filters"])[len(SITE_URL):])
+        plates.append(f'<a class="poster" href="{href}">{art}</a>')
+    layout = layout.replace("__PLATES__", "".join(plates))
     app = (assets / "directory.js").read_text(encoding="utf-8")
-    categories, items = parse_readme()
+    categories, items = parse_catalog()
     assert len(items) > 700, f"Unexpectedly few items: {len(items)}"
     assert all(x["u"].startswith("https://") for x in items), "Found non-HTTPS URL"
     brand_count = sum(1 for x in items if x["k"] == "Brands")

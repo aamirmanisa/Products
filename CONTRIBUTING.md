@@ -1,8 +1,8 @@
 # Contributing to Products
 
-Thanks for contributing to **Products**! This directory focuses on **specific, durable, buy-it-for-life items and SKUs** (organized by category and use-case).
+[Suggest an entry](https://github.com/aamirmanisa/Products/issues/new?template=product-submission.yml&labels=submission) or open a pull request. Please include the exact model, a direct HTTPS link, a category and the reason to include it. Software and general web resources belong in [One Nomad](https://github.com/aamirmanisa/onenomad).
 
-> Looking to submit a general website, brand, app, or software tool instead? Please open a PR on the companion [One Nomad](https://github.com/aamirmanisa/onenomad) repository.
+For consumables, identify the quantity or fit and why the item is useful. For durable goods, use the rubric below. No score is assigned on submission.
 
 ## BIFL Inclusion Rubric
 
@@ -13,50 +13,30 @@ Before submitting an item, make sure it passes at least **two** (ideally all) of
 3. **Materials & Construction** — Solid metals, full-grain leather, cast iron, forged steel, natural fibers, or commercial-grade polymers built to age gracefully.
 4. **Multi-Year Track Record** — Proven longevity over years of real-world ownership rather than sponsored hype or brand-new drops.
 
-## Entry Format
+## Add an entry
 
-Use a single line per entry with an em-dash (`—`):
+Edit [catalog.json](data/catalog.json) or use the helper below. Keep existing IDs stable. Use a fresh pr-N identifier, the original category spelling from [categories.json](data/categories.json), and one of Products, Brands or Sites for kind. Products also need a use value of Goods, Consumables or Unclassified. A submission without a use enters Unclassified for review. Optional fields include origin and section.
 
-```markdown
-- [Brand & Product Name](https://example.com/product-page) — Concise description of what it is and why it's notable
+Use a direct HTTPS product URL without tracking parameters. Encode parentheses and avoid duplicate URLs or Amazon ASINs. Several historic entries share a manufacturer home page. Keep those distinct until a specific model URL is available.
+
+```sh
+python3 scripts/add_item.py --title "Maker and model" --url "https://example.com/product" --desc "What distinguishes this model" --cat Kitchen --kind Products --use Goods
 ```
 
-For heritage brands under `### Companies`, include the country of origin in parentheses:
+Add --dry-run to preview. Edit the source JSON for corrections. Never renumber records. The generated category, collection, brand and README pages are replaced on sync.
 
-```markdown
-- [Brand Name](https://example.com/) (Country) — Concise description of what they make
+## Reviews
+
+Follow [the methodology](methodology/README.md). Only add a review object when evidence is complete. Set date to YYYY-MM-DD, basis to Researched or Owner tested, and include all seven case-sensitive criterion names from scripts/catalog.py. Each criterion has points (0–5), reason and source (HTTPS). Include duration and observations in the durability reason for owner tests. Never infer a warranty from a brand name.
+
+## Checks
+
+```sh
+python3 scripts/sync_stats.py
+python3 scripts/validate.py
+python3 scripts/build_site.py
+python3 scripts/test_catalog.py
+python3 -m http.server 8000 --directory site
 ```
 
-## Guidelines
-
-1. **Use HTTPS only** (`https://`). No `http://` links.
-2. **Link directly to the product page** whenever possible (avoid search-results URLs like `/s?k=...` or `/search/`).
-3. **No tracking or session parameters** (`utm_*`, `ref=`, `fbclid=`, `gclid=`, `tag=`, affiliate links).
-4. **Percent-encode parentheses** in URLs (`(` → `%28`, `)` → `%29`) so Markdown links render cleanly.
-5. **Avoid duplicates** — search `README.md` for the brand name and Amazon ASIN before adding.
-6. **Keep formatting clean** — no trailing whitespace and keep top-level `##` categories in alphabetical order.
-
-## Quick Local CLI Helper
-
-You can add an entry cleanly (with automatic URL cleaning, duplicate checks, and stat syncing) using:
-
-```bash
-python3 scripts/add_item.py \
-  --title "Brand & Product Name" \
-  --url "https://example.com/product-page" \
-  --desc "Concise description" \
-  --cat "Kitchen" \
-  --kind "Products"
-```
-
-## Automated Checks
-
-Run the full validation and build suite locally before opening a PR:
-
-```bash
-python3 scripts/sync_stats.py   # Keep README & hero SVG counts in sync
-python3 scripts/validate.py     # Check links, HTTPS, tracking params, ASINs, order, stats
-python3 scripts/build_site.py   # Smoke-test the static catalog build
-```
-
-Pull requests automatically run `.github/workflows/check-readme.yml`, which executes `scripts/validate.py` and `scripts/build_site.py`.
+Commit the source and regenerated pages together. Review the diff for unintended URL, category or count changes.
