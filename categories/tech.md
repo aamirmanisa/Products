@@ -18,6 +18,7 @@ Compare ports, power requirements and support for your operating system.
 - [Logitech MX Master 3S / 4 Mouse](https://www.logitech.com/) — Ergonomic wireless productivity mouse with MagSpeed electromagnetic scroll wheel and multi-device switching
 - [Keychron Q-Series Mechanical Keyboard](https://www.keychron.com/) — CNC-machined solid aluminum hot-swappable QMK/VIA keyboard built to last decades
 - [CyberPower CP1500PFCLCD Pure Sine Wave UPS](https://www.cyberpowersystems.com/) — Battery backup and surge protector that shields desktops, NAS units, and routers from power blips
+- [Epson FastFoto FF-680W](https://epson.com/fastfoto-photo-document-scanner) — Wireless high-speed batch photo and duplex document scanner that digitizes up to one photo per second with automatic color restoration.  
 - [CalDigit TS4 Thunderbolt 4 Dock](https://www.caldigit.com/) — 18-port aluminum desktop dock widely considered the gold standard for single-cable laptop setups
 
 ### Networking, Storage & Security
