@@ -7,43 +7,25 @@
   </picture>
 </p>
 
-<p align="center">
-  <a href="https://aamirmanisa.github.io/Products/"><img src="https://img.shields.io/badge/Live_Catalog-GitHub_Pages-2F5D46?style=flat-square" alt="Live Catalog"></a>
-  <img src="https://img.shields.io/badge/Links-776-1C1917?style=flat-square" alt="776 Links">
-  <img src="https://img.shields.io/badge/Brands-79-1C1917?style=flat-square" alt="79 Brands">
-  <img src="https://img.shields.io/badge/Categories-20-1C1917?style=flat-square" alt="20 Categories">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-57534E?style=flat-square" alt="MIT License"></a>
-  <a href="https://github.com/aamirmanisa/Products/stargazers"><img src="https://img.shields.io/github/stars/aamirmanisa/Products?style=flat-square&color=B45309" alt="GitHub Stars"></a>
-  <a href="https://github.com/aamirmanisa/Products/commits/main"><img src="https://img.shields.io/github/last-commit/aamirmanisa/Products?style=flat-square&color=57534E" alt="Last Commit"></a>
-  <a href="https://github.com/aamirmanisa/Products/actions/workflows/check-readme.yml"><img src="https://github.com/aamirmanisa/Products/actions/workflows/check-readme.yml/badge.svg?style=flat-square" alt="Check README"></a>
-  <a href="https://github.com/aamirmanisa/Products/actions/workflows/pages.yml"><img src="https://github.com/aamirmanisa/Products/actions/workflows/pages.yml/badge.svg?style=flat-square" alt="Deploy Pages"></a>
-  <a href="https://aamirmanisa.github.io/Products/feed.xml"><img src="https://img.shields.io/badge/RSS-Feed-B45309?style=flat-square" alt="RSS Feed"></a>
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-Welcome-2F5D46?style=flat-square" alt="PRs Welcome"></a>
-</p>
+**[Search the catalog](https://aamirmanisa.github.io/Products/)** · [Collections](https://aamirmanisa.github.io/Products/?view=collections) · [Brands](https://aamirmanisa.github.io/Products/?type=Brands) · [Suggest a product](#contribute-in-60-seconds) · [One Nomad](https://github.com/aamirmanisa/onenomad)
 
-<p align="center">
-  <strong><a href="https://aamirmanisa.github.io/Products/">Search the Live Catalog</a></strong> ·
-  <a href="https://github.com/aamirmanisa/Products/issues/new?template=product-submission.yml&labels=submission">Submit a Product</a> ·
-  <a href="CONTRIBUTING.md">Contributing</a> ·
-  <a href="DESIGN.md">Design System</a> ·
-  <a href="https://github.com/aamirmanisa/onenomad">Companion: One Nomad</a>
-</p>
+Find a tool, compare brands or build a shortlist for your home. Each entry links to a maker or retailer. Some links cover a whole range, so check the model and repair options before buying.
 
+On the site, use **Save search** to keep a filter combination in this browser, or **Copy view link** to share it. Star individual entries to export them from [Saved](https://aamirmanisa.github.io/Products/?view=saved).
 
-<p align="center">
-  <strong>Starter Collections:</strong>
-  <a href="https://aamirmanisa.github.io/Products/?view=collections">All Collections</a> ·
-  <a href="https://aamirmanisa.github.io/Products/?cat=Kitchen">Kitchen Essentials</a> ·
-  <a href="https://aamirmanisa.github.io/Products/?cat=Tools">Workshop Tools</a> ·
-  <a href="https://aamirmanisa.github.io/Products/?cat=Apparel">Heritage Apparel</a> ·
-  <a href="https://aamirmanisa.github.io/Products/?kind=Brands">Heritage Brands</a> ·
-  <a href="https://aamirmanisa.github.io/Products/feed.xml">RSS (<code>feed.xml</code>)</a> ·
-  <a href="https://aamirmanisa.github.io/Products/llms.txt">AI Index (<code>llms.txt</code>)</a>
-</p>
+[RSS](https://aamirmanisa.github.io/Products/feed.xml) · [Machine-readable index](https://aamirmanisa.github.io/Products/llms.txt) · [Data](https://aamirmanisa.github.io/Products/data.json) · [Design guide](DESIGN.md) · [Contributing](CONTRIBUTING.md)
 
-> **Division of labor:** **Products** indexes *specific buy-it-for-life physical items and SKUs*. For *websites, brands, apps, tools, and services*, see [One Nomad](https://github.com/aamirmanisa/onenomad).
+## Contents
 
----
+| Start with a project | Jump to a section |
+| --- | --- |
+| Set up a home | [Kitchen](#kitchen) · [Home](#home) · [Bed](#bed) · [Bath](#bath) · [Grocery](#grocery) |
+| Maintain a property | [Tools](#tools) · [Garage](#garage) · [Yard and Outdoors](#yard-and-outdoors) · [Sprinkler System](#sprinkler-system) · [Pest Control](#pest-control) |
+| Pack for a trip | [Travel](#travel) · [Apparel](#apparel) · [Auto](#auto) · [Personal](#personal) |
+| Build a desk setup | [Tech](#tech) · [Audio](#audio) |
+| Browse personal care | [Beauty](#beauty) · [Korean](#korean) · [Attars and Perfumes](#attars-and-perfumes) · [Medicine and Vitamins](#medicine-and-vitamins) |
+
+**Try a search** · [Cast iron](https://aamirmanisa.github.io/Products/?q=cast+iron) · [Coffee](https://aamirmanisa.github.io/Products/?q=coffee) · [Japanese brands](https://aamirmanisa.github.io/Products/?type=Brands&q=Japan)
 
 ## Featured Categories
 
@@ -62,30 +44,6 @@
 - [Personal BIFL Bible](https://docs.google.com/document/d/18mNjTbQo2lAsooXA022Qwe60rrBn41IuwAsaUGqc2HM/edit?tab=t.0#heading=h.67m41mp1yhzi) — Personal purchasing guide
 - [Looria](https://www.looria.com/) — Aggregates reviews to surface top-rated products
 - [BuyItForLife](https://buyitforlife.com/) — Durable, long-lasting products curated for longevity
-
-
-## Contents
-- [👕 Apparel](#apparel)
-- [🧴 Attars and Perfumes](#attars-and-perfumes)
-- [🎧 Audio](#audio)
-- [🚗 Auto](#auto)
-- [🛁 Bath](#bath)
-- [💅 Beauty](#beauty)
-- [🛏️ Bed](#bed)
-- [🧰 Garage](#garage)
-- [🛒 Grocery](#grocery)
-- [🏠 Home](#home)
-- [🍽️ Kitchen](#kitchen)
-- [🌸 Korean](#korean)
-- [💊 Medicine and Vitamins](#medicine-and-vitamins)
-- [🧑‍⚕️ Personal](#personal)
-- [🐜 Pest Control](#pest-control)
-- [💦 Sprinkler System](#sprinkler-system)
-- [📱 Tech](#tech)
-- [🔧 Tools](#tools)
-- [✈️ Travel](#travel)
-- [🌿 Yard and Outdoors](#yard-and-outdoors)
-
 
 ## Apparel
 
@@ -148,6 +106,8 @@
 
 [↑ Back to Top](#products)
 
+
+[↑ Category index](#contents)
 
 ## Attars and Perfumes
 
@@ -220,6 +180,8 @@
 [↑ Back to Top](#products)
 
 
+[↑ Category index](#contents)
+
 ## Audio
 
 ### Products
@@ -248,6 +210,8 @@
 
 [↑ Back to Top](#products)
 
+
+[↑ Category index](#contents)
 
 ## Auto
 
@@ -278,6 +242,8 @@
 
 [↑ Back to Top](#products)
 
+
+[↑ Category index](#contents)
 
 ## Bath
 
@@ -335,6 +301,8 @@
 [↑ Back to Top](#products)
 
 
+[↑ Category index](#contents)
+
 ## Beauty
 
 ### Products
@@ -380,6 +348,8 @@
 [↑ Back to Top](#products)
 
 
+[↑ Category index](#contents)
+
 ## Bed
 
 ### Products
@@ -410,6 +380,8 @@
 [↑ Back to Top](#products)
 
 
+[↑ Category index](#contents)
+
 ## Garage
 
 ### Products
@@ -438,6 +410,8 @@
 
 [↑ Back to Top](#products)
 
+
+[↑ Category index](#contents)
 
 ## Grocery
 
@@ -470,6 +444,8 @@
 
 [↑ Back to Top](#products)
 
+
+[↑ Category index](#contents)
 
 ## Home
 
@@ -591,6 +567,8 @@
 
 [↑ Back to Top](#products)
 
+
+[↑ Category index](#contents)
 
 ## Kitchen
 
@@ -721,6 +699,8 @@
 [↑ Back to Top](#products)
 
 
+[↑ Category index](#contents)
+
 ## Korean
 
 ### Products
@@ -748,6 +728,8 @@
 
 [↑ Back to Top](#products)
 
+
+[↑ Category index](#contents)
 
 ## Medicine and Vitamins
 
@@ -777,6 +759,8 @@
 
 [↑ Back to Top](#products)
 
+
+[↑ Category index](#contents)
 
 ## Personal
 
@@ -821,6 +805,8 @@
 [↑ Back to Top](#products)
 
 
+[↑ Category index](#contents)
+
 ## Pest Control
 
 ### Products
@@ -851,6 +837,8 @@
 
 [↑ Back to Top](#products)
 
+
+[↑ Category index](#contents)
 
 ## Sprinkler System
 
@@ -883,6 +871,8 @@
 
 [↑ Back to Top](#products)
 
+
+[↑ Category index](#contents)
 
 ## Tech
 
@@ -932,6 +922,8 @@
 
 [↑ Back to Top](#products)
 
+
+[↑ Category index](#contents)
 
 ## Tools
 
@@ -998,6 +990,8 @@
 [↑ Back to Top](#products)
 
 
+[↑ Category index](#contents)
+
 ## Travel
 
 ### Products
@@ -1049,6 +1043,8 @@
 [↑ Back to Top](#products)
 
 
+[↑ Category index](#contents)
+
 ## Yard and Outdoors
 
 ### Products
@@ -1097,6 +1093,8 @@
 - [Fiskars Bypass Pruning Shears](https://www.amazon.com/Fiskars-91095935J-Bypass-Pruning-Shears/dp/B00002N66H) — Bypass hand pruners for trimming stems, branches, and plants
 
 ---
+
+[↑ Category index](#contents)
 
 ## Contribute in 60 seconds
 
