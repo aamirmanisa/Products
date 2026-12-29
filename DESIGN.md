@@ -1,43 +1,24 @@
-# Products — Design System (`DESIGN.md`)
+# Products design guide
 
-A calm, enduring "Buy It For Life" design system (**Swiss Curated v2**) modeled after workshop manuals and heirloom product catalogs. Used across the GitHub README, SVG hero banners, social cards, and the searchable GitHub Pages site.
+The catalog pairs a warm paper background (#FAF8F2) with rust (#9B3418), serif names and an illustrated enamel pot. Thin rules separate specifications from descriptions. Category links group common projects in the README. Keep the underlying sections alphabetical so the catalog parser can read them.
 
-## 1. Visual Theme & Atmosphere
-Grounded, practical, and built to last. **Products** curates 776 durable physical items and heritage brands—the visual language emphasizes clarity, hairline structure, generous whitespace, and tactile neutrals over flashy ecommerce noise.
+## Finding entries
 
-## 2. Color Palette & Roles
+The search box filters as visitors type. Desktop readers can scan the full index beside the results. At 960 px and below, a native selector replaces the index. At 760 px and below, cards stack and the navigation splits into two rows. Keep actions visible on touchscreens and reachable with a keyboard.
 
-### Light Mode (Swiss Curated v2)
-- **Paper Canvas** (`#FAF8F4`) — Warm archival page canvas evoking uncoated catalog paper.
-- **Tinted Surface** (`#F2EFE8`) — Subtle card headers, social card frame, and filter rails.
-- **Pure White** (`#FFFFFF`) — Elevated card, input, and modal surfaces.
-- **Ink Charcoal** (`#1C1917`) — Primary headings, product names, and strong contrast text.
-- **Secondary Slate** (`#5E5952`) — Descriptions, category counts, and secondary labels.
-- **Hairline Rule** (`#E3DFD6`) — 1px structural borders and dividers.
-- **Heritage Forest** (`#2F5D46`) — Primary accent for active filters, focus outlines, and interactive highlights.
-- **Warm Brass** (`#B45309`) — Sparing secondary accent for origin/retailer badges and highlight markers.
+**Save search** stores the current query parameters in this browser. Removing a saved search leaves starred entries intact. **Copy view link** includes the search and filters in the URL. Share it only when the query is suitable for sharing. Shuffle changes the current order temporarily. Starred entries stay local and have their own JSON export.
 
-### Dark Mode (Swiss Curated v2)
-- **Obsidian Canvas** (`#0A0A0A`) — High-contrast dark page canvas.
-- **Dark Surface** (`#141414`) — Elevated card and input surfaces.
-- **Warm Cream** (`#F5F5F4`) — Primary headings and product titles.
-- **Muted Neutral** (`#A8A29E`) — Descriptions and metadata.
-- **Subtle Rule** (`#262626`) — Hairline borders.
-- **Sage Accent** (`#6EE7B7`) — Primary interactive accent in dark mode.
-- **Amber Signal** (`#F59E0B`) — Secondary accent paired with emerald in the favicon mark.
+## Maintaining the design
 
-## 3. Typography Rules
-- **Display & Body:** `DM Sans` (`DM Sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`), tight display tracking (`-0.025em` to `-0.04em`), crisp `14px–15px` body copy with `1.5` line-height.
-- **Metadata / Counts / Origins:** `JetBrains Mono` (`JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace`) for tabular alignment of counts, domains, retailers, and shortcut hints.
+Edit [directory.css](assets/directory.css) for the layout and [build_site.py](scripts/build_site.py) for markup and behavior. The builder inlines the stylesheet and includes it in the offline cache version. Keep the light and dark README illustrations in sync with the site. Review the banner at narrow widths and check that long titles wrap.
 
-## 4. Brand Assets & Marks
-- **Favicon Mark (`site/favicon.svg`, `site/favicon.ico`):** Circular dark workshop mark (`#1C1917`) with an intersecting horizontal amber bar (`#F59E0B`) and vertical emerald bar (`#6EE7B7`).
-- **Social Card (`assets/og-image.png`, `site/og-image.png`, `site/og-image.svg`):** `1200×630` crisp PNG rendered from the SVG master via Playwright, featuring live catalog item, heritage brand, and category counts.
-- **README Hero Banners (`assets/hero-light.svg`, `assets/hero-dark.svg`):** Dual light/dark variants loaded via `<picture>` and kept in sync by `scripts/sync_stats.py`.
-- **Live Site Previews (`assets/preview-light.png`, `assets/preview-dark.png`):** `1280×720` Playwright screenshots of the rendered GitHub Pages catalog in both color schemes.
+Run these checks from the repository root.
 
-## 5. Layout Principles & Anti-Patterns
-- **8px spacing rhythm** across grids, cards, and modals.
-- **Responsive container** with clean 1/2/3-column card grid and keyboard command palette (`⌘K` / `Ctrl+K`).
-- **Zero-tracker static architecture:** strict CSP, SHA-256 content-hashed Service Worker (`sw.js`), RSS feed (`feed.xml`), and machine-readable `llms.txt`.
-- **Avoid:** Purple gradients, fake price/rating badges, aggressive CTA buttons, or cluttered ecommerce popups.
+```sh
+python3 scripts/sync_stats.py --check
+python3 scripts/validate.py
+python3 scripts/build_site.py
+python3 -m http.server 8000 --directory site
+```
+
+Try a saved search after reloading, switch between list and cards, open an entry, and check the empty state. Test with a keyboard, reduced motion and both color schemes.

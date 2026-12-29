@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Build Swiss Curated v2 static BIFL catalog site for Products from README.md."""
+"""Build Directory static BIFL catalog site for Products from README.md."""
 import datetime
 import hashlib
 import html as html_lib
 import json
 import os
+from pathlib import Path
 import re
 import shutil
 import struct
@@ -262,7 +263,7 @@ def build_manifest(item_count: int, cat_count: int) -> str:
 
 
 def build_sw(cache_version: str) -> str:
-    return f"""/* Products Service Worker — Swiss Curated v2 */
+    return f"""/* Products Service Worker — Directory */
 const CACHE_NAME = "products-{cache_version}";
 const SHELL_ASSETS = [
   "./",
@@ -891,6 +892,7 @@ __JSONLD__
       *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
       .scroll-progress { display: none; }
     }
+__DIRECTORY_CSS__
   </style>
 </head>
 <body>
@@ -899,7 +901,7 @@ __JSONLD__
 
   <nav class="nav" aria-label="Primary">
     <div class="nav-left">
-      <img src="favicon.svg" alt="Products" class="brand-mark" width="32" height="32">
+      <a class="wordmark" href="./">Products</a>
       <button type="button" class="npill active" data-view-tab="catalog">Catalog</button>
       <button type="button" class="npill" data-view-tab="collections">Collections</button>
       <button type="button" class="npill" data-view-tab="saved" id="savedNav">Saved (0)</button>
@@ -915,10 +917,12 @@ __JSONLD__
   </nav>
 
   <section class="hero" id="heroSec">
-    <h1>Built to last a lifetime.</h1>
+    <div class="intro">
+    <span class="edition">Buy it for life   /   Field guide</span>
+    <h1>Goods worth keeping.</h1>
     <p id="heroSub">Loading buy-it-for-life gear, heritage brands, and workshop tools…</p>
     <form class="prompt-bar" id="heroForm">
-      <input id="heroQ" type="search" placeholder="Search products, brands, or origins…" autocomplete="off" aria-label="Search catalog">
+      <input id="heroQ" type="search" placeholder="Search products or brands…" autocomplete="off" aria-label="Search catalog">
       <button type="button" class="clear-x" id="clearQ" hidden aria-label="Clear search">✕</button>
       <button type="submit" class="submit-arrow" aria-label="Search">→</button>
     </form>
@@ -929,6 +933,23 @@ __JSONLD__
       <button type="button" class="sug" data-q="coffee">Coffee</button>
       <button type="button" class="sug" data-q="carry-on">Carry-on</button>
     </div>
+    </div>
+    <div class="illustration"><svg viewBox="0 0 470 290" aria-hidden="true"><circle cx="237" cy="143" r="120" fill="#f7bb54"/>
+<g stroke="#302319" stroke-width="3" stroke-linejoin="round">
+<ellipse cx="237" cy="247" rx="159" ry="17" fill="#302319"/>
+<path fill="#dc481d" fill-rule="evenodd" d="M112 127H54Q32 127 44 143L107 170H355L421 142Q432 127 411 127H112M105 137H61L105 152ZM365 137H405L365 152Z"/>
+<path fill="#b83514" d="M94 118L105 210Q110 249 230 249T357 210L369 118Z"/>
+<path fill="#ed5723" stroke="none" d="M97 126L109 206Q115 239 230 239L280 237L290 126Z"/>
+<ellipse cx="231" cy="119" rx="141" ry="43" fill="#702619"/>
+<ellipse cx="231" cy="113" rx="143" ry="42" fill="#ff7435"/>
+<ellipse cx="231" cy="107" rx="124" ry="34" fill="#ff8b47"/>
+<ellipse cx="231" cy="102" rx="102" ry="27" fill="#ff9e53"/>
+<ellipse cx="231" cy="98" rx="77" ry="20" fill="#ffb364"/>
+<path fill="#302319" d="M205 75L213 96Q231 104 249 96L257 75Z"/>
+<ellipse cx="231" cy="74" rx="26" ry="9" fill="#eee3c7"/>
+<path stroke="#ffe6a4" fill="none" stroke-width="5" d="M123 148l6 52q1 11 16 16M153 219l13 4"/>
+<path stroke-width="1" d="M61 62V27M401 62V27M61 39H401M55 45l12 -12M395 45l12 -12"/>
+</g><path stroke="#582019" opacity=".65" d="M287 154l-8 72"/><path stroke="#582019" opacity=".65" d="M292 154l-8 72"/><path stroke="#582019" opacity=".65" d="M297 154l-8 72"/><path stroke="#582019" opacity=".65" d="M302 154l-8 72"/><path stroke="#582019" opacity=".65" d="M307 154l-8 72"/><path stroke="#582019" opacity=".65" d="M312 154l-8 72"/><path stroke="#582019" opacity=".65" d="M317 154l-8 72"/><path stroke="#582019" opacity=".65" d="M322 154l-8 72"/><path stroke="#582019" opacity=".65" d="M327 154l-8 72"/><path stroke="#582019" opacity=".65" d="M332 154l-8 72"/></svg></div>
   </section>
 
   <section class="shell collections-sec" id="collectionsSec" hidden>
@@ -938,10 +959,11 @@ __JSONLD__
   </section>
 
   <div id="dirWrap">
+    <aside class="rail"><h2>Categories</h2><div class="pills" id="catPills" role="group" aria-label="Filter by category"></div></aside>
+    <select id="jump" aria-label="Categories"></select>
     <div class="toolbar">
-      <div class="pills" id="catPills" role="group" aria-label="Filter by category"></div>
       <div class="bar-right">
-        <span id="countTxt">0 items</span>
+        <span id="countTxt" aria-live="polite">0 items</span>
         <span class="saved-actions" id="savedActions" hidden>
           <button type="button" class="npill" id="exportSavedBtn">Copy saved MD</button>
           <button type="button" class="npill" id="exportJsonBtn">Export JSON</button>
@@ -954,7 +976,14 @@ __JSONLD__
           <button type="button" id="col3" class="active">3 col</button>
           <button type="button" id="colList">List</button>
         </div>
-        <button type="button" class="npill" id="refineBtn">Filters</button>
+        <button type="button" class="npill" id="refineBtn" aria-expanded="false" aria-controls="refinePanel">Filters</button>
+        <div class="tools">
+          <button id="shuffle">Shuffle</button>
+          <button id="shareView">Copy view link</button>
+          <button id="pinSearch" hidden>Save search</button>
+          <button id="resetBtn" hidden>Reset filters</button>
+        </div>
+        <div class="tools" id="pins"></div>
       </div>
     </div>
 
@@ -978,7 +1007,7 @@ __JSONLD__
             <option value="cat">Category</option>
           </select>
         </label>
-        <button type="button" class="npill" id="resetBtn" hidden>Reset filters</button>
+
       </div>
     </div>
 
@@ -1220,7 +1249,7 @@ __JSONLD__
     function renderCats() {
       const counts = new Map();
       allItems.forEach(x => counts.set(x.c, (counts.get(x.c)||0)+1));
-      const el = document.getElementById("catPills"); el.replaceChildren();
+      const el = document.getElementById("catPills"); el.replaceChildren(); jump.replaceChildren();
       [["", allItems.length], ...categories.map(c => [c, counts.get(c)||0])].forEach(([cat, cnt]) => {
         const b = document.createElement("button"); b.type = "button";
         b.className = "cpill" + (cat === activeCat ? " active" : "");
@@ -1228,6 +1257,9 @@ __JSONLD__
         const c = document.createElement("span"); c.className = "cnt"; c.textContent = cnt;
         b.append(n, c);
         b.onclick = () => withVT(() => { activeCat = cat; activeSub = ""; renderCats(); populateSubs(); apply(); });
+        const selected = b.classList.contains("active");
+        b.setAttribute("aria-pressed", String(selected));
+        jump.add(new Option(n.textContent + " (" + c.textContent + ")", n.textContent, false, selected));
         el.appendChild(b);
       });
     }
@@ -1273,6 +1305,66 @@ __JSONLD__
       });
     }
 
+    const jump = document.getElementById("jump");
+    const rail = document.querySelector(".pills");
+    jump.onchange = () => rail.children[jump.selectedIndex].click();
+
+    const pinKey = location.pathname + ":searches";
+    const pinButton = document.getElementById("pinSearch");
+    const shareButton = document.getElementById("shareView");
+    const shuffle = document.getElementById("shuffle");
+    let pins = [];
+    try {
+      const stored = JSON.parse(localStorage.getItem(pinKey));
+      if (Array.isArray(stored)) pins = stored.filter(x => typeof x === "string" && x.startsWith("?"));
+    } catch {}
+
+    function updateTools() {
+      const query = location.search;
+      const saved = viewTab === "saved";
+      shareButton.hidden = saved;
+      pinButton.hidden = saved || !query || pins.includes(query);
+      shuffle.hidden = filtered.length < 2;
+      const list = document.getElementById("pins");
+      list.replaceChildren();
+      for (const search of pins) {
+        const chip = document.createElement("span");
+        chip.className = "pin";
+        const link = document.createElement("a");
+        link.href = search;
+        link.textContent = [...new URLSearchParams(search).values()].join(" · ");
+        const remove = document.createElement("button");
+        remove.textContent = "×";
+        remove.setAttribute("aria-label", "Forget search " + link.textContent);
+        remove.onclick = () => storePins(pins.filter(x => x !== search));
+        chip.append(link, remove);
+        list.append(chip);
+      }
+    }
+
+    function storePins(next) {
+      try {
+        localStorage.setItem(pinKey, JSON.stringify(next));
+        pins = next;
+        updateTools();
+      } catch { toast("Browser storage unavailable"); }
+    }
+    pinButton.onclick = () => storePins([...pins, location.search]);
+    shareButton.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        toast("View link copied");
+      } catch { toast("Copy the address from your browser"); }
+    };
+    shuffle.onclick = () => {
+      for (let i = filtered.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+      }
+      render(true);
+      toast("Shuffled this view once");
+    };
+
     function apply() {
       const terms = activeQ.toLowerCase().trim().split(/\s+/).filter(Boolean);
       const base = activeSort === "diverse" ? diverseItems : allItems;
@@ -1294,13 +1386,14 @@ __JSONLD__
     }
 
     function render(reset = false) {
+      updateTools();
       if (reset) shown = PAGE_SIZE;
       const slice = filtered.slice(0, shown);
       const grid = document.getElementById("grid"); grid.replaceChildren();
       if (!slice.length) {
         const div = document.createElement("div"); div.className = "empty";
         div.textContent = viewTab === "saved" && !savedSet.size
-          ? "No saved items yet. Hover any card and click ☆ to build your wishlist, or import a JSON backup."
+          ? "No saved items yet. Select ☆ to build your wishlist, or import a JSON backup."
           : "No matching items. Try a broader query or reset filters.";
         grid.appendChild(div);
       } else {
@@ -1358,7 +1451,7 @@ __JSONLD__
 
           card.append(glow, head, body, metaEl);
           card.onclick = () => openDetail(idx);
-          card.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(idx); } };
+          card.onkeydown = e => { if (e.target !== card) return; if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(idx); } };
           frag.appendChild(card);
         });
         grid.appendChild(frag);
@@ -1558,7 +1651,7 @@ __JSONLD__
     document.getElementById("retailerSelect").onchange = e => withVT(() => { activeRetailer = e.target.value; apply(); });
     document.getElementById("subSelect").onchange = e => withVT(() => { activeSub = e.target.value; apply(); });
     document.getElementById("sortSelect").onchange = e => withVT(() => { activeSort = e.target.value; apply(); });
-    document.getElementById("refineBtn").onclick = () => { const p = document.getElementById("refinePanel"); p.hidden = !p.hidden; };
+    document.getElementById("refineBtn").onclick = () => { const p = document.getElementById("refinePanel"); p.hidden = !p.hidden; document.getElementById("refineBtn").setAttribute("aria-expanded", String(!p.hidden)); };
     document.getElementById("moreBtn").onclick = () => { shown += PAGE_SIZE; render(false); };
     document.getElementById("resetBtn").onclick = () => withVT(() => {
       activeQ = ""; activeCat = ""; activeKind = ""; activeRetailer = ""; activeSub = ""; activeSort = "diverse";
@@ -1710,7 +1803,7 @@ __JSONLD__
         idbSaved.forEach(u => { if (typeof u === "string") savedSet.add(u); });
       }
       const brands = allItems.filter(x => x.k === "Brands").length;
-      document.getElementById("heroSub").textContent = `${allItems.length.toLocaleString()} durable picks & ${brands} heritage brands across ${categories.length} categories.`;
+      document.getElementById("heroSub").textContent = `${allItems.length.toLocaleString()} entries, including ${brands} brands, across ${categories.length} categories.`;
       savePersist(); readURL(); renderCats(); populateRetailers(); populateSubs(); renderCollections();
       setTab(viewTab, false);
     }).catch(() => { document.getElementById("heroSub").textContent = "Failed to load catalog data."; });
@@ -1721,6 +1814,7 @@ __JSONLD__
 
 
 def main():
+    css = (Path(ROOT) / "assets" / "directory.css").read_text(encoding="utf-8")
     categories, items = parse_readme()
     assert len(items) > 700, f"Unexpectedly few items: {len(items)}"
     assert all(x["u"].startswith("https://") for x in items), "Found non-HTTPS URL"
@@ -1732,6 +1826,7 @@ def main():
         .replace("__ITEM_COUNT__", f"{len(items):,}")
         .replace("__CAT_COUNT__", str(len(categories)))
     )
+    html_out = html_out.replace("__DIRECTORY_CSS__", css)
     digest = hashlib.sha256((data_json + "\n" + html_out).encode("utf-8")).hexdigest()[:12]
     cache_version = f"v2-{digest}"
 
@@ -1763,7 +1858,7 @@ def main():
         extra_files += 1
 
     print(
-        f"Built Products Swiss Curated v2 ({cache_version}): {len(items)} items, {brand_count} brands "
+        f"Built Products Directory ({cache_version}): {len(items)} items, {brand_count} brands "
         f"across {len(categories)} categories ({len(outputs) + extra_files} files in site/)"
     )
 
