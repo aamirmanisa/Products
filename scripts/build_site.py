@@ -9,7 +9,6 @@ from pathlib import Path
 from catalog import CATEGORIES, read, score, browse
 import re
 import shutil
-import struct
 from urllib.parse import quote, urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -60,81 +59,20 @@ def parse_catalog():
     return list(CATEGORIES), items
 
 
-FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="32" fill="#1C1917"/>
-  <line x1="20" y1="32" x2="44" y2="32" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
-  <line x1="32" y1="20" x2="32" y2="44" stroke="#6EE7B7" stroke-width="5" stroke-linecap="round"/>
-</svg>
-"""
+BRAND_FILES = (
+    "favicon.svg", "favicon.ico", "apple-touch-icon.png",
+    "icon-192.png", "icon-512.png", "og-image.png",
+)
 
 
-def build_favicon_ico() -> bytes:
-    """Generate a valid 16x16 32-bit BGRA ICO matching favicon.svg."""
-    w, h = 16, 16
-    pixels = bytearray()
-    # BMP rows are stored bottom-up
-    for y in range(h - 1, -1, -1):
-        for x in range(w):
-            dx = x - 7.5
-            dy = y - 7.5
-            dist2 = dx * dx + dy * dy
-            if dist2 > 8.0 * 8.0:
-                pixels.extend((0, 0, 0, 0))
-            elif 4.5 <= x <= 10.5 and 6.8 <= y <= 8.2:
-                # Amber horizontal bar (#F59E0B -> BGR: 0x0B, 0x9E, 0xF5)
-                pixels.extend((0x0B, 0x9E, 0xF5, 0xFF))
-            elif 6.8 <= x <= 8.2 and 4.5 <= y <= 10.5:
-                # Emerald vertical bar (#6EE7B7 -> BGR: 0xB7, 0xE7, 0x6E)
-                pixels.extend((0xB7, 0xE7, 0x6E, 0xFF))
-            else:
-                # Dark circle (#1C1917 -> BGR: 0x17, 0x19, 0x1C)
-                pixels.extend((0x17, 0x19, 0x1C, 0xFF))
-    # AND mask: 16 bits padded to 4-byte row boundary = 4 bytes per row
-    and_mask = b"\x00" * (h * 4)
-    dib = struct.pack(
-        "<IIIHHIIIIII",
-        40,        # biSize
-        w,         # biWidth
-        h * 2,     # biHeight (XOR + AND)
-        1,         # biPlanes
-        32,        # biBitCount
-        0,         # biCompression (BI_RGB)
-        len(pixels) + len(and_mask),
-        0, 0, 0, 0,
-    )
-    image_data = dib + bytes(pixels) + and_mask
-    icon_dir = struct.pack("<HHH", 0, 1, 1)
-    entry = struct.pack(
-        "<BBBBHHII",
-        w, h, 0, 0, 1, 32,
-        len(image_data),
-        6 + 16,
-    )
-    return icon_dir + entry + image_data
-
-
-def build_og_image_svg(item_count: int, brand_count: int, cat_count: int) -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <rect width="1200" height="630" fill="#FAF8F4"/>
-  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#F2EFE8" stroke="#E3DFD6" stroke-width="2"/>
-  <g transform="translate(108 108)">
-    <rect width="72" height="72" rx="36" fill="#1C1917"/>
-    <line x1="22" y1="36" x2="50" y2="36" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
-    <line x1="36" y1="22" x2="36" y2="50" stroke="#6EE7B7" stroke-width="6" stroke-linecap="round"/>
-  </g>
-  <text x="108" y="295" font-family="DM Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="108" font-weight="700" letter-spacing="-4" fill="#1C1917">Products</text>
-  <text x="108" y="362" font-family="DM Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="34" font-weight="400" fill="#5E5952">A field guide to everyday goods and supplies.</text>
-  <line x1="108" y1="426" x2="1092" y2="426" stroke="#E3DFD6" stroke-width="2"/>
-  <g font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace">
-    <text x="108" y="492" font-size="40" font-weight="600" fill="#2F5D46">{item_count:,}</text>
-    <text x="108" y="524" font-size="18" fill="#5E5952">CURATED ITEMS</text>
-    <text x="410" y="492" font-size="40" font-weight="600" fill="#B45309">{brand_count:,}</text>
-    <text x="410" y="524" font-size="18" fill="#5E5952">HERITAGE BRANDS</text>
-    <text x="730" y="492" font-size="40" font-weight="600" fill="#1C1917">{cat_count}</text>
-    <text x="730" y="524" font-size="18" fill="#5E5952">CATEGORIES</text>
-  </g>
-</svg>
-"""
+def publish_brand_assets() -> str:
+    """Version shared images and icons together so cached URLs follow artwork changes."""
+    digest = hashlib.sha256()
+    for name in BRAND_FILES:
+        source = Path(ROOT) / "assets" / name
+        digest.update(source.read_bytes())
+        shutil.copyfile(source, Path(OUT_DIR) / name)
+    return digest.hexdigest()[:12]
 
 
 def build_json_ld(categories, items) -> str:
@@ -178,7 +116,7 @@ def build_json_ld(categories, items) -> str:
     return json.dumps(data, ensure_ascii=False, indent=2)
 
 
-def build_manifest(item_count: int, cat_count: int) -> str:
+def build_manifest(item_count: int, cat_count: int, brand_version: str) -> str:
     manifest = {
         "name": "Products — The Product Museum",
         "short_name": "Products",
@@ -189,17 +127,8 @@ def build_manifest(item_count: int, cat_count: int) -> str:
         "theme_color": "#FAFAFA",
         "background_color": "#FAF8F4",
         "icons": [
-            {
-                "src": "favicon.svg",
-                "sizes": "any",
-                "type": "image/svg+xml",
-                "purpose": "any",
-            },
-            {
-                "src": "favicon.ico",
-                "sizes": "16x16",
-                "type": "image/x-icon",
-            },
+            {"src": f"icon-{size}.png?v={brand_version}", "sizes": f"{size}x{size}", "type": "image/png"}
+            for size in (192, 512)
         ],
         "shortcuts": [
             {
@@ -217,16 +146,18 @@ def build_manifest(item_count: int, cat_count: int) -> str:
     return json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
 
 
-def build_sw(cache_version: str) -> str:
+def build_sw(cache_version: str, brand_version: str) -> str:
     return f"""/* Products Service Worker — Directory */
 const CACHE_NAME = "products-{cache_version}";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./favicon.svg",
-  "./favicon.ico",
+  "./favicon.svg?v={brand_version}",
+  "./favicon.ico?v={brand_version}",
+  "./apple-touch-icon.png?v={brand_version}",
+  "./icon-192.png?v={brand_version}",
+  "./icon-512.png?v={brand_version}",
   "./manifest.webmanifest",
-  "./og-image.svg",
 ];
 
 self.addEventListener("install", (event) => {{
@@ -441,13 +372,20 @@ HTML = r"""<!doctype html>
   <meta property="og:description" content="Discover __ITEM_COUNT__ goods, supplies and brands.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aamirmanisa.github.io/Products/">
-  <meta property="og:image" content="https://aamirmanisa.github.io/Products/og-image.png">
+  <meta property="og:site_name" content="Products">
+  <meta property="og:image" content="https://aamirmanisa.github.io/Products/og-image.png?v=__BRAND__">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Products — Buy less. Choose better. Keep longer. A desk lamp and moka pot.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Products — The Product Museum">
   <meta name="twitter:description" content="Discover __ITEM_COUNT__ goods, supplies and brands.">
-  <meta name="twitter:image" content="https://aamirmanisa.github.io/Products/og-image.png">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="icon" href="favicon.ico" sizes="any">
+  <meta name="twitter:image" content="https://aamirmanisa.github.io/Products/og-image.png?v=__BRAND__">
+  <meta name="twitter:image:alt" content="Products — Buy less. Choose better. Keep longer. A desk lamp and moka pot.">
+  <link rel="icon" href="favicon.ico?v=__BRAND__" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=__BRAND__" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=__BRAND__">
   <script type="application/ld+json">
 __JSONLD__
   </script>
@@ -497,9 +435,11 @@ def main():
     assert all(x["u"].startswith("https://") for x in items), "Found non-HTTPS URL"
     brand_count = sum(1 for x in items if x["k"] == "Brands")
 
+    brand_version = publish_brand_assets()
     data_json = json.dumps({"categories": categories, "items": items}, ensure_ascii=False, separators=(",", ":"))
     html_out = (
         HTML.replace("__JSONLD__", build_json_ld(categories, items))
+        .replace("__BRAND__", brand_version)
         .replace("__ITEM_COUNT__", f"{len(items):,}")
         .replace("__CAT_COUNT__", str(len(categories)))
     )
@@ -510,10 +450,8 @@ def main():
     outputs = {
         "data.json": data_json,
         "index.html": html_out,
-        "favicon.svg": FAVICON_SVG,
-        "og-image.svg": build_og_image_svg(len(items), brand_count, len(categories)),
-        "manifest.webmanifest": build_manifest(len(items), len(categories)),
-        "sw.js": build_sw(cache_version),
+        "manifest.webmanifest": build_manifest(len(items), len(categories), brand_version),
+        "sw.js": build_sw(cache_version, brand_version),
         "llms.txt": build_llms_txt(categories, items),
         "llms-full.txt": build_llms_full_txt(categories, items),
         "robots.txt": f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n",
@@ -525,15 +463,7 @@ def main():
         with open(os.path.join(OUT_DIR, name), "w", encoding="utf-8") as f:
             f.write(content)
 
-    with open(os.path.join(OUT_DIR, "favicon.ico"), "wb") as f:
-        f.write(build_favicon_ico())
-
-    extra_files = 1
-    og_png_src = os.path.join(ROOT, "assets", "og-image.png")
-    if os.path.isfile(og_png_src):
-        shutil.copy2(og_png_src, os.path.join(OUT_DIR, "og-image.png"))
-        extra_files += 1
-
+    extra_files = len(BRAND_FILES)
     print(
         f"Built Products Directory ({cache_version}): {len(items)} items, {brand_count} brands "
         f"across {len(categories)} categories ({len(outputs) + extra_files} files in site/)"
