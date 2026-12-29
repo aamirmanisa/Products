@@ -8,6 +8,7 @@ Check whether cables, ear pads and batteries can be replaced.
 
 - [Moondrop](https://moondroplab.com/en/home) — Audio brand known for in-ear monitors (IEMs), headphones, and DAC/amps
 - [Sony WH-1000XM5](https://electronics.sony.com/audio/headphones/headband/p/wh1000xm5-b) — Wireless over-ear noise-canceling headphones
+- [Devialet](https://www.devialet.com/en-us/) — French acoustical engineering brand producing high-output Phantom speakers, soundbars, and Gemini ANC earbuds.  
 - [Sennheiser HD 600 / HD 6XX](https://www.sennheiser-hearing.com/) — Open-back reference headphones with user-swappable pads and cables that routinely last 20+ years
 - [Beyerdynamic DT 770 Pro](https://north-america.beyerdynamic.com/) — Tank-like German closed-back studio headphones with modular, easily replaceable wear parts
 - [Sony MDR-7506](https://pro.sony/) — Broadcast-studio closed-back workhorse headphones virtually unchanged since 1991
