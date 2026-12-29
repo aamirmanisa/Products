@@ -1,26 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Products — Curated buy-it-for-life directory of 776 durable products, tools, and brands across 20 categories">
-  <rect width="1200" height="320" rx="18" fill="#38251c"/>
-  <g fill="#fff1dc" font-family="monospace" font-size="20">
-    <text x="56" y="69" letter-spacing="3">BUY IT FOR LIFE   /   FIELD GUIDE</text>
-    <text x="50" y="194" font-family="Georgia,serif" font-weight="normal" font-size="114" letter-spacing="-5">Products</text>
-    <text x="56" y="264">776 LINKS</text>
-    <text x="240" y="264">20 CATEGORIES</text>
-    <text x="465" y="264">79 BRANDS</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 288" width="1200" height="288" role="img" aria-label="Products — Curated buy-it-for-life directory of 776 durable products, tools, and brands across 20 categories">
+  <rect width="1200" height="288" rx="20" fill="#191a20"/>
+  <g fill="#faf9f4" font-family="monospace" font-size="18">
+    <text x="42" y="69" letter-spacing="3">THE BUY-IT-FOR-LIFE GUIDE</text>
+    <text x="37" y="173" font-family="Georgia,serif" font-weight="bold" font-size="94" letter-spacing="-5">Products</text>
+    <text x="42" y="232">776 LINKS</text>
+    <text x="194" y="232">20 CATEGORIES</text>
+    <text x="392" y="232">79 BRANDS</text>
   </g>
-  <g transform="translate(700 12)"><circle cx="237" cy="143" r="120" fill="#f7bb54"/>
-<g stroke="#302319" stroke-width="3" stroke-linejoin="round">
-<ellipse cx="237" cy="247" rx="159" ry="17" fill="#302319"/>
-<path fill="#dc481d" fill-rule="evenodd" d="M112 127H54Q32 127 44 143L107 170H355L421 142Q432 127 411 127H112M105 137H61L105 152ZM365 137H405L365 152Z"/>
-<path fill="#b83514" d="M94 118L105 210Q110 249 230 249T357 210L369 118Z"/>
-<path fill="#ed5723" stroke="none" d="M97 126L109 206Q115 239 230 239L280 237L290 126Z"/>
-<ellipse cx="231" cy="119" rx="141" ry="43" fill="#702619"/>
-<ellipse cx="231" cy="113" rx="143" ry="42" fill="#ff7435"/>
-<ellipse cx="231" cy="107" rx="124" ry="34" fill="#ff8b47"/>
-<ellipse cx="231" cy="102" rx="102" ry="27" fill="#ff9e53"/>
-<ellipse cx="231" cy="98" rx="77" ry="20" fill="#ffb364"/>
-<path fill="#302319" d="M205 75L213 96Q231 104 249 96L257 75Z"/>
-<ellipse cx="231" cy="74" rx="26" ry="9" fill="#eee3c7"/>
-<path stroke="#ffe6a4" fill="none" stroke-width="5" d="M123 148l6 52q1 11 16 16M153 219l13 4"/>
-<path stroke-width="1" d="M61 62V27M401 62V27M61 39H401M55 45l12 -12M395 45l12 -12"/>
-</g><path stroke="#582019" opacity=".65" d="M287 154l-8 72"/><path stroke="#582019" opacity=".65" d="M292 154l-8 72"/><path stroke="#582019" opacity=".65" d="M297 154l-8 72"/><path stroke="#582019" opacity=".65" d="M302 154l-8 72"/><path stroke="#582019" opacity=".65" d="M307 154l-8 72"/><path stroke="#582019" opacity=".65" d="M312 154l-8 72"/><path stroke="#582019" opacity=".65" d="M317 154l-8 72"/><path stroke="#582019" opacity=".65" d="M322 154l-8 72"/><path stroke="#582019" opacity=".65" d="M327 154l-8 72"/><path stroke="#582019" opacity=".65" d="M332 154l-8 72"/></g>
+  <g transform="translate(610 43)"><rect width="176" height="202" rx="16" fill="#f3bc77"/><g transform="translate(4 17) scale(.8)"><ellipse cx="104" cy="190" rx="77" ry="6" fill="#161e20" opacity=".15"/><g transform="rotate(-9 105 100)" stroke="#202720" stroke-width="3" stroke-linejoin="round">
+<path d="M115 47H172Q188 48 180 76L165 113H152L163 69Q164 62 150 63H115Z" fill="#2b332c"/>
+<path d="M35 48H151L132 112H72L55 66Z" fill="#fcf7dc"/>
+<path d="M74 112L86 53H115L128 112M51 50H150L110 31H87Z" fill="#b9bfa9"/>
+<path d="M88 33L82 18H111L106 33ZM70 112H133V123H70Z" fill="#2b332c"/>
+<path d="M71 123H133L157 181Q102 196 45 181Z" fill="#fcf7dc"/>
+<path d="M87 124L76 185H125L115 124Z" fill="#b9bfa9"/>
+<path d="M114 51L124 110L141 52ZM116 124L126 184L154 180Z" fill="#616e63"/>
+<circle cx="65" cy="157" r="4" fill="#df8130"/>
+</g></g></g>
+<g transform="translate(803 43)"><rect width="176" height="202" rx="16" fill="#b4ccaf"/><g transform="translate(4 17) scale(.8)"><ellipse cx="104" cy="190" rx="77" ry="6" fill="#161e20" opacity=".15"/><g stroke="#252c24" stroke-width="3" stroke-linejoin="round">
+<path d="M76 42V25Q102 3 130 25V42" fill="none" stroke-width="10"/>
+<rect x="27" y="40" width="150" height="146" rx="28" fill="#86402b"/>
+<rect x="45" y="32" width="130" height="154" rx="24" fill="#e97539"/>
+<path d="M45 65Q43 32 69 31H150Q183 32 177 72L162 94H63Z" fill="#ff9d52"/>
+<rect x="60" y="109" width="101" height="61" rx="9" fill="#ff9d52"/>
+<path d="M64 127H157M142 128v14M98 55l12 -12l12 12l-12 12Z" fill="#ffe6ad"/>
+<path d="M75 75H87V117H75ZM135 75H147V117H135Z" fill="#353a30"/>
+<path d="M73 93H89V103H73ZM133 93H149V103H133Z" fill="#efdfaf"/></g></g></g>
+<g transform="translate(996 43)"><rect width="176" height="202" rx="16" fill="#b4cddd"/><g transform="translate(4 17) scale(.8)"><ellipse cx="104" cy="190" rx="77" ry="6" fill="#161e20" opacity=".15"/><g transform="rotate(18 105 104)" stroke="#1d292a" stroke-width="4">
+<path d="M30 120V86C30 -3 180 -3 180 86V120" fill="none" stroke-width="19"/>
+<path d="M31 116V86C31 -3 179 -3 179 86V116" fill="none" stroke="#f3e7c8" stroke-width="8"/>
+<rect x="18" y="94" width="53" height="79" rx="19" fill="#e9ddbe"/>
+<rect x="48" y="86" width="32" height="95" rx="14" fill="#293833"/>
+<rect x="139" y="94" width="53" height="79" rx="19" fill="#e9ddbe"/>
+<rect x="130" y="86" width="32" height="95" rx="14" fill="#293833"/>
+<path d="M34 110V157M175 110V157" stroke-width="7" stroke-linecap="round"/>
+</g></g></g>
 </svg>

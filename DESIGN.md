@@ -1,16 +1,16 @@
 # Products design guide
 
-The catalog pairs a warm paper background (#FAF8F2) with rust (#9B3418), serif names and an illustrated enamel pot. Thin rules separate specifications from descriptions. Category links group common projects in the README. Keep the underlying sections alphabetical so the catalog parser can read them.
+The catalog uses cream paper (#F9F7EE), forest green (#215740) and serif titles. Three original illustrations lead to coffee gear, travel and audio. List view starts with specifications and descriptions in adjacent columns. The catalog reads the README in order, so keep the category headings alphabetical.
 
 ## Finding entries
 
-The search box filters as visitors type. Desktop readers can scan the full index beside the results. At 960 px and below, a native selector replaces the index. At 760 px and below, cards stack and the navigation splits into two rows. Keep actions visible on touchscreens and reachable with a keyboard.
+Use the category selector to narrow results, then choose up to four entries with ⇄. The comparison uses catalog fields and displays a dash for missing details. The selection stays in memory for the current page. At 720 px and below, cards stack and the navigation splits into two rows.
 
 **Save search** stores the current query parameters in this browser. Removing a saved search leaves starred entries intact. **Copy view link** includes the search and filters in the URL. Share it only when the query is suitable for sharing. Shuffle changes the current order temporarily. Starred entries stay local and have their own JSON export.
 
 ## Maintaining the design
 
-Edit [directory.css](assets/directory.css) for the layout and [build_site.py](scripts/build_site.py) for markup and behavior. The builder inlines the stylesheet and includes it in the offline cache version. Keep the light and dark README illustrations in sync with the site. Review the banner at narrow widths and check that long titles wrap.
+Edit [layout.html](assets/layout.html) for page structure, [directory.css](assets/directory.css) for styling and [directory.js](assets/directory.js) for interaction. The [builder](scripts/build_site.py) embeds these assets in the static page and includes all three in the offline cache version. Keep the README banners legible in both themes.
 
 Run these checks from the repository root.
 
