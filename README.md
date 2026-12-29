@@ -7,38 +7,45 @@
   </picture>
 </p>
 
-**[Search the catalog](https://aamirmanisa.github.io/Products/)** · [Collections](https://aamirmanisa.github.io/Products/?view=collections) · [Brands](https://aamirmanisa.github.io/Products/?type=Brands) · [Suggest a product](#contribute-in-60-seconds) · [One Nomad](https://github.com/aamirmanisa/onenomad)
+**[Open Products](https://aamirmanisa.github.io/Products/)**　 /　 [Category index](#contents)　 /　 [Browse brands](https://aamirmanisa.github.io/Products/?type=Brands)　 /　 [Contribute](#contribute-in-60-seconds)
 
-Find a tool, compare brands or build a shortlist for your home. Each entry links to a maker or retailer. Some links cover a whole range, so check the model and repair options before buying.
+A guide to products, makers and everyday supplies. Start with a task, then compare the details that matter for your purchase. Some entries point to a maker’s home page, so confirm the exact model before you order.
 
-On the site, use **Save search** to keep a filter combination in this browser, or **Copy view link** to share it. Star individual entries to export them from [Saved](https://aamirmanisa.github.io/Products/?view=saved).
+| What are you working on? | Shortcuts |
+| --- | --- |
+| Put together a coffee station | [Coffee gear](https://aamirmanisa.github.io/Products/?q=coffee) · [Grinders](https://aamirmanisa.github.io/Products/?q=grinder) · [Espresso](https://aamirmanisa.github.io/Products/?q=espresso) |
+| Outfit a workshop | [Hand tools](https://aamirmanisa.github.io/Products/?cat=Tools) · [Storage](https://aamirmanisa.github.io/Products/?cat=Garage&q=storage) · [Tool brands](https://aamirmanisa.github.io/Products/?cat=Tools&type=Brands) |
+| Pack a carry-on | [Backpacks](https://aamirmanisa.github.io/Products/?cat=Travel&q=backpack) · [Packing cubes](https://aamirmanisa.github.io/Products/?q=packing+cubes) · [Adapters](https://aamirmanisa.github.io/Products/?q=adapter) |
+| Build a listening setup | [Headphones](https://aamirmanisa.github.io/Products/?cat=Audio&q=headphones) · [DACs](https://aamirmanisa.github.io/Products/?q=DAC) · [All audio](https://aamirmanisa.github.io/Products/?cat=Audio) |
 
-[RSS](https://aamirmanisa.github.io/Products/feed.xml) · [Machine-readable index](https://aamirmanisa.github.io/Products/llms.txt) · [Data](https://aamirmanisa.github.io/Products/data.json) · [Design guide](DESIGN.md) · [Contributing](CONTRIBUTING.md)
+**Compare up to four entries** with the ⇄ button on the site. Your selection resets when you reload the page. Star a link to keep it in [Saved](https://aamirmanisa.github.io/Products/?view=saved) on this browser. A star applies to the destination URL, which some models share.
 
 ## Contents
 
-| Start with a project | Jump to a section |
-| --- | --- |
-| Set up a home | [Kitchen](#kitchen) · [Home](#home) · [Bed](#bed) · [Bath](#bath) · [Grocery](#grocery) |
-| Maintain a property | [Tools](#tools) · [Garage](#garage) · [Yard and Outdoors](#yard-and-outdoors) · [Sprinkler System](#sprinkler-system) · [Pest Control](#pest-control) |
-| Pack for a trip | [Travel](#travel) · [Apparel](#apparel) · [Auto](#auto) · [Personal](#personal) |
-| Build a desk setup | [Tech](#tech) · [Audio](#audio) |
-| Browse personal care | [Beauty](#beauty) · [Korean](#korean) · [Attars and Perfumes](#attars-and-perfumes) · [Medicine and Vitamins](#medicine-and-vitamins) |
+Select a name to jump down the page. Open **Search** to filter that category on the site.
 
-**Try a search** · [Cast iron](https://aamirmanisa.github.io/Products/?q=cast+iron) · [Coffee](https://aamirmanisa.github.io/Products/?q=coffee) · [Japanese brands](https://aamirmanisa.github.io/Products/?type=Brands&q=Japan)
-
-## Featured Categories
-
-| Category | Focus | Items |
-|---|---|---:|
-| **[Kitchen](#kitchen)** | Cast iron, knives, espresso, rice cookers, and grilling | 111 |
-| **[Home](#home)** | Air purifiers, vacuums, lighting, plumbing, and hardware | 101 |
-| **[Attars and Perfumes](#attars-and-perfumes)** | Traditional Kannauj attars, Arabian oud, and niche houses | 28 |
-| **[Apparel](#apparel)** | Heritage workwear, selvedge denim, wool, and footwear | 53 |
-| **[Tools](#tools)** | Knipex, Wera, Milwaukee, Mitutoyo, and shop essentials | 49 |
-| **[Bath](#bath)** | Showerheads, bidets, oral care, towels, and plumbing | 42 |
-
----
+| Category | What to check | Browse |
+| --- | --- | --- |
+| [Apparel](#apparel) | Check fabric weight, stitching and whether the maker offers repairs. | [Search](https://aamirmanisa.github.io/Products/?cat=Apparel) |
+| [Attars and Perfumes](#attars-and-perfumes) | Start with a sample and compare the concentration and bottle size. | [Search](https://aamirmanisa.github.io/Products/?cat=Attars+and+Perfumes) |
+| [Audio](#audio) | Check whether cables, ear pads and batteries can be replaced. | [Search](https://aamirmanisa.github.io/Products/?cat=Audio) |
+| [Auto](#auto) | Match the part number, connector and model year to your vehicle. | [Search](https://aamirmanisa.github.io/Products/?cat=Auto) |
+| [Bath](#bath) | Check fixture dimensions and look for replacement seals or cartridges. | [Search](https://aamirmanisa.github.io/Products/?cat=Bath) |
+| [Beauty](#beauty) | Compare sizes and ingredient lists before choosing a refill. | [Search](https://aamirmanisa.github.io/Products/?cat=Beauty) |
+| [Bed](#bed) | Measure the mattress depth and check the care instructions. | [Search](https://aamirmanisa.github.io/Products/?cat=Bed) |
+| [Garage](#garage) | Allow for drawer clearance and check cabinet load limits. | [Search](https://aamirmanisa.github.io/Products/?cat=Garage) |
+| [Grocery](#grocery) | Compare package sizes, storage requirements and how quickly you use each ingredient. | [Search](https://aamirmanisa.github.io/Products/?cat=Grocery) |
+| [Home](#home) | Check the cost and availability of filters, belts and other wear parts. | [Search](https://aamirmanisa.github.io/Products/?cat=Home) |
+| [Kitchen](#kitchen) | Look for replaceable handles, compatible lids and serviceable appliances. | [Search](https://aamirmanisa.github.io/Products/?cat=Kitchen) |
+| [Korean](#korean) | Use this section for Korean skin care and cosmetics. Check the product size and formulation. | [Search](https://aamirmanisa.github.io/Products/?cat=Korean) |
+| [Medicine and Vitamins](#medicine-and-vitamins) | This section catalogs consumables. Inclusion does not establish effectiveness or suitability. | [Search](https://aamirmanisa.github.io/Products/?cat=Medicine+and+Vitamins) |
+| [Personal](#personal) | Check dimensions, materials and storage capacity. | [Search](https://aamirmanisa.github.io/Products/?cat=Personal) |
+| [Pest Control](#pest-control) | Compare the intended setting and target pest on the current product label. | [Search](https://aamirmanisa.github.io/Products/?cat=Pest+Control) |
+| [Sprinkler System](#sprinkler-system) | Check fitting sizes and compatibility with the rest of the system. | [Search](https://aamirmanisa.github.io/Products/?cat=Sprinkler+System) |
+| [Tech](#tech) | Compare ports, power requirements and support for your operating system. | [Search](https://aamirmanisa.github.io/Products/?cat=Tech) |
+| [Tools](#tools) | Check battery compatibility and whether replacement parts are sold separately. | [Search](https://aamirmanisa.github.io/Products/?cat=Tools) |
+| [Travel](#travel) | Compare packed dimensions and look for replaceable straps and wheels. | [Search](https://aamirmanisa.github.io/Products/?cat=Travel) |
+| [Yard and Outdoors](#yard-and-outdoors) | Check weather resistance and replacement hardware availability. | [Search](https://aamirmanisa.github.io/Products/?cat=Yard+and+Outdoors) |
 
 ## Resources
 - [Personal BIFL Bible](https://docs.google.com/document/d/18mNjTbQo2lAsooXA022Qwe60rrBn41IuwAsaUGqc2HM/edit?tab=t.0#heading=h.67m41mp1yhzi) — Personal purchasing guide
@@ -46,6 +53,11 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 - [BuyItForLife](https://buyitforlife.com/) — Durable, long-lasting products curated for longevity
 
 ## Apparel
+
+[Search Apparel](https://aamirmanisa.github.io/Products/?cat=Apparel) · [Index](#contents)
+
+<details>
+<summary>Browse Apparel entries</summary>
 
 ### Companies
 - [Portuguese Flannel](https://www.portugueseflannel.com/) (Portugal) — Woven shirts, flannels, and overshirts
@@ -106,10 +118,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Attars and Perfumes
+
+[Search Attars and Perfumes](https://aamirmanisa.github.io/Products/?cat=Attars+and+Perfumes) · [Index](#contents)
+
+<details>
+<summary>Browse Attars and Perfumes entries</summary>
 
 ### Products
 #### Linked Picks
@@ -179,10 +195,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Audio
+
+[Search Audio](https://aamirmanisa.github.io/Products/?cat=Audio) · [Index](#contents)
+
+<details>
+<summary>Browse Audio entries</summary>
 
 ### Products
 - [Moondrop](https://moondroplab.com/en/home) — Audio brand known for in-ear monitors (IEMs), headphones, and DAC/amps
@@ -210,10 +230,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Auto
+
+[Search Auto](https://aamirmanisa.github.io/Products/?cat=Auto) · [Index](#contents)
+
+<details>
+<summary>Browse Auto entries</summary>
 
 ### Products
 - [SEALIGHT LED Light Bulbs](https://www.amazon.com/stores/SEALIGHT/page/AAED6162-F5F8-4228-B1FB-6E77EBF9C791) — Replacement LED bulbs for vehicle headlights and automotive lighting
@@ -242,10 +266,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Bath
+
+[Search Bath](https://aamirmanisa.github.io/Products/?cat=Bath) · [Index](#contents)
+
+<details>
+<summary>Browse Bath entries</summary>
 
 ### Products
 #### Showers, Fixtures & Filtration
@@ -300,10 +328,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Beauty
+
+[Search Beauty](https://aamirmanisa.github.io/Products/?cat=Beauty) · [Index](#contents)
+
+<details>
+<summary>Browse Beauty entries</summary>
 
 ### Products
 - [Aromatica Rosemary Salt Scrub Shampoo](https://www.amazon.com/dp/B0CD1XHKYN) — Exfoliating scalp scrub shampoo with rosemary
@@ -347,10 +379,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Bed
+
+[Search Bed](https://aamirmanisa.github.io/Products/?cat=Bed) · [Index](#contents)
+
+<details>
+<summary>Browse Bed entries</summary>
 
 ### Products
 - [California Design Den Bed Sheets](https://www.amazon.com/dp/B09X1N1F8Y) — Cotton bed sheets
@@ -379,10 +415,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Garage
+
+[Search Garage](https://aamirmanisa.github.io/Products/?cat=Garage) · [Index](#contents)
+
+<details>
+<summary>Browse Garage entries</summary>
 
 ### Products
 - [Rust-Oleum EpoxyShield Clear High-Gloss Coating](https://www.homedepot.com/p/Rust-Oleum-EpoxyShield-90-oz-Clear-High-Gloss-2-Part-Epoxy-Interior-Low-VOC-Premium-Concrete-Garage-Floor-Paint-Top-Coat-Kit-365188/314107317) — 90 oz clear high-gloss 2-part topcoat kit for concrete garage floors
@@ -410,10 +450,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Grocery
+
+[Search Grocery](https://aamirmanisa.github.io/Products/?cat=Grocery) · [Index](#contents)
+
+<details>
+<summary>Browse Grocery entries</summary>
 
 ### Products
 - [Saltverk](https://saltverk.com/) — Icelandic flaky sea salt harvested using geothermal energy
@@ -444,10 +488,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Home
+
+[Search Home](https://aamirmanisa.github.io/Products/?cat=Home) · [Index](#contents)
+
+<details>
+<summary>Browse Home entries</summary>
 
 ### Companies
 - [Miele](https://www.miele.com/) (Germany) — Home appliances, dishwashers, and vacuums
@@ -567,10 +615,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Kitchen
+
+[Search Kitchen](https://aamirmanisa.github.io/Products/?cat=Kitchen) · [Index](#contents)
+
+<details>
+<summary>Browse Kitchen entries</summary>
 
 ### Companies
 - [Le Creuset](https://www.lecreuset.com/) (France) — Enameled cast iron cookware, Dutch ovens, and stoneware
@@ -698,10 +750,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Korean
+
+[Search Korean](https://aamirmanisa.github.io/Products/?cat=Korean) · [Index](#contents)
+
+<details>
+<summary>Browse Korean entries</summary>
 
 ### Products
 - [Torriden Ceramide Lip Essence](https://www.amazon.com/dp/B0BT3Z7469) — Korean hydrating ceramide lip essence/balm
@@ -728,10 +784,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Medicine and Vitamins
+
+[Search Medicine and Vitamins](https://aamirmanisa.github.io/Products/?cat=Medicine+and+Vitamins) · [Index](#contents)
+
+<details>
+<summary>Browse Medicine and Vitamins entries</summary>
 
 ### Products
 - [Probiotics](https://www.amazon.com/dp/B0B9HRTJ3H) — Probiotic supplement for digestive and gut support
@@ -759,10 +819,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Personal
+
+[Search Personal](https://aamirmanisa.github.io/Products/?cat=Personal) · [Index](#contents)
+
+<details>
+<summary>Browse Personal entries</summary>
 
 ### Products
 - [10-Slot Watch Case](https://www.amazon.com/dp/B0B8SDHPMR) — 10-slot watch storage case
@@ -804,10 +868,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Pest Control
+
+[Search Pest Control](https://aamirmanisa.github.io/Products/?cat=Pest+Control) · [Index](#contents)
+
+<details>
+<summary>Browse Pest Control entries</summary>
 
 ### Products
 - [Supreme IT Insecticide](https://www.solutionsstores.com/reclaim-it-insecticide) — Insecticide treatment for indoor and perimeter pest control
@@ -837,10 +905,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Sprinkler System
+
+[Search Sprinkler System](https://aamirmanisa.github.io/Products/?cat=Sprinkler+System) · [Index](#contents)
+
+<details>
+<summary>Browse Sprinkler System entries</summary>
 
 ### Products
 - [Hunter Pop-up Body w/ Check Valve](https://www.ewingoutdoorsupply.com/44011340-pro-spray-4-in-pop-up-body-w-check-valve) — 4-inch pop-up sprinkler body with built-in check valve to prevent low-head drainage
@@ -871,10 +943,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Tech
+
+[Search Tech](https://aamirmanisa.github.io/Products/?cat=Tech) · [Index](#contents)
+
+<details>
+<summary>Browse Tech entries</summary>
 
 ### Products
 #### Computers, Monitors & Peripherals
@@ -922,10 +998,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Tools
+
+[Search Tools](https://aamirmanisa.github.io/Products/?cat=Tools) · [Index](#contents)
+
+<details>
+<summary>Browse Tools entries</summary>
 
 ### Companies
 - [Knipex](https://www.knipex-tools.com/) (Germany) — Precision pliers and hand tools
@@ -989,10 +1069,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Travel
+
+[Search Travel](https://aamirmanisa.github.io/Products/?cat=Travel) · [Index](#contents)
+
+<details>
+<summary>Browse Travel entries</summary>
 
 ### Products
 #### Luggage, Bags & Packing
@@ -1042,10 +1126,14 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 
 [↑ Back to Top](#products)
 
-
-[↑ Category index](#contents)
+</details>
 
 ## Yard and Outdoors
+
+[Search Yard and Outdoors](https://aamirmanisa.github.io/Products/?cat=Yard+and+Outdoors) · [Index](#contents)
+
+<details>
+<summary>Browse Yard and Outdoors entries</summary>
 
 ### Products
 
@@ -1092,22 +1180,25 @@ On the site, use **Save search** to keep a filter combination in this browser, o
 - [Gorilla Carts Heavy-Duty Poly Utility Dump Cart](https://www.amazon.com/Gorilla-Carts-GOR6PS-Heavy-Duty-Convertible/dp/B01BECQF6K) — Heavy-duty poly dump cart for hauling soil, yard waste, and gear
 - [Fiskars Bypass Pruning Shears](https://www.amazon.com/Fiskars-91095935J-Bypass-Pruning-Shears/dp/B00002N66H) — Bypass hand pruners for trimming stems, branches, and plants
 
----
-
-[↑ Category index](#contents)
+</details>
 
 ## Contribute in 60 seconds
 
-Know a durable, repairable item or heritage brand that belongs here?
+[Suggest a product](https://github.com/aamirmanisa/Products/issues/new?template=product-submission.yml&labels=submission) with a model name, a direct link and a reason to include it. Details about repairs, material quality or long-term use help reviewers.
 
-1. **Submit via form (no git required):** Open the [Product Submission Form](https://github.com/aamirmanisa/Products/issues/new?template=product-submission.yml&labels=submission). Approved issues automatically open a validated PR.
-2. **Submit via PR:** Read the BIFL rubric in [CONTRIBUTING.md](CONTRIBUTING.md), then run:
-   ```bash
-   python3 scripts/add_item.py --title "Brand & Product" --url "https://..." --desc "Why it lasts" --cat "Kitchen"
-   ```
-3. **Report a dead link:** Use the [Broken Link Form](https://github.com/aamirmanisa/Products/issues/new?template=broken-link.yml&labels=broken-link).
-4. **Ask or propose a category:** Join [GitHub Discussions](https://github.com/aamirmanisa/Products/discussions).
+[Report a broken link](https://github.com/aamirmanisa/Products/issues/new?template=broken-link.yml&labels=broken-link) · [Discuss a category](https://github.com/aamirmanisa/Products/discussions) · [Read the selection criteria](CONTRIBUTING.md)
 
-Licensed under the [MIT License](LICENSE). See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).
+For a pull request, edit the relevant section above or use the helper. Then run the checks below.
 
-[↑ Back to Top](#products)
+```sh
+python3 scripts/add_item.py --title "Maker and model" --url "https://example.com/product" --desc "Replacement parts available" --cat "Kitchen"
+python3 scripts/sync_stats.py
+python3 scripts/validate.py
+python3 scripts/build_site.py
+```
+
+---
+
+[Collections](https://aamirmanisa.github.io/Products/?view=collections) · [RSS](https://aamirmanisa.github.io/Products/feed.xml) · [JSON](https://aamirmanisa.github.io/Products/data.json) · [Text index](https://aamirmanisa.github.io/Products/llms.txt) · [Design guide](DESIGN.md) · [Companion directory](https://github.com/aamirmanisa/onenomad)
+
+[MIT license](LICENSE) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Back to top](#products)
